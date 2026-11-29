@@ -1041,37 +1041,49 @@ html{font-synthesis-weight:none}
 .btn.ghost{background:transparent;color:var(--foil);box-shadow:inset 0 0 0 1px rgba(233,196,106,.6)}
 .news .gd{margin-top:8px}
 .news-count{color:#8c93ad}
-.news-grid{list-style:none;margin:0;padding:clamp(14px,2vw,22px);display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;position:relative;z-index:4}
-.news-tile{position:relative;border-radius:14px;padding:16px 16px 14px;display:flex;flex-direction:column;gap:8px;min-width:0;overflow:hidden;
-  background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.025));box-shadow:inset 0 0 0 1px rgba(255,255,255,.13),0 14px 30px rgba(0,0,0,.3);
+.news-grid{list-style:none;margin:0;padding:clamp(14px,2vw,22px);display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px;position:relative;z-index:4;align-items:stretch}
+.news-tile{position:relative;border-radius:12px;min-width:0;overflow:hidden;
+  background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.025));box-shadow:inset 0 0 0 1px rgba(255,255,255,.13),0 10px 24px rgba(0,0,0,.3);
   transition:transform .2s,box-shadow .2s}
 .news-tile[hidden]{display:none}
-.news-tile::before{content:"";position:absolute;left:0;top:0;right:0;height:3px;background:var(--c,#7cf3ff);opacity:.9}
-.news-tile:hover{transform:translateY(-3px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),0 20px 38px rgba(0,0,0,.42)}
-.news-tile .t-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.news-tile:hover{transform:translateY(-3px);box-shadow:inset 0 0 0 1px var(--c),0 16px 32px rgba(0,0,0,.42)}
+.news-tile .t-link{display:grid;grid-template-rows:1fr 1fr;height:100%;color:inherit;text-decoration:none}
+.news-tile .t-link:focus-visible{outline:2px solid var(--c);outline-offset:3px;border-radius:12px}
+/* picture half and text half are the same height; midnight-blue backdrop from the Guides heroes */
+.news-tile .t-pic{display:block;position:relative;min-height:120px;overflow:hidden;background:radial-gradient(circle at 70% 35%,#2a3f8f,#121621 75%);border-bottom:3px solid var(--c)}
+.news-tile .t-pic img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 12%;transition:transform .5s}
+.news-tile .t-pic img.prod{object-fit:contain;object-position:50% 50%;padding:10px;box-sizing:border-box;filter:drop-shadow(0 8px 14px rgba(0,0,0,.45))}
+.news-tile:hover .t-pic img{transform:scale(1.04)}
+.news-tile .t-noimg{display:grid;place-items:center;height:100%;font-family:var(--f-display);font-weight:800;font-size:24px;color:var(--c);text-transform:uppercase}
+.news-tile .t-txt{display:flex;flex-direction:column;gap:6px;padding:10px 12px 12px;flex:1}
+.news-tile .t-top{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
 .news-tile .mw-game{background:var(--c);color:#12162b}
-.news-tile .t-when{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:#8c93ad}
-.news-tile .t-head a{color:inherit;text-decoration:none}.news-tile .t-head a:hover{text-decoration:underline;text-decoration-color:var(--c)}
-.news-tile .t-head{font-family:var(--f-display);font-weight:700;font-stretch:88%;font-size:22px;line-height:1.1;color:#fff;margin:2px 0 0}
-.news-tile .t-sum{margin:0;color:#cfd4e6;font-size:15px;line-height:1.5}
-/* title only; tap to expand the story (Nov 16) */
-.news-grid{align-items:start}
-.news-tile{cursor:pointer}
-.news-tile .t-tog{all:unset;box-sizing:border-box;display:flex;width:100%;align-items:flex-start;justify-content:space-between;gap:12px;cursor:pointer;color:inherit;font:inherit}
-.news-tile .t-tog:focus-visible{outline:2px solid var(--c);outline-offset:4px;border-radius:4px}
-.news-tile .t-tog i{flex:none;width:11px;height:11px;margin-top:.35em;border-right:2px solid var(--c);border-bottom:2px solid var(--c);transform:rotate(45deg);transition:transform .25s}
-.news-tile.open .t-tog i{transform:rotate(-135deg) translate(-3px,-3px)}
-.news-tile .t-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease}
-.news-tile.open .t-body{grid-template-rows:1fr}
-.news-tile .t-body>div{overflow:hidden;display:flex;flex-direction:column;gap:8px;min-height:0}
-.news-tile .t-body>div>:first-child{margin-top:4px}
-.news-tile .t-more{align-self:flex-start;margin-bottom:2px;font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--c);text-decoration:none}
-.news-tile .t-more:hover{text-decoration:underline}
-@media (prefers-reduced-motion:reduce){.news-tile .t-body,.news-tile .t-tog i{transition:none}}
+/* running glow on the game labels (Nov 30, 2026) */
+.news-tile .mw-game{position:relative;overflow:hidden;isolation:isolate;box-shadow:0 0 10px color-mix(in srgb,var(--c) 70%,transparent);animation:tagGlow 2.4s ease-in-out infinite}
+.news-tile .mw-game::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.85) 50%,transparent 70%);background-size:250% 100%;animation:tagRun 2.4s linear infinite}
+.news-tile:nth-child(3n+2) .mw-game,.news-tile:nth-child(3n+2) .mw-game::after{animation-delay:-.8s}
+.news-tile:nth-child(3n) .mw-game,.news-tile:nth-child(3n) .mw-game::after{animation-delay:-1.6s}
+@keyframes tagRun{from{background-position:150% 0}to{background-position:-100% 0}}
+@keyframes tagGlow{0%,100%{box-shadow:0 0 6px color-mix(in srgb,var(--c) 55%,transparent)}50%{box-shadow:0 0 16px var(--c)}}
+@media (prefers-reduced-motion:reduce){.news-tile .mw-game,.news-tile .mw-game::after{animation:none}}
+.news-tile .t-when{font-family:var(--f-mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:#8c93ad}
+.news-tile .t-head{font-family:var(--f-display);font-weight:700;font-stretch:88%;font-size:17px;line-height:1.15;color:#fff;margin:2px 0 0}
+.news-tile .t-sum{color:#cfd4e6;font-size:16px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.news-tile .t-more{margin-top:auto;font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--c)}
+.news-tile:hover .t-more{text-decoration:underline}
+@media (prefers-reduced-motion:reduce){.news-tile,.news-tile .t-pic img{transition:none}}
 @media (max-width:759px){.news-tile:nth-child(n+26){display:none}}
-.news-tile .t-src{margin:0;color:#8c93ad;font-size:12.5px}
-@media (min-width:640px){.news-tile.lead{grid-column:span 2}.news-tile.lead .t-head{font-size:32px}.news-tile.lead .t-sum{font-size:17px}}
-@media (max-width:560px){.news-grid{grid-template-columns:1fr;gap:10px;padding:12px}.news-tile .t-head{font-size:20px}}
+/* lead story: picture beside the text */
+@media (min-width:640px){.news-tile.lead{grid-column:1/-1}
+  .news-tile.lead .t-link{grid-template-rows:none;grid-template-columns:clamp(200px,24%,260px) 1fr}
+  .news-tile.lead .t-pic{aspect-ratio:1/1;border-bottom:0;border-right:3px solid var(--c)}
+  .news-tile.lead .t-txt{padding:clamp(18px,2.4vw,30px);justify-content:center;gap:10px}
+  .news-tile.lead .t-head{font-size:clamp(26px,3vw,38px)}}
+/* phones: one card per row */
+@media (max-width:560px){.news-grid{grid-template-columns:1fr;gap:12px;padding:12px}
+  .news-tile .t-pic{min-height:160px}.news-tile .t-pic img{object-position:50% 24%}.news-tile .t-txt{justify-content:center;padding:14px 16px}.news-tile .t-more{margin-top:6px}.news-tile .t-head{font-size:19px}
+  .news-tile .t-head{font-size:15px}.news-tile .t-when{font-size:9px}
+  .news-tile.lead{grid-column:1/-1}.news-tile.lead .t-link{grid-template-rows:auto auto}.news-tile.lead .t-pic{aspect-ratio:16/10}.news-tile.lead .t-head{font-size:22px}.news-tile.lead .t-sum{font-size:14px;-webkit-line-clamp:3}}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600&display=swap">
 <style>
@@ -1269,7 +1281,7 @@ html{font-synthesis-weight:none}
     <div class="sheet-head">
       <div class="sheet-title">
   <h1 id="news-h">News Headlines</h1>
-  <p>All the latest trading card game news, newest first. Pick a game, tap a headline for the summary and source, then read the full story.</p>
+  <p>All the latest trading card game news, newest first. Pick a game, then tap a story to read it and watch the clip.</p>
       </div>
       <div class="chips" role="group" aria-label="Filter by game"><button type="button" class="chip" data-g="all" aria-pressed="true">All games</button><button type="button" class="chip" data-g="Dragon Ball" aria-pressed="false">Dragon Ball</button><button type="button" class="chip" data-g="Flesh and Blood" aria-pressed="false">Flesh and Blood</button><button type="button" class="chip" data-g="GTA VI" aria-pressed="false">GTA VI</button><button type="button" class="chip" data-g="Lorcana" aria-pressed="false">Lorcana</button><button type="button" class="chip" data-g="Magic" aria-pressed="false">Magic</button><button type="button" class="chip" data-g="My Little Pony" aria-pressed="false">My Little Pony</button><button type="button" class="chip" data-g="One Piece" aria-pressed="false">One Piece</button><button type="button" class="chip" data-g="Pokémon" aria-pressed="false">Pokémon</button><button type="button" class="chip" data-g="Riftbound" aria-pressed="false">Riftbound</button><button type="button" class="chip" data-g="Star Wars" aria-pressed="false">Star Wars</button><button type="button" class="chip" data-g="Weiss Schwarz" aria-pressed="false">Weiss Schwarz</button><button type="button" class="chip" data-g="Yu-Gi-Oh!" aria-pressed="false">Yu-Gi-Oh!</button></div>
     </div>
@@ -1281,319 +1293,389 @@ html{font-synthesis-weight:none}
       </div>
       <ol class="news-grid" id="newsGrid">
         <li class="news-tile lead" data-game="Dragon Ball" style="--c:#ffb347">
-          <div class="t-top"><span class="mw-game">Dragon Ball</span><time class="t-when" datetime="2026-11-29T23:00:00+08:00">Sun, Nov 29 · 11:00 PM</time></div>
-          <h3 class="t-head"><button type="button" class="t-tog" aria-expanded="false" aria-controls="tb0"><span>Dragon Ball Fusion World Grand Finals set for Tokyo</span><i aria-hidden="true"></i></button></h3>
-          <div class="t-body" id="tb0"><div>
-            <p class="t-sum">Dragon Ball Super Card Game Fusion World&#x27;s Championship 26-27 Grand Finals run March 14, 2027 (Digital March 12) at Bellesalle Haneda Airport in Tokyo.</p>
-            <p class="t-src">Source: Dragon Ball Super Card Game Fusion World (official)</p>
-            <a class="t-more" href="news-2026-11-29-dragon-ball-fusion-world-grand-finals-set-for-tokyo.html">Read the full story ›</a>
-          </div></div>
+          <a class="t-link" href="news-2026-11-29-dragon-ball-fusion-world-grand-finals-set-for-tokyo.html">
+            <span class="t-pic"><img src="img/clip80.jpg" alt="Dragon Ball news: Dragon Ball Fusion World Grand Finals set for Tokyo" width="400" height="711" loading="eager" decoding="async"></span>
+            <span class="t-txt">
+              <span class="t-top"><span class="mw-game">Dragon Ball</span><time class="t-when" datetime="2026-11-29T23:00:00+08:00">Sun, Nov 29 · 11:00 PM</time></span>
+              <h3 class="t-head">Dragon Ball Fusion World Grand Finals set for Tokyo</h3>
+              <span class="t-sum">Dragon Ball Super Card Game Fusion World&#x27;s Championship 26-27 Grand Finals run March 14, 2027 (Digital March 12) at Bellesalle Haneda Airport in Tokyo.</span>
+              <span class="t-more">Read the story ›</span>
+            </span>
+          </a>
         </li>
         <li class="news-tile" data-game="Magic" style="--c:#ff8a5c">
-          <div class="t-top"><span class="mw-game">Magic</span><time class="t-when" datetime="2026-11-29T11:00:00+08:00">Sun, Nov 29 · 11:00 AM</time></div>
-          <h3 class="t-head"><button type="button" class="t-tog" aria-expanded="false" aria-controls="tb1"><span>Magic&#x27;s Marvel Double Issue 2HG event starts Dec 4</span><i aria-hidden="true"></i></button></h3>
-          <div class="t-body" id="tb1"><div>
-            <p class="t-sum">Magic Presents: Marvel Double Issue, a Two-Headed Giant store event, runs December 4-31, 2026; the winning team takes home two exclusive X-Men &#x27;97 Yearbook comics.</p>
-            <p class="t-src">Source: Wizards Play Network (official); ICv2</p>
-            <a class="t-more" href="news-2026-11-29-magic-s-marvel-double-issue-2hg-event-starts-dec-4.html">Read the full story ›</a>
-          </div></div>
+          <a class="t-link" href="news-2026-11-29-magic-s-marvel-double-issue-2hg-event-starts-dec-4.html">
+            <span class="t-pic"><img src="img/clip79.jpg" alt="Magic news: Magic&#x27;s Marvel Double Issue 2HG event starts Dec 4" width="400" height="711" loading="eager" decoding="async"></span>
+            <span class="t-txt">
+              <span class="t-top"><span class="mw-game">Magic</span><time class="t-when" datetime="2026-11-29T11:00:00+08:00">Sun, Nov 29 · 11:00 AM</time></span>
+              <h3 class="t-head">Magic&#x27;s Marvel Double Issue 2HG event starts Dec 4</h3>
+              
+              <span class="t-more">Read the story ›</span>
+            </span>
+          </a>
         </li>
         <li class="news-tile" data-game="Pokémon" style="--c:#ffd23f">
-          <div class="t-top"><span class="mw-game">Pokémon</span><time class="t-when" datetime="2026-11-28T23:00:00+08:00">Sat, Nov 28 · 11:00 PM</time></div>
-          <h3 class="t-head"><button type="button" class="t-tog" aria-expanded="false" aria-controls="tb2"><span>Pokémon&#x27;s Unova Heavy Hitters Premium Collection lands Dec 4</span><i aria-hidden="true"></i></button></h3>
-          <div class="t-body" id="tb2"><div>
-            <p class="t-sum">The Pokémon Company&#x27;s Unova Heavy Hitters Premium Collection reaches stores December 4, 2026, with Zekrom ex, Reshiram ex, Victini and Zoroark foil promos and an oversized Kyurem ex.</p>
-            <p class="t-src">Source: ICv2</p>
-            <a class="t-more" href="news-2026-11-28-pokemon-s-unova-heavy-hitters-premium-collection-lands-dec-4.html">Read the full story ›</a>
-          </div></div>
+          <a class="t-link" href="news-2026-11-28-pokemon-s-unova-heavy-hitters-premium-collection-lands-dec-4.html">
+            <span class="t-pic"><img src="img/clip78.jpg" alt="Pokémon news: Pokémon&#x27;s Unova Heavy Hitters Premium Collection lands Dec 4" width="400" height="711" loading="eager" decoding="async"></span>
+            <span class="t-txt">
+              <span class="t-top"><span class="mw-game">Pokémon</span><time class="t-when" datetime="2026-11-28T23:00:00+08:00">Sat, Nov 28 · 11:00 PM</time></span>
+              <h3 class="t-head">Pokémon&#x27;s Unova Heavy Hitters Premium Collection lands Dec 4</h3>
+              
+              <span class="t-more">Read the story ›</span>
+            </span>
+          </a>
         </li>
         <li class="news-tile" data-game="Yu-Gi-Oh!" style="--c:#c58cff">
-          <div class="t-top"><span class="mw-game">Yu-Gi-Oh!</span><time class="t-when" datetime="2026-11-28T11:00:00+08:00">Sat, Nov 28 · 11:00 AM</time></div>
-          <h3 class="t-head"><button type="button" class="t-tog" aria-expanded="false" aria-controls="tb3"><span>Yu-Gi-Oh!&#x27;s Glorious Victors lands December 4</span><i aria-hidden="true"></i></button></h3>
-          <div class="t-body" id="tb3"><div>
-            <p class="t-sum">Konami&#x27;s 60-card Yu-Gi-Oh! TCG booster set Glorious Victors launches December 4, 2026 (Official Tournament Stores December 2) with the new Zenet, Raise Moon and Trirealm Rift strategies.</p>
-            <p class="t-src">Source: Yu-Gi-Oh! TCG (official); ICv2</p>
-            <a class="t-more" href="news-2026-11-28-yu-gi-oh-s-glorious-victors-lands-december-4.html">Read the full story ›</a>
-          </div></div>
+          <a class="t-link" href="news-2026-11-28-yu-gi-oh-s-glorious-victors-lands-december-4.html">
+            <span class="t-pic"><img class="prod" src="img/hl-2026-11-28-713238.webp" alt="Glorious Victors booster box" loading="eager" decoding="async"></span>
+            <span class="t-txt">
+              <span class="t-top"><span class="mw-game">Yu-Gi-Oh!</span><time class="t-when" datetime="2026-11-28T11:00:00+08:00">Sat, Nov 28 · 11:00 AM</time></span>
+              <h3 class="t-head">Yu-Gi-Oh!&#x27;s Glorious Victors lands December 4</h3>
+              
+              <span class="t-more">Read the story ›</span>
+            </span>
+          </a>
         </li>
         <li class="news-tile" data-game="One Piece" style="--c:#ff5c7a">
-          <div class="t-top"><span class="mw-game">One Piece</span><time class="t-when" datetime="2026-11-27T20:00:00+08:00">Fri, Nov 27 · 8:00 PM</time></div>
-          <h3 class="t-head"><button type="button" class="t-tog" aria-expanded="false" aria-controls="tb4"><span>One Piece bans Jewelry Bonney with Luffy and Law</span><i aria-hidden="true"></i></button></h3>
-          <div class="t-body" id="tb4"><div>
-            <p class="t-sum">One Piece Card Game&#x27;s new banned pairs take effect November 27, 2026: Jewelry Bonney can&#x27;t share a deck with the OP13 Luffy or OP01 Law Leaders.</p>
-            <p class="t-src">Source: One Piece Card Game (official)</p>
-            <a class="t-more" href="news-2026-11-27-one-piece-bans-jewelry-bonney-with-luffy-and-law.html">Read the full story ›</a>
-          </div></div>
+          <a class="t-link" href="news-2026-11-27-one-piece-bans-jewelry-bonney-with-luffy-and-law.html">
+            <span class="t-pic"><img class="prod" src="img/hl-2026-11-27-718686.webp" alt="Jewelry Bonney card" loading="eager" decoding="async"></span>
+            <span class="t-txt">
+              <span class="t-top"><span class="mw-game">One Piece</span><time class="t-when" datetime="2026-11-27T20:00:00+08:00">Fri, Nov 27 · 8:00 PM</time></span>
+              <h3 class="t-head">One Piece bans Jewelry Bonney with Luffy and Law</h3>
+              
+              <span class="t-more">Read the story ›</span>
+            </span>
+          </a>
         </li>
         <li class="news-tile" data-game="Pokémon" style="--c:#ffd23f">
-          <div class="t-top"><span class="mw-game">Pokémon</span><time class="t-when" datetime="2026-11-27T08:00:00+08:00">Fri, Nov 27 · 8:00 AM</time></div>
-          <h3 class="t-head"><button type="button" class="t-tog" aria-expanded="false" aria-controls="tb5"><span>Pokémon&#x27;s Aura Seeker is out: all 36 secret rares</span><i aria-hidden="true"></i></button></h3>
-          <div class="t-body" id="tb5"><div>
-            <p class="t-sum">Japan&#x27;s Aura Seeker releases November 27, 2026 with 36 secret rares, led by a gold Mega Lucario Z ex; the cards come to English Flowing Fists on February 6, 2027.</p>
-            <p class="t-src">Source: PokéBeach</p>
-            <a class="t-more" href="news-2026-11-27-pokemon-s-aura-seeker-is-out-all-36-secret-rares.html">Read the full story ›</a>
-          </div></div>
+          <a class="t-link" href="news-2026-11-27-pokemon-s-aura-seeker-is-out-all-36-secret-rares.html">
+            <span class="t-pic"><img class="prod" src="img/hl-2026-11-27-735156.webp" alt="Aura Seeker booster box" loading="eager" decoding="async"></span>
+            <span class="t-txt">
+              <span class="t-top"><span class="mw-game">Pokémon</span><time class="t-when" datetime="2026-11-27T08:00:00+08:00">Fri, Nov 27 · 8:00 AM</time></span>
+              <h3 class="t-head">Pokémon&#x27;s Aura Seeker is out: all 36 secret rares</h3>
+              
+              <span class="t-more">Read the story ›</span>
+            </span>
+          </a>
         </li>
         <li class="news-tile" data-game="Flesh and Blood" style="--c:#ff6b4a">
-          <div class="t-top"><span class="mw-game">Flesh and Blood</span><time class="t-when" datetime="2026-11-26T20:00:00+08:00">Thu, Nov 26 · 8:00 PM</time></div>
-          <h3 class="t-head"><button type="button" class="t-tog" aria-expanded="false" aria-controls="tb6"><span>Flesh and Blood&#x27;s Cindra becomes a Living Legend</span><i aria-hidden="true"></i></button></h3>
-          <div class="t-body" id="tb6"><div>
-            <p class="t-sum">Cindra, Dracai of Retribution reached Living Legend status in Classic Constructed on October 30, 2026, Legend Story Studios confirmed on November 26.</p>
-            <p class="t-src">Source: Flesh and Blood (official)</p>
-            <a class="t-more" href="news-2026-11-26-flesh-and-blood-s-cindra-becomes-a-living-legend.html">Read the full story ›</a>
-          </div></div>
+          <a class="t-link" href="news-2026-11-26-flesh-and-blood-s-cindra-becomes-a-living-legend.html">
+            <span class="t-pic"><img class="prod" src="img/hl-2026-11-26-616125.webp" alt="Cindra, Dracai of Retribution card" loading="lazy" decoding="async"></span>
+            <span class="t-txt">
+              <span class="t-top"><span class="mw-game">Flesh and Blood</span><time class="t-when" datetime="2026-11-26T20:00:00+08:00">Thu, Nov 26 · 8:00 PM</time></span>
+              <h3 class="t-head">Flesh and Blood&#x27;s Cindra becomes a Living Legend</h3>
+              
+              <span class="t-more">Read the story ›</span>
+            </span>
+          </a>
         </li>
         <li class="news-tile" data-game="GTA VI" style="--c:#7cf3ff">
-          <div class="t-top"><span class="mw-game">GTA VI</span><time class="t-when" datetime="2026-11-26T08:00:00+08:00">Thu, Nov 26 · 8:00 AM</time></div>
-          <h3 class="t-head"><button type="button" class="t-tog" aria-expanded="false" aria-controls="tb7"><span>Panini&#x27;s GTA VI Trading Cards land December 18</span><i aria-hidden="true"></i></button></h3>
-          <div class="t-body" id="tb7"><div>
-            <p class="t-sum">Panini&#x27;s officially licensed 70-card Grand Theft Auto VI Trading Card set reaches retail December 18, 2026, with a short-printed wrestling subset and Gold 1/1 parallels.</p>
-            <p class="t-src">Source: ICv2</p>
-            <a class="t-more" href="news-2026-11-26-panini-s-gta-vi-trading-cards-land-december-18.html">Read the full story ›</a>
-          </div></div>
+          <a class="t-link" href="news-2026-11-26-panini-s-gta-vi-trading-cards-land-december-18.html">
+            <span class="t-pic"><img src="img/clip73.jpg" alt="GTA VI news: Panini&#x27;s GTA VI Trading Cards land December 18" width="400" height="711" loading="lazy" decoding="async"></span>
+            <span class="t-txt">
+              <span class="t-top"><span class="mw-game">GTA VI</span><time class="t-when" datetime="2026-11-26T08:00:00+08:00">Thu, Nov 26 · 8:00 AM</time></span>
+              <h3 class="t-head">Panini&#x27;s GTA VI Trading Cards land December 18</h3>
+              
+              <span class="t-more">Read the story ›</span>
+            </span>
+          </a>
         </li>
         <li class="news-tile" data-game="Weiss Schwarz" style="--c:#7cf3ff">
-          <div class="t-top"><span class="mw-game">Weiss Schwarz</span><time class="t-when" datetime="2026-11-25T20:00:00+08:00">Wed, Nov 25 · 8:00 PM</time></div>
-          <h3 class="t-head"><button type="button" class="t-tog" aria-expanded="false" aria-controls="tb8"><span>Weiss Schwarz TCG: Beyblade X booster set lands May 7, 2027</span><i aria-hidden="true"></i></button></h3>
-          <div class="t-body" id="tb8"><div>
-            <p class="t-sum">Bushiroad&#x27;s Weiss Schwarz TCG: Beyblade X booster set reaches retail May 7, 2027, with 100 card types plus parallels and voice cast signatures.</p>
-            <p class="t-src">Source: ICv2</p>
-            <a class="t-more" href="news-2026-11-25-weiss-schwarz-tcg-beyblade-x-booster-set-lands-may-7-2027.html">Read the full story ›</a>
-          </div></div>
+          <a class="t-link" href="news-2026-11-25-weiss-schwarz-tcg-beyblade-x-booster-set-lands-may-7-2027.html">
+            <span class="t-pic"><img src="img/clip72.jpg" alt="Weiss Schwarz news: Weiss Schwarz TCG: Beyblade X booster set lands May 7, 2027" width="400" height="711" loading="lazy" decoding="async"></span>
+            <span class="t-txt">
+              <span class="t-top"><span class="mw-game">Weiss Schwarz</span><time class="t-when" datetime="2026-11-25T20:00:00+08:00">Wed, Nov 25 · 8:00 PM</time></span>
+              <h3 class="t-head">Weiss Schwarz TCG: Beyblade X booster set lands May 7, 2027</h3>
+              
+              <span class="t-more">Read the story ›</span>
+            </span>
+          </a>
         </li>
         <li class="news-tile" data-game="Magic" style="--c:#ff8a5c">
-          <div class="t-top"><span class="mw-game">Magic</span><time class="t-when" datetime="2026-11-25T08:00:00+08:00">Wed, Nov 25 · 8:00 AM</time></div>
-          <h3 class="t-head"><button type="button" class="t-tog" aria-expanded="false" aria-controls="tb9"><span>Wizards of the Coast sues a Magic proxy printing ring</span><i aria-hidden="true"></i></button></h3>
-          <div class="t-body" id="tb9"><div>
-            <p class="t-sum">Wizards of the Coast sued an alleged Utah proxy printing ring in federal court, calling its Magic proxies counterfeits, ICv2 reported November 24, 2026.</p>
-            <p class="t-src">Source: ICv2</p>
-            <a class="t-more" href="news-2026-11-25-wizards-of-the-coast-sues-a-magic-proxy-printing-ring.html">Read the full story ›</a>
-          </div></div>
+          <a class="t-link" href="news-2026-11-25-wizards-of-the-coast-sues-a-magic-proxy-printing-ring.html">
+            <span class="t-pic"><img src="img/clip71.jpg" alt="Magic news: Wizards of the Coast sues a Magic proxy printing ring" width="400" height="711" loading="lazy" decoding="async"></span>
+            <span class="t-txt">
+              <span class="t-top"><span class="mw-game">Magic</span><time class="t-when" datetime="2026-11-25T08:00:00+08:00">Wed, Nov 25 · 8:00 AM</time></span>
+              <h3 class="t-head">Wizards of the Coast sues a Magic proxy printing ring</h3>
+              
+              <span class="t-more">Read the story ›</span>
+            </span>
+          </a>
         </li>
         <li class="news-tile" data-game="Star Wars" style="--c:#cfd8ff">
-          <div class="t-top"><span class="mw-game">Star Wars</span><time class="t-when" datetime="2026-11-24T20:00:00+08:00">Tue, Nov 24 · 8:00 PM</time></div>
-          <h3 class="t-head"><button type="button" class="t-tog" aria-expanded="false" aria-controls="tb10"><span>Star Wars: Unlimited suspends Data Vault in Eternal</span><i aria-hidden="true"></i></button></h3>
-          <div class="t-body" id="tb10"><div>
-            <p class="t-sum">Star Wars: Unlimited suspended the Data Vault base from Eternal on November 23, 2026; suspensions now last three sets, so it&#x27;s out until Icons 2028 Edition.</p>
-            <p class="t-src">Source: Star Wars: Unlimited (official)</p>
-            <a class="t-more" href="news-2026-11-24-star-wars-unlimited-suspends-data-vault-in-eternal.html">Read the full story ›</a>
-          </div></div>
+          <a class="t-link" href="news-2026-11-24-star-wars-unlimited-suspends-data-vault-in-eternal.html">
+            <span class="t-pic"><img class="prod" src="img/hl-2026-11-24-621994.webp" alt="Data Vault card" loading="lazy" decoding="async"></span>
+            <span class="t-txt">
+              <span class="t-top"><span class="mw-game">Star Wars</span><time class="t-when" datetime="2026-11-24T20:00:00+08:00">Tue, Nov 24 · 8:00 PM</time></span>
+              <h3 class="t-head">Star Wars: Unlimited suspends Data Vault in Eternal</h3>
+              
+              <span class="t-more">Read the story ›</span>
+            </span>
+          </a>
         </li>
         <li class="news-tile" data-game="Pokémon" style="--c:#ffd23f">
-          <div class="t-top"><span class="mw-game">Pokémon</span><time class="t-when" datetime="2026-11-24T08:00:00+08:00">Tue, Nov 24 · 8:00 AM</time></div>
-          <h3 class="t-head"><button type="button" class="t-tog" aria-expanded="false" aria-controls="tb11"><span>Pokémon China makes 30 pure gold Pikachu cards</span><i aria-hidden="true"></i></button></h3>
-          <div class="t-body" id="tb11"><div>
-            <p class="t-sum">Pokémon China made 99.9% gold versions of all 30 Pikachu cards from 30th Celebration, on show in Shanghai from November 28 to December 27, 2026.</p>
-            <p class="t-src">Source: PokéBeach</p>
-            <a class="t-more" href="news-2026-11-24-pokemon-china-makes-30-pure-gold-pikachu-cards.html">Read the full story ›</a>
-          </div></div>
+          <a class="t-link" href="news-2026-11-24-pokemon-china-makes-30-pure-gold-pikachu-cards.html">
+            <span class="t-pic"><img src="img/clip69.jpg" alt="Pokémon news: Pokémon China makes 30 pure gold Pikachu cards" width="400" height="711" loading="lazy" decoding="async"></span>
+            <span class="t-txt">
+              <span class="t-top"><span class="mw-game">Pokémon</span><time class="t-when" datetime="2026-11-24T08:00:00+08:00">Tue, Nov 24 · 8:00 AM</time></span>
+              <h3 class="t-head">Pokémon China makes 30 pure gold Pikachu cards</h3>
+              
+              <span class="t-more">Read the story ›</span>
+            </span>
+          </a>
         </li>
         <li class="news-tile" data-game="Pokémon" style="--c:#ffd23f">
-          <div class="t-top"><span class="mw-game">Pokémon</span><time class="t-when" datetime="2026-11-23T20:00:00+08:00">Mon, Nov 23 · 8:00 PM</time></div>
-          <h3 class="t-head"><button type="button" class="t-tog" aria-expanded="false" aria-controls="tb12"><span>Pokémon&#x27;s Aura Seeker reveals four secret rares</span><i aria-hidden="true"></i></button></h3>
-          <div class="t-body" id="tb12"><div>
-            <p class="t-sum">Creatures revealed Blastoise, Hatterene and Hawlucha illustration rares and a Mega Lucario Z ex special illustration rare from Aura Seeker, out in Japan November 27, 2026.</p>
-            <p class="t-src">Source: PokéBeach</p>
-            <a class="t-more" href="news-2026-11-23-pokemon-s-aura-seeker-reveals-four-secret-rares.html">Read the full story ›</a>
-          </div></div>
+          <a class="t-link" href="news-2026-11-23-pokemon-s-aura-seeker-reveals-four-secret-rares.html">
+            <span class="t-pic"><img class="prod" src="img/hl-2026-11-23-735157.webp" alt="Aura Seeker booster pack" loading="lazy" decoding="async"></span>
+            <span class="t-txt">
+              <span class="t-top"><span class="mw-game">Pokémon</span><time class="t-when" datetime="2026-11-23T20:00:00+08:00">Mon, Nov 23 · 8:00 PM</time></span>
+              <h3 class="t-head">Pokémon&#x27;s Aura Seeker reveals four secret rares</h3>
+              
+              <span class="t-more">Read the story ›</span>
+            </span>
+          </a>
         </li>
         <li class="news-tile" data-game="Pokémon" style="--c:#ffd23f">
-          <div class="t-top"><span class="mw-game">Pokémon</span><time class="t-when" datetime="2026-11-23T08:00:00+08:00">Mon, Nov 23 · 8:00 AM</time></div>
-          <h3 class="t-head"><button type="button" class="t-tog" aria-expanded="false" aria-controls="tb13"><span>Brazil&#x27;s Vinícius Fernandez wins Pokémon TCG at LAIC</span><i aria-hidden="true"></i></button></h3>
-          <div class="t-body" id="tb13"><div>
-            <p class="t-sum">Brazil&#x27;s Vinícius Fernandez won the Pokémon TCG Masters title at the 2027 Latin America International Championships in São Paulo (Nov 20-22, 2026), topping 2,646 players.</p>
-            <p class="t-src">Source: Pokémon (official)</p>
-            <a class="t-more" href="news-2026-11-23-brazil-s-vinicius-fernandez-wins-pokemon-tcg-at-laic.html">Read the full story ›</a>
-          </div></div>
+          <a class="t-link" href="news-2026-11-23-brazil-s-vinicius-fernandez-wins-pokemon-tcg-at-laic.html">
+            <span class="t-pic"><img src="img/clip67.jpg" alt="Pokémon news: Brazil&#x27;s Vinícius Fernandez wins Pokémon TCG at LAIC" width="400" height="711" loading="lazy" decoding="async"></span>
+            <span class="t-txt">
+              <span class="t-top"><span class="mw-game">Pokémon</span><time class="t-when" datetime="2026-11-23T08:00:00+08:00">Mon, Nov 23 · 8:00 AM</time></span>
+              <h3 class="t-head">Brazil&#x27;s Vinícius Fernandez wins Pokémon TCG at LAIC</h3>
+              
+              <span class="t-more">Read the story ›</span>
+            </span>
+          </a>
         </li>
         <li class="news-tile" data-game="Dragon Ball" style="--c:#ffb347">
-          <div class="t-top"><span class="mw-game">Dragon Ball</span><time class="t-when" datetime="2026-11-22T20:00:00+08:00">Sun, Nov 22 · 8:00 PM</time></div>
-          <h3 class="t-head"><button type="button" class="t-tog" aria-expanded="false" aria-controls="tb14"><span>Dragon Ball Fusion World Finals start Jan 9 in Orlando</span><i aria-hidden="true"></i></button></h3>
-          <div class="t-body" id="tb14"><div>
-            <p class="t-sum">Dragon Ball Super Card Game Fusion World&#x27;s Championship 26-27 Finals run January 9 (Orlando) and January 16 (Santiago, Melbourne), plus London; top four go to Tokyo.</p>
-            <p class="t-src">Source: Dragon Ball Super Card Game Fusion World (official)</p>
-            <a class="t-more" href="news-2026-11-22-dragon-ball-fusion-world-finals-start-jan-9-in-orlando.html">Read the full story ›</a>
-          </div></div>
+          <a class="t-link" href="news-2026-11-22-dragon-ball-fusion-world-finals-start-jan-9-in-orlando.html">
+            <span class="t-pic"><img src="img/clip66.jpg" alt="Dragon Ball news: Dragon Ball Fusion World Finals start Jan 9 in Orlando" width="400" height="711" loading="lazy" decoding="async"></span>
+            <span class="t-txt">
+              <span class="t-top"><span class="mw-game">Dragon Ball</span><time class="t-when" datetime="2026-11-22T20:00:00+08:00">Sun, Nov 22 · 8:00 PM</time></span>
+              <h3 class="t-head">Dragon Ball Fusion World Finals start Jan 9 in Orlando</h3>
+              
+              <span class="t-more">Read the story ›</span>
+            </span>
+          </a>
         </li>
         <li class="news-tile" data-game="Pokémon" style="--c:#ffd23f">
-          <div class="t-top"><span class="mw-game">Pokémon</span><time class="t-when" datetime="2026-11-22T08:00:00+08:00">Sun, Nov 22 · 8:00 AM</time></div>
-          <h3 class="t-head"><button type="button" class="t-tog" aria-expanded="false" aria-controls="tb15"><span>Pokémon&#x27;s Aura Seeker hits Japan Nov 27, all cards out</span><i aria-hidden="true"></i></button></h3>
-          <div class="t-body" id="tb15"><div>
-            <p class="t-sum">Japan&#x27;s Aura Seeker expansion, starring Mega Lucario Z ex, releases November 27, 2026; all 78 main-set cards are revealed ahead of English Flowing Fists (Feb 6, 2027).</p>
-            <p class="t-src">Source: Pokémon Card Game (official, Japan); PokéBeach</p>
-            <a class="t-more" href="news-2026-11-22-pokemon-s-aura-seeker-hits-japan-nov-27-all-cards-out.html">Read the full story ›</a>
-          </div></div>
+          <a class="t-link" href="news-2026-11-22-pokemon-s-aura-seeker-hits-japan-nov-27-all-cards-out.html">
+            <span class="t-pic"><img class="prod" src="img/hl-2026-11-22-735156.webp" alt="Aura Seeker booster box" loading="lazy" decoding="async"></span>
+            <span class="t-txt">
+              <span class="t-top"><span class="mw-game">Pokémon</span><time class="t-when" datetime="2026-11-22T08:00:00+08:00">Sun, Nov 22 · 8:00 AM</time></span>
+              <h3 class="t-head">Pokémon&#x27;s Aura Seeker hits Japan Nov 27, all cards out</h3>
+              
+              <span class="t-more">Read the story ›</span>
+            </span>
+          </a>
         </li>
         <li class="news-tile" data-game="Magic" style="--c:#ff8a5c">
-          <div class="t-top"><span class="mw-game">Magic</span><time class="t-when" datetime="2026-11-21T20:00:00+08:00">Sat, Nov 21 · 8:00 PM</time></div>
-          <h3 class="t-head"><button type="button" class="t-tog" aria-expanded="false" aria-controls="tb16"><span>Magic&#x27;s Star Trek Commander Party runs Nov 20-26</span><i aria-hidden="true"></i></button></h3>
-          <div class="t-body" id="tb16"><div>
-            <p class="t-sum">Magic: The Gathering | Star Trek Commander Party runs in WPN stores November 20-26, 2026 (again January 15-21, 2027), with Highly Illogical or Munitions Enthusiast promos.</p>
-            <p class="t-src">Source: Magic: The Gathering (official); Wizards Play Network</p>
-            <a class="t-more" href="news-2026-11-21-magic-s-star-trek-commander-party-runs-nov-20-26.html">Read the full story ›</a>
-          </div></div>
+          <a class="t-link" href="news-2026-11-21-magic-s-star-trek-commander-party-runs-nov-20-26.html">
+            <span class="t-pic"><img class="prod" src="img/hl-2026-11-21-706167.webp" alt="Star Trek Commander Deck: Federation Fleet" loading="lazy" decoding="async"></span>
+            <span class="t-txt">
+              <span class="t-top"><span class="mw-game">Magic</span><time class="t-when" datetime="2026-11-21T20:00:00+08:00">Sat, Nov 21 · 8:00 PM</time></span>
+              <h3 class="t-head">Magic&#x27;s Star Trek Commander Party runs Nov 20-26</h3>
+              
+              <span class="t-more">Read the story ›</span>
+            </span>
+          </a>
         </li>
         <li class="news-tile" data-game="Lorcana" style="--c:#9d8cff">
-          <div class="t-top"><span class="mw-game">Lorcana</span><time class="t-when" datetime="2026-11-21T08:00:00+08:00">Sat, Nov 21 · 8:00 AM</time></div>
-          <h3 class="t-head"><button type="button" class="t-tog" aria-expanded="false" aria-controls="tb17"><span>Disney Lorcana is going digital: every card, crossplay</span><i aria-hidden="true"></i></button></h3>
-          <div class="t-body" id="tb17"><div>
-            <p class="t-sum">Ravensburger&#x27;s first Disney Lorcana digital game dev blog (November 20, 2026) promises every card from every set, mobile and desktop crossplay and ranked play; no release date yet.</p>
-            <p class="t-src">Source: Disney Lorcana (official)</p>
-            <a class="t-more" href="news-2026-11-21-disney-lorcana-is-going-digital-every-card-crossplay.html">Read the full story ›</a>
-          </div></div>
+          <a class="t-link" href="news-2026-11-21-disney-lorcana-is-going-digital-every-card-crossplay.html">
+            <span class="t-pic"><img src="img/clip63.jpg" alt="Lorcana news: Disney Lorcana is going digital: every card, crossplay" width="400" height="711" loading="lazy" decoding="async"></span>
+            <span class="t-txt">
+              <span class="t-top"><span class="mw-game">Lorcana</span><time class="t-when" datetime="2026-11-21T08:00:00+08:00">Sat, Nov 21 · 8:00 AM</time></span>
+              <h3 class="t-head">Disney Lorcana is going digital: every card, crossplay</h3>
+              
+              <span class="t-more">Read the story ›</span>
+            </span>
+          </a>
         </li>
         <li class="news-tile" data-game="Lorcana" style="--c:#9d8cff">
-          <div class="t-top"><span class="mw-game">Lorcana</span><time class="t-when" datetime="2026-11-20T20:00:00+08:00">Fri, Nov 20 · 8:00 PM</time></div>
-          <h3 class="t-head"><button type="button" class="t-tog" aria-expanded="false" aria-controls="tb18"><span>Disney Lorcana returns to EPCOT with a Figment glimmer</span><i aria-hidden="true"></i></button></h3>
-          <div class="t-body" id="tb18"><div>
-            <p class="t-sum">Disney Lorcana returns to EPCOT International Festival of the Arts January 15 to March 1, 2027, with a festival-only Figment glimmer and Minnie, Belle and Alice promos.</p>
-            <p class="t-src">Source: Disney Lorcana (official)</p>
-            <a class="t-more" href="news-2026-11-20-disney-lorcana-returns-to-epcot-with-a-figment-glimmer.html">Read the full story ›</a>
-          </div></div>
+          <a class="t-link" href="news-2026-11-20-disney-lorcana-returns-to-epcot-with-a-figment-glimmer.html">
+            <span class="t-pic"><img src="img/clip62.jpg" alt="Lorcana news: Disney Lorcana returns to EPCOT with a Figment glimmer" width="400" height="711" loading="lazy" decoding="async"></span>
+            <span class="t-txt">
+              <span class="t-top"><span class="mw-game">Lorcana</span><time class="t-when" datetime="2026-11-20T20:00:00+08:00">Fri, Nov 20 · 8:00 PM</time></span>
+              <h3 class="t-head">Disney Lorcana returns to EPCOT with a Figment glimmer</h3>
+              
+              <span class="t-more">Read the story ›</span>
+            </span>
+          </a>
         </li>
         <li class="news-tile" data-game="Pokémon" style="--c:#ffd23f">
-          <div class="t-top"><span class="mw-game">Pokémon</span><time class="t-when" datetime="2026-11-20T08:00:00+08:00">Fri, Nov 20 · 8:00 AM</time></div>
-          <h3 class="t-head"><button type="button" class="t-tog" aria-expanded="false" aria-controls="tb19"><span>Pokémon TCG&#x27;s Flowing Fists revealed for Feb 6, 2027</span><i aria-hidden="true"></i></button></h3>
-          <div class="t-body" id="tb19"><div>
-            <p class="t-sum">The Pokémon Company&#x27;s Mega Evolution—Flowing Fists releases February 6, 2027 with over 110 cards, led by Mega Lucario Z ex and Mega Garchomp Z ex.</p>
-            <p class="t-src">Source: Pokémon (official); ICv2</p>
-            <a class="t-more" href="news-2026-11-20-pokemon-tcg-s-flowing-fists-revealed-for-feb-6-2027.html">Read the full story ›</a>
-          </div></div>
+          <a class="t-link" href="news-2026-11-20-pokemon-tcg-s-flowing-fists-revealed-for-feb-6-2027.html">
+            <span class="t-pic"><img class="prod" src="img/hl-2026-11-20-735050.webp" alt="Flowing Fists Elite Trainer Box" loading="lazy" decoding="async"></span>
+            <span class="t-txt">
+              <span class="t-top"><span class="mw-game">Pokémon</span><time class="t-when" datetime="2026-11-20T08:00:00+08:00">Fri, Nov 20 · 8:00 AM</time></span>
+              <h3 class="t-head">Pokémon TCG&#x27;s Flowing Fists revealed for Feb 6, 2027</h3>
+              
+              <span class="t-more">Read the story ›</span>
+            </span>
+          </a>
         </li>
         <li class="news-tile" data-game="Magic" style="--c:#ff8a5c">
-          <div class="t-top"><span class="mw-game">Magic</span><time class="t-when" datetime="2026-11-19T20:00:00+08:00">Thu, Nov 19 · 8:00 PM</time></div>
-          <h3 class="t-head"><button type="button" class="t-tog" aria-expanded="false" aria-controls="tb20"><span>Magic&#x27;s Dune Secret Lair Superdrop lands November 30</span><i aria-hidden="true"></i></button></h3>
-          <div class="t-body" id="tb20"><div>
-            <p class="t-sum">Secret Lair x Dune, My Arrakis, My Superdrop, launches November 30, 2026 with eight new-to-Magic Dune legends and a new Shai-Hulud card.</p>
-            <p class="t-src">Source: Magic: The Gathering (official)</p>
-            <a class="t-more" href="news-2026-11-19-magic-s-dune-secret-lair-superdrop-lands-november-30.html">Read the full story ›</a>
-          </div></div>
+          <a class="t-link" href="news-2026-11-19-magic-s-dune-secret-lair-superdrop-lands-november-30.html">
+            <span class="t-pic"><img src="img/clip60.jpg" alt="Magic news: Magic&#x27;s Dune Secret Lair Superdrop lands November 30" width="400" height="711" loading="lazy" decoding="async"></span>
+            <span class="t-txt">
+              <span class="t-top"><span class="mw-game">Magic</span><time class="t-when" datetime="2026-11-19T20:00:00+08:00">Thu, Nov 19 · 8:00 PM</time></span>
+              <h3 class="t-head">Magic&#x27;s Dune Secret Lair Superdrop lands November 30</h3>
+              
+              <span class="t-more">Read the story ›</span>
+            </span>
+          </a>
         </li>
         <li class="news-tile" data-game="Pokémon" style="--c:#ffd23f">
-          <div class="t-top"><span class="mw-game">Pokémon</span><time class="t-when" datetime="2026-11-19T08:00:00+08:00">Thu, Nov 19 · 8:00 AM</time></div>
-          <h3 class="t-head"><button type="button" class="t-tog" aria-expanded="false" aria-controls="tb21"><span>Pokémon LAIC 2027 streams this weekend with free TCG Live packs</span><i aria-hidden="true"></i></button></h3>
-          <div class="t-body" id="tb21"><div>
-            <p class="t-sum">Pokémon&#x27;s 2027 Latin America International Championships run November 20-22, 2026; watching on Twitch unlocks free Delta Reign packs and Raikou ex cards in Pokémon TCG Live.</p>
-            <p class="t-src">Source: Pokémon (official)</p>
-            <a class="t-more" href="news-2026-11-19-pokemon-laic-2027-streams-this-weekend-with-free-tcg-live-packs.html">Read the full story ›</a>
-          </div></div>
+          <a class="t-link" href="news-2026-11-19-pokemon-laic-2027-streams-this-weekend-with-free-tcg-live-packs.html">
+            <span class="t-pic"><img src="img/clip59.jpg" alt="Pokémon news: Pokémon LAIC 2027 streams this weekend with free TCG Live packs" width="400" height="711" loading="lazy" decoding="async"></span>
+            <span class="t-txt">
+              <span class="t-top"><span class="mw-game">Pokémon</span><time class="t-when" datetime="2026-11-19T08:00:00+08:00">Thu, Nov 19 · 8:00 AM</time></span>
+              <h3 class="t-head">Pokémon LAIC 2027 streams this weekend with free TCG Live packs</h3>
+              
+              <span class="t-more">Read the story ›</span>
+            </span>
+          </a>
         </li>
         <li class="news-tile" data-game="Magic" style="--c:#ff8a5c">
-          <div class="t-top"><span class="mw-game">Magic</span><time class="t-when" datetime="2026-11-18T20:00:00+08:00">Wed, Nov 18 · 8:00 PM</time></div>
-          <h3 class="t-head"><button type="button" class="t-tog" aria-expanded="false" aria-controls="tb22"><span>Magic&#x27;s Nauctis drops Play Boosters for Booster Packs</span><i aria-hidden="true"></i></button></h3>
-          <div class="t-body" id="tb22"><div>
-            <p class="t-sum">Nauctis: The Sunken Realm (February 5, 2027) sells 14-card Booster Packs, 30 per box, instead of Play Boosters, and Collector Boosters drop from 15 cards to 12.</p>
-            <p class="t-src">Source: ICv2; Magic: The Gathering (official)</p>
-            <a class="t-more" href="news-2026-11-18-magic-s-nauctis-drops-play-boosters-for-booster-packs.html">Read the full story ›</a>
-          </div></div>
+          <a class="t-link" href="news-2026-11-18-magic-s-nauctis-drops-play-boosters-for-booster-packs.html">
+            <span class="t-pic"><img class="prod" src="img/hl-2026-11-18-733550.webp" alt="Nauctis: The Sunken Realm booster pack" loading="lazy" decoding="async"></span>
+            <span class="t-txt">
+              <span class="t-top"><span class="mw-game">Magic</span><time class="t-when" datetime="2026-11-18T20:00:00+08:00">Wed, Nov 18 · 8:00 PM</time></span>
+              <h3 class="t-head">Magic&#x27;s Nauctis drops Play Boosters for Booster Packs</h3>
+              
+              <span class="t-more">Read the story ›</span>
+            </span>
+          </a>
         </li>
         <li class="news-tile" data-game="Riftbound" style="--c:#5ce1ff">
-          <div class="t-top"><span class="mw-game">Riftbound</span><time class="t-when" datetime="2026-11-18T08:00:00+08:00">Wed, Nov 18 · 8:00 AM</time></div>
-          <h3 class="t-head"><button type="button" class="t-tog" aria-expanded="false" aria-controls="tb23"><span>Riftbound&#x27;s Convergence Fest hits Vegas Dec 11-13</span><i aria-hidden="true"></i></button></h3>
-          <div class="t-body" id="tb23"><div>
-            <p class="t-sum">Riftbound&#x27;s Convergence Fest runs December 11-13, 2026 in Las Vegas, and participating US stores give out an exclusive Ionic Spark battlefield promo December 9-15.</p>
-            <p class="t-src">Source: Riftbound (official)</p>
-            <a class="t-more" href="news-2026-11-18-riftbound-s-convergence-fest-hits-vegas-dec-11-13.html">Read the full story ›</a>
-          </div></div>
+          <a class="t-link" href="news-2026-11-18-riftbound-s-convergence-fest-hits-vegas-dec-11-13.html">
+            <span class="t-pic"><img src="img/clip57.jpg" alt="Riftbound news: Riftbound&#x27;s Convergence Fest hits Vegas Dec 11-13" width="400" height="711" loading="lazy" decoding="async"></span>
+            <span class="t-txt">
+              <span class="t-top"><span class="mw-game">Riftbound</span><time class="t-when" datetime="2026-11-18T08:00:00+08:00">Wed, Nov 18 · 8:00 AM</time></span>
+              <h3 class="t-head">Riftbound&#x27;s Convergence Fest hits Vegas Dec 11-13</h3>
+              
+              <span class="t-more">Read the story ›</span>
+            </span>
+          </a>
         </li>
         <li class="news-tile" data-game="Pokémon" style="--c:#ffd23f">
-          <div class="t-top"><span class="mw-game">Pokémon</span><time class="t-when" datetime="2026-11-17T20:00:00+08:00">Tue, Nov 17 · 8:00 PM</time></div>
-          <h3 class="t-head"><button type="button" class="t-tog" aria-expanded="false" aria-controls="tb24"><span>New Pokémon League prizes and stamped promos from Dec 1</span><i aria-hidden="true"></i></button></h3>
-          <div class="t-body" id="tb24"><div>
-            <p class="t-sum">From December 1, 2026, Play! Pokémon Stores add stamped Cinderace, Lunatone and Mega Signal promos and a Mega Rayquaza playmat for League Cup winners.</p>
-            <p class="t-src">Source: Pokémon (official)</p>
-            <a class="t-more" href="news-2026-11-17-new-pokemon-league-prizes-and-stamped-promos-from-dec-1.html">Read the full story ›</a>
-          </div></div>
+          <a class="t-link" href="news-2026-11-17-new-pokemon-league-prizes-and-stamped-promos-from-dec-1.html">
+            <span class="t-pic"><img src="img/clip56.jpg" alt="Pokémon news: New Pokémon League prizes and stamped promos from Dec 1" width="400" height="711" loading="lazy" decoding="async"></span>
+            <span class="t-txt">
+              <span class="t-top"><span class="mw-game">Pokémon</span><time class="t-when" datetime="2026-11-17T20:00:00+08:00">Tue, Nov 17 · 8:00 PM</time></span>
+              <h3 class="t-head">New Pokémon League prizes and stamped promos from Dec 1</h3>
+              
+              <span class="t-more">Read the story ›</span>
+            </span>
+          </a>
         </li>
         <li class="news-tile" data-game="Star Wars" style="--c:#cfd8ff">
-          <div class="t-top"><span class="mw-game">Star Wars</span><time class="t-when" datetime="2026-11-17T08:00:00+08:00">Tue, Nov 17 · 8:00 AM</time></div>
-          <h3 class="t-head"><button type="button" class="t-tog" aria-expanded="false" aria-controls="tb25"><span>Star Wars: Unlimited&#x27;s Icons 2027 Edition lands Nov 20</span><i aria-hidden="true"></i></button></h3>
-          <div class="t-body" id="tb25"><div>
-            <p class="t-sum">Star Wars: Unlimited&#x27;s Icons 2027 Edition, a mini-set of over 190 cards, releases November 20, 2026, with a Darth Vader and Leia Organa Starter Box.</p>
-            <p class="t-src">Source: Star Wars: Unlimited (official)</p>
-            <a class="t-more" href="news-2026-11-17-star-wars-unlimited-s-icons-2027-edition-lands-nov-20.html">Read the full story ›</a>
-          </div></div>
+          <a class="t-link" href="news-2026-11-17-star-wars-unlimited-s-icons-2027-edition-lands-nov-20.html">
+            <span class="t-pic"><img class="prod" src="img/hl-2026-11-17-719671.webp" alt="Icons 2027 Edition booster display" loading="lazy" decoding="async"></span>
+            <span class="t-txt">
+              <span class="t-top"><span class="mw-game">Star Wars</span><time class="t-when" datetime="2026-11-17T08:00:00+08:00">Tue, Nov 17 · 8:00 AM</time></span>
+              <h3 class="t-head">Star Wars: Unlimited&#x27;s Icons 2027 Edition lands Nov 20</h3>
+              
+              <span class="t-more">Read the story ›</span>
+            </span>
+          </a>
         </li>
         <li class="news-tile" data-game="One Piece" style="--c:#ff5c7a">
-          <div class="t-top"><span class="mw-game">One Piece</span><time class="t-when" datetime="2026-11-16T20:00:00+08:00">Mon, Nov 16 · 8:00 PM</time></div>
-          <h3 class="t-head"><button type="button" class="t-tog" aria-expanded="false" aria-controls="tb26"><span>One Piece&#x27;s OP-18 The Dominance of God lands Nov 20</span><i aria-hidden="true"></i></button></h3>
-          <div class="t-body" id="tb26"><div>
-            <p class="t-sum">One Piece Card Game&#x27;s OP-18 The Dominance of God releases in English on November 20, 2026, with six new Leaders and a 4th Anniversary Event running to December 17.</p>
-            <p class="t-src">Source: One Piece Card Game (official)</p>
-            <a class="t-more" href="news-2026-11-16-one-piece-s-op-18-the-dominance-of-god-lands-nov-20.html">Read the full story ›</a>
-          </div></div>
+          <a class="t-link" href="news-2026-11-16-one-piece-s-op-18-the-dominance-of-god-lands-nov-20.html">
+            <span class="t-pic"><img class="prod" src="img/hl-2026-11-16-712901.webp" alt="The Dominance of God booster box" loading="lazy" decoding="async"></span>
+            <span class="t-txt">
+              <span class="t-top"><span class="mw-game">One Piece</span><time class="t-when" datetime="2026-11-16T20:00:00+08:00">Mon, Nov 16 · 8:00 PM</time></span>
+              <h3 class="t-head">One Piece&#x27;s OP-18 The Dominance of God lands Nov 20</h3>
+              
+              <span class="t-more">Read the story ›</span>
+            </span>
+          </a>
         </li>
         <li class="news-tile" data-game="Magic" style="--c:#ff8a5c">
-          <div class="t-top"><span class="mw-game">Magic</span><time class="t-when" datetime="2026-11-16T08:00:00+08:00">Mon, Nov 16 · 8:00 AM</time></div>
-          <h3 class="t-head"><button type="button" class="t-tog" aria-expanded="false" aria-controls="tb27"><span>Stefan Schütz wins Magic World Championship 32</span><i aria-hidden="true"></i></button></h3>
-          <div class="t-body" id="tb27"><div>
-            <p class="t-sum">Stefan Schütz won Magic World Championship 32 in Atlanta on November 15, 2026 with Izzet Mission, taking the $100,000 first prize.</p>
-            <p class="t-src">Source: Magic: The Gathering (official)</p>
-            <a class="t-more" href="news-2026-11-16-stefan-schutz-wins-magic-world-championship-32.html">Read the full story ›</a>
-          </div></div>
+          <a class="t-link" href="news-2026-11-16-stefan-schutz-wins-magic-world-championship-32.html">
+            <span class="t-pic"><img src="img/clip53.jpg" alt="Magic news: Stefan Schütz wins Magic World Championship 32" width="400" height="711" loading="lazy" decoding="async"></span>
+            <span class="t-txt">
+              <span class="t-top"><span class="mw-game">Magic</span><time class="t-when" datetime="2026-11-16T08:00:00+08:00">Mon, Nov 16 · 8:00 AM</time></span>
+              <h3 class="t-head">Stefan Schütz wins Magic World Championship 32</h3>
+              
+              <span class="t-more">Read the story ›</span>
+            </span>
+          </a>
         </li>
         <li class="news-tile" data-game="Magic" style="--c:#ff8a5c">
-          <div class="t-top"><span class="mw-game">Magic</span><time class="t-when" datetime="2026-11-15T20:00:00+08:00">Sun, Nov 15 · 8:00 PM</time></div>
-          <h3 class="t-head"><button type="button" class="t-tog" aria-expanded="false" aria-controls="tb28"><span>Magic&#x27;s first God Packs arrive with Nauctis</span><i aria-hidden="true"></i></button></h3>
-          <div class="t-body" id="tb28"><div>
-            <p class="t-sum">Nauctis: The Sunken Realm (February 5, 2027) brings Magic&#x27;s first God Packs: about 1 in 1,000 Booster Packs is all rares and mythics, plus ~500 Abyssal Lotus headliners.</p>
-            <p class="t-src">Source: Magic: The Gathering (official)</p>
-            <a class="t-more" href="news-2026-11-15-magic-s-first-god-packs-arrive-with-nauctis.html">Read the full story ›</a>
-          </div></div>
+          <a class="t-link" href="news-2026-11-15-magic-s-first-god-packs-arrive-with-nauctis.html">
+            <span class="t-pic"><img class="prod" src="img/hl-2026-11-15-733553.webp" alt="Nauctis: The Sunken Realm collector booster pack" loading="lazy" decoding="async"></span>
+            <span class="t-txt">
+              <span class="t-top"><span class="mw-game">Magic</span><time class="t-when" datetime="2026-11-15T20:00:00+08:00">Sun, Nov 15 · 8:00 PM</time></span>
+              <h3 class="t-head">Magic&#x27;s first God Packs arrive with Nauctis</h3>
+              
+              <span class="t-more">Read the story ›</span>
+            </span>
+          </a>
         </li>
         <li class="news-tile" data-game="Yu-Gi-Oh!" style="--c:#c58cff">
-          <div class="t-top"><span class="mw-game">Yu-Gi-Oh!</span><time class="t-when" datetime="2026-11-15T08:00:00+08:00">Sun, Nov 15 · 8:00 AM</time></div>
-          <h3 class="t-head"><button type="button" class="t-tog" aria-expanded="false" aria-controls="tb29"><span>Yu-Gi-Oh!&#x27;s HERO Force Structure Deck goes all-foil</span><i aria-hidden="true"></i></button></h3>
-          <div class="t-body" id="tb29"><div>
-            <p class="t-sum">Konami&#x27;s 55-card all-foil Structure Deck of Jaden and Aster&#x27;s HEROes arrives February 26, 2027, with two brand-new Ultra Rare cards and a bonus Secret Rare.</p>
-            <p class="t-src">Source: Yu-Gi-Oh! TCG (official); ICv2</p>
-            <a class="t-more" href="news-2026-11-15-yu-gi-oh-s-hero-force-structure-deck-goes-all-foil.html">Read the full story ›</a>
-          </div></div>
+          <a class="t-link" href="news-2026-11-15-yu-gi-oh-s-hero-force-structure-deck-goes-all-foil.html">
+            <span class="t-pic"><img src="img/clip51.jpg" alt="Yu-Gi-Oh! news: Yu-Gi-Oh!&#x27;s HERO Force Structure Deck goes all-foil" width="400" height="711" loading="lazy" decoding="async"></span>
+            <span class="t-txt">
+              <span class="t-top"><span class="mw-game">Yu-Gi-Oh!</span><time class="t-when" datetime="2026-11-15T08:00:00+08:00">Sun, Nov 15 · 8:00 AM</time></span>
+              <h3 class="t-head">Yu-Gi-Oh!&#x27;s HERO Force Structure Deck goes all-foil</h3>
+              
+              <span class="t-more">Read the story ›</span>
+            </span>
+          </a>
         </li>
         <li class="news-tile" data-game="Magic" style="--c:#ff8a5c">
-          <div class="t-top"><span class="mw-game">Magic</span><time class="t-when" datetime="2026-11-14T20:00:00+08:00">Sat, Nov 14 · 8:00 PM</time></div>
-          <h3 class="t-head"><button type="button" class="t-tog" aria-expanded="false" aria-controls="tb30"><span>Magic&#x27;s Planeswalker series comes to Netflix in 2027</span><i aria-hidden="true"></i></button></h3>
-          <div class="t-body" id="tb30"><div>
-            <p class="t-sum">Netflix revealed PLANESWALKER on November 13, 2026: an animated Magic: The Gathering series centered on Chandra, premiering in 2027.</p>
-            <p class="t-src">Source: Magic: The Gathering (official)</p>
-            <a class="t-more" href="news-2026-11-14-magic-s-planeswalker-series-comes-to-netflix-in-2027.html">Read the full story ›</a>
-          </div></div>
+          <a class="t-link" href="news-2026-11-14-magic-s-planeswalker-series-comes-to-netflix-in-2027.html">
+            <span class="t-pic"><img src="img/clip50.jpg" alt="Magic news: Magic&#x27;s Planeswalker series comes to Netflix in 2027" width="400" height="711" loading="lazy" decoding="async"></span>
+            <span class="t-txt">
+              <span class="t-top"><span class="mw-game">Magic</span><time class="t-when" datetime="2026-11-14T20:00:00+08:00">Sat, Nov 14 · 8:00 PM</time></span>
+              <h3 class="t-head">Magic&#x27;s Planeswalker series comes to Netflix in 2027</h3>
+              
+              <span class="t-more">Read the story ›</span>
+            </span>
+          </a>
         </li>
         <li class="news-tile" data-game="Riftbound" style="--c:#5ce1ff">
-          <div class="t-top"><span class="mw-game">Riftbound</span><time class="t-when" datetime="2026-11-14T08:00:00+08:00">Sat, Nov 14 · 8:00 AM</time></div>
-          <h3 class="t-head"><button type="button" class="t-tog" aria-expanded="false" aria-controls="tb31"><span>Riftbound bans Riven, Dazzling Aurora and more</span><i aria-hidden="true"></i></button></h3>
-          <div class="t-body" id="tb31"><div>
-            <p class="t-sum">Riftbound&#x27;s Radiance ban list adds eight cards and two battlefields to Standard and 2v2 Constructed, effective Monday, November 23, 2026.</p>
-            <p class="t-src">Source: Riftbound (official)</p>
-            <a class="t-more" href="news-2026-11-14-riftbound-bans-riven-dazzling-aurora-and-more.html">Read the full story ›</a>
-          </div></div>
+          <a class="t-link" href="news-2026-11-14-riftbound-bans-riven-dazzling-aurora-and-more.html">
+            <span class="t-pic"><img class="prod" src="img/hl-2026-11-14-722907.webp" alt="Riven, Broken Blade card" loading="lazy" decoding="async"></span>
+            <span class="t-txt">
+              <span class="t-top"><span class="mw-game">Riftbound</span><time class="t-when" datetime="2026-11-14T08:00:00+08:00">Sat, Nov 14 · 8:00 AM</time></span>
+              <h3 class="t-head">Riftbound bans Riven, Dazzling Aurora and more</h3>
+              
+              <span class="t-more">Read the story ›</span>
+            </span>
+          </a>
         </li>
         <li class="news-tile" data-game="Pokémon" style="--c:#ffd23f">
-          <div class="t-top"><span class="mw-game">Pokémon</span><time class="t-when" datetime="2026-11-13T20:00:00+08:00">Fri, Nov 13 · 8:00 PM</time></div>
-          <h3 class="t-head"><button type="button" class="t-tog" aria-expanded="false" aria-controls="tb32"><span>Pokémon Day 2027 Collection lands January 29</span><i aria-hidden="true"></i></button></h3>
-          <div class="t-body" id="tb32"><div>
-            <p class="t-sum">The Pokémon Day 2027 Collection reaches stores January 29, 2027, with a stamped foil Pikachu promo, three booster packs, a coin and a TCG Live code card.</p>
-            <p class="t-src">Source: ICv2</p>
-            <a class="t-more" href="news-2026-11-13-pokemon-day-2027-collection-lands-january-29.html">Read the full story ›</a>
-          </div></div>
+          <a class="t-link" href="news-2026-11-13-pokemon-day-2027-collection-lands-january-29.html">
+            <span class="t-pic"><img src="img/clip48.jpg" alt="Pokémon news: Pokémon Day 2027 Collection lands January 29" width="400" height="711" loading="lazy" decoding="async"></span>
+            <span class="t-txt">
+              <span class="t-top"><span class="mw-game">Pokémon</span><time class="t-when" datetime="2026-11-13T20:00:00+08:00">Fri, Nov 13 · 8:00 PM</time></span>
+              <h3 class="t-head">Pokémon Day 2027 Collection lands January 29</h3>
+              
+              <span class="t-more">Read the story ›</span>
+            </span>
+          </a>
         </li>
         <li class="news-tile" data-game="Magic" style="--c:#ff8a5c">
-          <div class="t-top"><span class="mw-game">Magic</span><time class="t-when" datetime="2026-11-13T08:00:00+08:00">Fri, Nov 13 · 8:00 AM</time></div>
-          <h3 class="t-head"><button type="button" class="t-tog" aria-expanded="false" aria-controls="tb33"><span>Magic&#x27;s Star Trek is out; To Boldly Go league starts</span><i aria-hidden="true"></i></button></h3>
-          <div class="t-body" id="tb33"><div>
-            <p class="t-sum">Magic: The Gathering | Star Trek releases November 13, 2026, and the To Boldly Go sealed league runs in stores through January 28, 2027.</p>
-            <p class="t-src">Source: Wizards of the Coast (WPN)</p>
-            <a class="t-more" href="news-2026-11-13-magic-s-star-trek-is-out-to-boldly-go-league-starts.html">Read the full story ›</a>
-          </div></div>
+          <a class="t-link" href="news-2026-11-13-magic-s-star-trek-is-out-to-boldly-go-league-starts.html">
+            <span class="t-pic"><img class="prod" src="img/hl-2026-11-13-706136.webp" alt="Star Trek play booster pack" loading="lazy" decoding="async"></span>
+            <span class="t-txt">
+              <span class="t-top"><span class="mw-game">Magic</span><time class="t-when" datetime="2026-11-13T08:00:00+08:00">Fri, Nov 13 · 8:00 AM</time></span>
+              <h3 class="t-head">Magic&#x27;s Star Trek is out; To Boldly Go league starts</h3>
+              
+              <span class="t-more">Read the story ›</span>
+            </span>
+          </a>
         </li>
         <li class="news-tile" data-game="My Little Pony" style="--c:#7cf3ff">
-          <div class="t-top"><span class="mw-game">My Little Pony</span><time class="t-when" datetime="2026-11-12T20:00:00+08:00">Thu, Nov 12 · 8:00 PM</time></div>
-          <h3 class="t-head"><button type="button" class="t-tog" aria-expanded="false" aria-controls="tb34"><span>My Little Pony TCG&#x27;s The Coronation lands Feb 19</span><i aria-hidden="true"></i></button></h3>
-          <div class="t-body" id="tb34"><div>
-            <p class="t-sum">Kayou&#x27;s fifth English My Little Pony TCG booster set, The Coronation, reaches retail February 19, 2027, with new mechanics Leap In, Revelation and Triumph.</p>
-            <p class="t-src">Source: ICv2</p>
-            <a class="t-more" href="news-2026-11-12-my-little-pony-tcg-s-the-coronation-lands-feb-19.html">Read the full story ›</a>
-          </div></div>
+          <a class="t-link" href="news-2026-11-12-my-little-pony-tcg-s-the-coronation-lands-feb-19.html">
+            <span class="t-pic"><img src="img/clip46.jpg" alt="My Little Pony news: My Little Pony TCG&#x27;s The Coronation lands Feb 19" width="400" height="711" loading="lazy" decoding="async"></span>
+            <span class="t-txt">
+              <span class="t-top"><span class="mw-game">My Little Pony</span><time class="t-when" datetime="2026-11-12T20:00:00+08:00">Thu, Nov 12 · 8:00 PM</time></span>
+              <h3 class="t-head">My Little Pony TCG&#x27;s The Coronation lands Feb 19</h3>
+              
+              <span class="t-more">Read the story ›</span>
+            </span>
+          </a>
         </li>
       </ol>
     </div>
@@ -1661,10 +1743,6 @@ html{font-synthesis-weight:none}
     cov.addEventListener('pointermove',e=>{const r=cov.getBoundingClientRect();cov.classList.add('hover');
       ch.style.setProperty('--hx',((e.clientX-r.left)/r.width*100).toFixed(1)+'%');ch.style.setProperty('--hy',((e.clientY-r.top)/r.height*100).toFixed(1)+'%')});
     cov.addEventListener('pointerleave',()=>{cov.classList.remove('hover');ch.style.removeProperty('--hx');ch.style.removeProperty('--hy')})});
-  /* tap a box to open its story, tap again to close (Nov 16) */
-  document.querySelectorAll('.news-tile').forEach(t=>{const b=t.querySelector('.t-tog');if(!b)return;
-    const flip=()=>{const o=!t.classList.contains('open');t.classList.toggle('open',o);b.setAttribute('aria-expanded',String(o))};
-    t.addEventListener('click',ev=>{if(ev.target.closest('a'))return;flip()})});
   /* game filter */
   const chips=[...document.querySelectorAll('.chip')],tiles=[...document.querySelectorAll('.news-tile')],cnt=document.getElementById('newsCount');
   chips.forEach(c=>c.addEventListener('click',()=>{chips.forEach(x=>x.setAttribute('aria-pressed',String(x===c)));const g=c.dataset.g;let n=0;
