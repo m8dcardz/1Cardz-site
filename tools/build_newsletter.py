@@ -61,16 +61,29 @@ for no_, d in sorted(issues.items(), key=lambda kv: kv[0], reverse=True):
     if d is not iss:
         cov = re.search(r'<template id="mzCover">(.*?)</template>', h_, flags=re.S)
         past.append((no_, d, cov.group(1) if cov else ''))
+def _qr(no_):
+    """QR code on each past-issue slab label (user, Nov 29, 2026): opens that issue (https://1cardz.news/newsletter#N: kept to 32 characters so it is a small version-2 code that still scans at 22 px).
+    Made with segno once and cached in tools/nl_qr/ so builds without segno still show it."""
+    f = root / 'tools' / 'nl_qr' / f'issue-{no_}.svg'
+    if not f.exists():
+        try:
+            import io, segno
+            b = io.BytesIO(); segno.make(f'https://1cardz.news/newsletter#{int(no_)}', error='l', micro=False).save(
+                b, kind='svg', border=1, xmldecl=False, svgns=True, nl=False, omitsize=True, dark='#12162b', light='#ffffff')
+            f.parent.mkdir(exist_ok=True); f.write_text(b.getvalue().decode())
+        except Exception as _x:
+            print('qr skipped', _x); return ''
+    return f.read_text()
 def _slot(item):
     if not item:
-        return '<div class="mz-slot empty" aria-hidden="true"><span class="slab"><span class="lbl"><b>&nbsp;</b><i>&nbsp;</i></span><span class="cv"></span></span></div>'
+        return '<div class="mz-slot empty" aria-hidden="true"><span class="slab"><span class="lbl"><span class="qr"></span><span class="lt"><i>&nbsp;</i><b>&nbsp;</b></span></span><span class="cv"></span></span></div>'
     no_, d, cov = item
     try:
         dd = datetime.datetime.strptime(d.get('date', ''), '%A, %B %d, %Y'); tag = f"{dd.strftime('%b').upper()} {dd.day}, {dd.year}"
     except Exception:
         tag = d.get('date', '')
     return (f'<button type="button" class="mz-slot" data-src="mag/issue-{e(no_)}.html" data-date="{e(d.get("date", ""))}" '
-            f'aria-label="Read Issue {e(no_)}, {e(d.get("date", ""))}"><span class="slab"><span class="lbl"><b>{e(tag)}</b><i>Issue {e(no_)}</i></span>'
+            f'aria-label="Read Issue {e(no_)}, {e(d.get("date", ""))}"><span class="slab"><span class="lbl"><span class="qr" aria-hidden="true">{_qr(no_)}</span><span class="lt"><i>Issue {e(no_)}</i><b>{e(tag)}</b></span></span>'
             f'<span class="cv">{cov}</span></span></button>')
 _sl = (sorted(past, key=lambda x: int(x[0]))[-12:] + [None] * 12)[:12]   # 2 rows of 6 on desktop   # oldest first: Vol.1 at the top left, then to the right (Nov 16)
 # one shelf under the magazine (Nov 16): 5 per row on desktop, 3 per row on phones; phones hide the empty

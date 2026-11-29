@@ -135,13 +135,16 @@
   "lines": [
    [
     "The ban that shook One Piece",
-    "Mihawk, sheathed"
+    "Mihawk, sheathed",
+    "#7cf3ff"
    ],
    [
     "Pocket goes dual",
-    "Inside Dual Fusion"
+    "Inside Dual Fusion",
+    "#ff9ad5"
    ]
-  ]
+  ],
+  "sub_color": "#ffd23f"
  },
  "pull": "Mudkip just outbid your rent.",
  "feature": {

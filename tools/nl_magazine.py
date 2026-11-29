@@ -485,9 +485,11 @@ CSS = r'''
 .mz-slot{position:relative;display:block;width:100%;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;transition:transform .2s ease}
 .mz-slot .slab{display:block;padding:4px 4px 6px;border-radius:6px;background:linear-gradient(135deg,rgba(255,255,255,.30),rgba(255,255,255,.07) 38%,rgba(255,255,255,.04) 62%,rgba(255,255,255,.20));
   border:1px solid rgba(255,255,255,.5);box-shadow:inset 0 0 0 2px rgba(255,255,255,.08),inset 0 1px 0 rgba(255,255,255,.6),0 10px 20px rgba(0,0,0,.5)}
-.mz-slot .lbl{display:block;margin-bottom:3px;padding:7.5px 3px;font-size:9px;background:#f6f4ee;border:1px solid #4169e1;border-radius:2px;text-align:center;font-family:var(--f-mono);text-transform:uppercase;line-height:1.25;color:#12162b;overflow:hidden;white-space:nowrap}
-.mz-slot .lbl b{display:inline;font-size:9px;letter-spacing:.06em;font-weight:700}
-.mz-slot .lbl i{display:inline;margin-left:.6em;font-style:normal;font-size:9px;letter-spacing:.04em;color:#4169e1;overflow:hidden;text-overflow:ellipsis}
+.mz-slot .lbl{display:flex;align-items:center;justify-content:space-between;gap:6px;box-sizing:border-box;height:28.25px;margin-bottom:3px;padding:2px 6px 2px 2px;background:#f6f4ee;border:1px solid #4169e1;border-radius:2px;font-family:var(--f-mono);text-transform:uppercase;line-height:1.25;color:#12162b;overflow:hidden;white-space:nowrap}
+.mz-slot .lbl .qr{flex:0 0 22px;width:22px;height:22px;display:block;background:#fff}.mz-slot .lbl .qr svg{display:block;width:100%;height:100%;shape-rendering:crispEdges}
+.mz-slot .lbl .lt{display:flex;flex-direction:column;align-items:flex-end;text-align:right;min-width:0}
+.mz-slot .lbl b{display:block;font-size:8px;line-height:1.15;letter-spacing:.06em;font-weight:700}
+.mz-slot .lbl i{display:block;font-style:normal;font-size:9px;line-height:1.15;font-weight:700;letter-spacing:.06em;color:#4169e1}
 .mz-slot .cv{display:block;min-width:168px;border-radius:0;overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.35)}
 .mz-slot .mz-page{pointer-events:none}
 .mz-slot .mz-cover .mast .ho{display:none}
@@ -498,7 +500,7 @@ CSS = r'''
 .mz-slot.on .slab{border-color:#ffd23f;box-shadow:0 0 0 2px #ffd23f,0 0 18px rgba(255,210,63,.5)}
 .mz-slot.empty{cursor:default;opacity:.35}.mz-slot.empty:hover{transform:none}
 .mz-slot.empty .slab{border-style:dashed;background:rgba(255,255,255,.03);box-shadow:none}
-.mz-slot.empty .lbl{background:none;border:1px dashed rgba(255,255,255,.35)}
+.mz-slot.empty .lbl{background:none;border:1px dashed rgba(255,255,255,.35)}.mz-slot.empty .lbl .qr{background:none}
 .mz-slot.empty .cv{aspect-ratio:3/4;box-shadow:none;border:1px dashed rgba(255,255,255,.25)}
 .mz-home{display:block;margin:0 auto 10px;font:inherit;font-family:var(--f-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#12162b;background:#ffd23f;border:0;border-radius:999px;padding:8px 14px;cursor:pointer}
 .mz-home[hidden]{display:none}
@@ -506,7 +508,7 @@ CSS = r'''
   .mz-shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 10px;padding:14px 22px 4px;max-width:none}
   .mz-shelf .mz-slot{width:auto;flex:none}.mz-slot.mh{display:none}
   .mz-slot .cv{min-width:0}
-  .mz-slot .lbl{padding:2px 2px;white-space:normal;line-height:1.3}.mz-slot .lbl b,.mz-slot .lbl i{display:block;margin:0;font-size:8.5px}
+  .mz-slot .lbl{height:28px;padding:2px 3px 2px 2px;gap:3px}.mz-slot .lbl .qr{flex-basis:22px;width:22px;height:22px}.mz-slot .lbl b{font-size:7px;letter-spacing:0}.mz-slot .lbl i{font-size:8px;letter-spacing:.02em}
   .mz-slot .tab,.mz-shelf.r .mz-slot .tab{position:static;display:block;width:auto;margin-top:4px;padding:4px 0;border-radius:4px;transform:none;writing-mode:horizontal-tb}
   .mz-desk>.mz-mid{order:1}.mz-desk>.mz-shelf{order:2}}
 .mz-cover .tag{position:absolute;left:0;right:0;top:34.5cqw;z-index:2;text-align:center;font-family:var(--f-mono);font-size:2.3cqw;letter-spacing:.25em;text-transform:uppercase;color:#fff;text-shadow:0 .3cqw .8cqw rgba(0,0,0,.6)}
@@ -604,5 +606,7 @@ JS = r'''<script id="mz-js">
   document.querySelectorAll('.mz-slot[data-src]').forEach(b=>b.addEventListener('click',async()=>{
     try{const r=await fetch(b.dataset.src);if(!r.ok)throw 0;load(await r.text(),b.dataset.date,b);mz.scrollIntoView({behavior:'smooth',block:'nearest'})}catch(_){location.href=b.dataset.src}}));
   if(home)home.addEventListener('click',()=>load(cur,'',null));
-  view()})();
+  /* QR codes on the slab labels (Nov 29, 2026) link to /newsletter#N (or #issue-NN): open that issue */
+  const hq=(location.hash.match(/^#(?:issue-)?(\d+)$/)||[])[1],hb=hq&&document.querySelector(`.mz-slot[data-src="mag/issue-${hq.padStart(2,'0')}.html"]`);
+  view();if(hb)hb.click()})();
 </script>'''

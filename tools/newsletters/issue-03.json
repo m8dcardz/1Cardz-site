@@ -16,17 +16,21 @@
   "lines": [
    [
     "Riven is banned",
-    "Riftbound's Radiance ban list"
+    "Riftbound's Radiance ban list",
+    "#7cf3ff"
    ],
    [
     "Engage",
-    "Star Trek Magic is out"
+    "Star Trek Magic is out",
+    "#ff9ad5"
    ],
    [
     "Pikachu's party box",
-    "Pokémon Day 2027 Collection"
+    "Pokémon Day 2027 Collection",
+    "#b8f36b"
    ]
-  ]
+  ],
+  "sub_color": "#ffd23f"
  },
  "pull": "Finally, a reason to binge-watch that counts as deck research.",
  "stories": [

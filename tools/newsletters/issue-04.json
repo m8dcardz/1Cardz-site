@@ -16,17 +16,21 @@
   "lines": [
    [
     "Lorcana goes digital",
-    "Every card, crossplay"
+    "Every card, crossplay",
+    "#7cf3ff"
    ],
    [
     "Dune comes to Magic",
-    "Secret Lair Superdrop"
+    "Secret Lair Superdrop",
+    "#ff9ad5"
    ],
    [
     "Schütz wins Worlds",
-    "Izzet Mission takes $100K"
+    "Izzet Mission takes $100K",
+    "#b8f36b"
    ]
-  ]
+  ],
+  "sub_color": "#ffd23f"
  },
  "pull": "Lucario brought both fists and a Z.",
  "stories": [

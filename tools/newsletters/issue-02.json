@@ -124,13 +124,16 @@
   "lines": [
    [
     "Rayquaza is back",
-    "Delta Reign is out"
+    "Delta Reign is out",
+    "#7cf3ff"
    ],
    [
     "Boldly going",
-    "Star Trek meets Magic"
+    "Star Trek meets Magic",
+    "#ff9ad5"
    ]
-  ]
+  ],
+  "sub_color": "#ffd23f"
  },
  "pull": "Your binder is basically a museum piece now.",
  "feature": {
