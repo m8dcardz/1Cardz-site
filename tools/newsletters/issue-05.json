@@ -16,20 +16,24 @@
   "lines": [
    [
     "Aura Seeker is out",
-    "All 36 secret rares"
+    "All 36 secret rares",
+    "#7cf3ff"
    ],
    [
     "Bonney pairs banned",
-    "One Piece splits the deck"
+    "One Piece splits the deck",
+    "#ff9ad5"
    ],
    [
     "Glorious Victors",
-    "Yu-Gi-Oh!, Dec 4"
+    "Yu-Gi-Oh!, Dec 4",
+    "#b8f36b"
    ]
-  ]
+  ],
+  "sub_color": "#ffd23f"
  },
  "pull": "Turns out \"it's just a proxy\" is not a legal defense.",
- "cover_image": "img/nl-cover-vol5.jpg",
+ "cover_image": "img/nl-cover-vol5c.jpg",
  "stories": [
   {
    "clip": "clip71",
@@ -450,5 +454,9 @@
  "signoff": [
   "Shuffle up,",
   "Zia & Luna"
- ]
+ ],
+ "vol_pos": {
+  "top": 57,
+  "right": 4
+ }
 }

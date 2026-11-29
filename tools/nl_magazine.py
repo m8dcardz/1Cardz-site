@@ -215,7 +215,9 @@ def render(iss, root):
     vp = iss.get('vol_pos')
     vol_style = (f' style="top:{vp.get("top", 55)}cqw;right:{vp.get("right", 4)}cqw"' if isinstance(vp, dict)
                  else (lambda c: f' style="{c}"' if c else '')(_vol_pos(root, cover_img, iss.get('vol', 1)) if cover_img else ''))
-    lines = ''.join(f'<div><b>{e(a)}</b><span>{e(b)}</span></div>' for a, b in cv.get('lines', [])[:3])
+    # optional colour per cover-line subheading: lines [[title, sub, "#hex"]..] and cover.sub_color (Nov 29, 2026)
+    _col = lambda c: f' style="color:{e(c)}"' if c else ''
+    lines = ''.join(f'<div><b>{e(l[0])}</b><span{_col(l[2] if len(l) > 2 else "")}>{e(l[1])}</span></div>' for l in cv.get('lines', [])[:3])
     cover = f'''<div class="mz-page mz-cover" role="img" aria-label="Magazine cover: {e(cv.get('main') or iss.get('title'))}">
   <div class="ph"><img src="{e(cover_img)}" alt="" loading="lazy"></div>
   <div class="mhd"><div class="mast" aria-label="1Cardz"><span class="sh">1Cardz</span><span class="sv">1Cardz</span><span class="ho" aria-hidden="true">1Cardz</span></div>
@@ -223,7 +225,7 @@ def render(iss, root):
   <div class="vol"{vol_style}>Vol.{e(str(iss.get('vol', 1)))}</div>
   <div class="tag">Issue {e(no)} · {e(short)}</div>
   <div class="side{' three' if len(cv.get('lines', [])) > 2 else ''}">{lines}</div>
-  <div class="big"><b>{e(cv.get('main') or iss.get('title'))}</b><span>{e(cv.get('sub', '')).replace(chr(10), '<br>')}</span></div>
+  <div class="big"><b>{e(cv.get('main') or iss.get('title'))}</b><span{_col(cv.get('sub_color', ''))}>{e(cv.get('sub', '')).replace(chr(10), '<br>')}</span></div>
   <div class="bar"><i></i>1CZ-{e(no)}</div>
 </div>'''
 
