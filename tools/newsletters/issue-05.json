@@ -1,0 +1,454 @@
+{
+ "no": "05",
+ "vol": 5,
+ "date": "Sunday, November 29, 2026",
+ "title": "Wizards took the proxy printers to court: the week in cards",
+ "intro": "One free email every Sunday with the week in cards. Here's the latest issue as a magazine: tap the cover to open it, and sign up free at the bottom of the page.",
+ "greeting": "Hey there,",
+ "opening": "Zia and Luna here with Issue 05. Wizards of the Coast took a proxy printing ring to court, Aura Seeker showed all 36 secret rares, One Piece split up Jewelry Bonney and her Leaders, and December's new sets are already lining up.",
+ "image": "img/clip71.jpg",
+ "image_alt": "Zia reports: Wizards of the Coast sues a Magic proxy printing ring",
+ "cover_clip": "clip71",
+ "big_clip": "clip71",
+ "cover": {
+  "main": "Proxies go to court",
+  "sub": "Wizards sues a\nUtah print ring",
+  "lines": [
+   [
+    "Aura Seeker is out",
+    "All 36 secret rares"
+   ],
+   [
+    "Bonney pairs banned",
+    "One Piece splits the deck"
+   ],
+   [
+    "Glorious Victors",
+    "Yu-Gi-Oh!, Dec 4"
+   ]
+  ]
+ },
+ "pull": "Turns out \"it's just a proxy\" is not a legal defense.",
+ "cover_image": "img/nl-cover-vol5.jpg",
+ "stories": [
+  {
+   "clip": "clip71",
+   "when": "2026-11-25T08:00",
+   "game": "Magic",
+   "title": "Wizards of the Coast sues a Magic proxy printing ring",
+   "summary": "Wizards of the Coast sued an alleged Utah proxy printing ring in federal court, calling its Magic proxies counterfeits, ICv2 reported November 24, 2026.",
+   "source": "ICv2",
+   "host": "Zia",
+   "quip": "Turns out \"it's just a proxy\" is not a legal defense.",
+   "details": {
+    "facts": [
+     "Wizards of the Coast filed suit in the U.S. District Court for the Western District of Washington (ICv2, November 24, 2026).",
+     "The 97-page complaint targets a Utah printing network that allegedly sold printed Magic cards as \"proxies\" through its websites.",
+     "Wizards says the cards are counterfeits because they are made to be mistaken for real cards; the suit also mentions an Etsy store offering Pokémon proxies.",
+     "Its five causes of action include copyright infringement, trademark counterfeiting, a civil RICO claim and the Washington Consumer Protection Act.",
+     "These are allegations; the court has not ruled."
+    ],
+    "why": "A win could deter the realistic proxy cards sold on online marketplaces, which make it harder for singles buyers to tell real cards from fakes.",
+    "url": "https://icv2.com/articles/news/view/63961/wizards-coast-sues-magic-the-gathering-proxy-maker"
+   }
+  },
+  {
+   "clip": "clip75",
+   "when": "2026-11-27T08:00",
+   "game": "Pokémon",
+   "title": "Pokémon's Aura Seeker is out: all 36 secret rares",
+   "summary": "Japan's Aura Seeker releases November 27, 2026 with 36 secret rares, led by a gold Mega Lucario Z ex; the cards come to English Flowing Fists on February 6, 2027.",
+   "source": "PokéBeach",
+   "host": "Zia",
+   "quip": "Thirty-six chase cards and one very shiny Lucario. Wallets, brace.",
+   "details": {
+    "facts": [
+     "Aura Seeker, the last regular set of Japan's MEGA series, releases in Japan on November 27, 2026.",
+     "All 36 secret rares are revealed: 12 art rares, 17 super rares, 6 special art rares and 1 Mega Ultra Rare.",
+     "Card 114 is a Mega Ultra Rare Mega Lucario Z ex illustrated by takuyoa; Mega Lucario Z ex, Mega Absol Z ex and Mega Garchomp Z ex all get special art rares.",
+     "Tetsuo Hara, co-creator of Fist of the North Star, illustrated the Crasher Wake's Fervor special art rare.",
+     "English players get these cards in Mega Evolution—Flowing Fists on February 6, 2027; PokéBeach reports Riolu becomes its Elite Trainer Box promo."
+    ],
+    "why": "It's the complete chase list for the next English Pokémon TCG set, out in Japan today.",
+    "url": "https://www.pokebeach.com/2026/11/aura-seeker-all-32-secret-rares-revealed-tcg-release-schedule-through-mid-2027"
+   }
+  },
+  {
+   "clip": "clip76",
+   "when": "2026-11-27T20:00",
+   "game": "One Piece",
+   "title": "One Piece bans Jewelry Bonney with Luffy and Law",
+   "summary": "One Piece Card Game's new banned pairs take effect November 27, 2026: Jewelry Bonney can't share a deck with the OP13 Luffy or OP01 Law Leaders.",
+   "source": "One Piece Card Game (official)",
+   "host": "Luna",
+   "quip": "Bonney and Luffy just got the \"we need some space\" talk.",
+   "details": {
+    "facts": [
+     "Bandai announced the Banned/Restricted list update on November 17, 2026; it takes effect November 27, 2026.",
+     "EB05-001 Jewelry Bonney (Card A) is now a Banned Pair with OP13-001 Monkey.D.Luffy and OP01-002 Trafalgar Law (Card B).",
+     "Banned Pair cards cannot be included in the same deck, and parallel (alt-art) cards are included.",
+     "Bandai says decks with these combinations had an exceptionally high advantage, with certain plays leading directly to victory.",
+     "Bandai usually revises the list after Japan's Championship Season 1 and after the World Championship."
+    ],
+    "why": "Luffy and Law Leader decks lose Jewelry Bonney, so players running those lists need to rebuild before their next event.",
+    "url": "https://en.onepiece-cardgame.com/news/restriction-2611.html"
+   }
+  },
+  {
+   "clip": "clip74",
+   "when": "2026-11-26T20:00",
+   "game": "Flesh and Blood",
+   "title": "Flesh and Blood's Cindra becomes a Living Legend",
+   "summary": "Cindra, Dracai of Retribution reached Living Legend status in Classic Constructed on October 30, 2026, Legend Story Studios confirmed on November 26.",
+   "source": "Flesh and Blood (official)",
+   "host": "Luna",
+   "quip": "Five Callings, one Worlds trophy, and now a permanent spot in the hall of fame.",
+   "details": {
+    "facts": [
+     "Legend Story Studios added Cindra, Dracai of Retribution to the Flesh and Blood Roll of Honor on November 26, 2026.",
+     "Cindra officially reached Living Legend status in Classic Constructed on October 30, 2026.",
+     "The Draconic Ninja debuted in The Hunted in 2025 and won five Calling titles and a World Championship (Michael Jaszczur).",
+     "A Living Legend hero and its signature weapon are no longer legal in official tournament play, but stay legal in the Living Legend format.",
+     "This week's Roll of Honor posts also honored Fai, Rising Rebellion and Arakni, Marionette."
+    ],
+    "why": "Cindra players need a new hero for Classic Constructed events, and one of the format's top aggro decks is gone.",
+    "url": "https://fabtcg.com/articles/roll-of-honor-cindra-dracai-of-retribution/"
+   }
+  },
+  {
+   "clip": "clip77",
+   "when": "2026-11-28T11:00",
+   "game": "Yu-Gi-Oh!",
+   "title": "Yu-Gi-Oh!'s Glorious Victors lands December 4",
+   "summary": "Konami's 60-card Yu-Gi-Oh! TCG booster set Glorious Victors launches December 4, 2026 (Official Tournament Stores December 2) with the new Zenet, Raise Moon and Trirealm Rift strategies.",
+   "source": "Yu-Gi-Oh! TCG (official); ICv2",
+   "host": "Zia",
+   "quip": "Sleeve up your Normal Monsters. They finally get a royal job.",
+   "details": {
+    "facts": [
+     "Glorious Victors, a 60-card Yu-Gi-Oh! TCG booster set, launches December 4, 2026, and is tournament legal the same day.",
+     "Official Tournament Stores get it two days early, on December 2, 2026.",
+     "It introduces the Zenet strategy (Normal Monsters fighting alongside Ritual Monsters, inspired by ancient Egypt), plus new Raise Moon and Trirealm Rift themes.",
+     "Each 7-card pack has 1 foil card and 6 Rares; the set has 3 Secret Rares, 10 Ultra Rares, 10 Super Rares and 37 Rares.",
+     "15 cards also come as Collector's Rares and 10 as Starlight Rares."
+    ],
+    "why": "It's December's new Yu-Gi-Oh! set, with three new strategies and Starlight Rare chases, and it's tournament legal on day one.",
+    "url": "https://www.yugioh-card.com/en/products/glvi/"
+   }
+  },
+  {
+   "clip": "clip73",
+   "when": "2026-11-26T08:00",
+   "game": "GTA VI",
+   "title": "Panini's GTA VI Trading Cards land December 18",
+   "summary": "Panini's officially licensed 70-card Grand Theft Auto VI Trading Card set reaches retail December 18, 2026, with a short-printed wrestling subset and Gold 1/1 parallels.",
+   "source": "ICv2",
+   "host": "Zia",
+   "quip": "Five stars, but make it a binder page.",
+   "details": {
+    "facts": [
+     "Panini America will release the Grand Theft Auto VI Trading Card set at retail on December 18, 2026, under license from Rockstar Games.",
+     "It is a 70-card set of real-world versions of the in-game sports card collectibles from GTA VI.",
+     "The base set has 30 normal, 9 illustrated, 9 retro, 10 rookie and 12 wrestling cards; the wrestling subset has a shorter print run.",
+     "Legend and Legacy cards come in Bronze (#'d/49), Silver (#'d/25) and Gold (#'d/1) parallels, plus a few other 1-of-1 cards.",
+     "Hobby Boxes hold four packs of four cards."
+    ],
+    "why": "GTA VI's in-game cards become real cards, with numbered parallels down to one-of-one for collectors to chase.",
+    "url": "https://icv2.com/articles/news/view/63975/panini-will-release-grand-theft-auto-vi-trading-cards"
+   }
+  },
+  {
+   "clip": "clip78",
+   "when": "2026-11-28T23:00",
+   "game": "Pokémon",
+   "title": "Pokémon's Unova Heavy Hitters Premium Collection lands Dec 4",
+   "summary": "The Pokémon Company's Unova Heavy Hitters Premium Collection reaches stores December 4, 2026, with Zekrom ex, Reshiram ex, Victini and Zoroark foil promos and an oversized Kyurem ex.",
+   "source": "ICv2",
+   "host": "Luna",
+   "quip": "Black and white, but the hype is in full color.",
+   "details": {
+    "facts": [
+     "The Pokémon Company International releases the Unova Heavy Hitters Premium Collection into retail on December 4, 2026.",
+     "It features Legendary and Mythical Pokémon from the Unova region on playable foil promo cards: Zekrom ex, Reshiram ex, Victini and Zoroark.",
+     "Kyurem ex comes as an oversized foil promo card.",
+     "Inside are 6 Scarlet & Violet Black Bolt and 6 White Flare booster packs, plus a Pokémon TCG Live code card."
+    ],
+    "why": "It's a single box with Unova's Legendary dragons as playable foil promos, landing right before the holidays.",
+    "url": "https://icv2.com/articles/news/view/63405/pokemon-tcg-unova-heavy-hitters-premium-collection-incoming"
+   }
+  },
+  {
+   "clip": "clip69",
+   "when": "2026-11-24T08:00",
+   "game": "Pokémon",
+   "title": "Pokémon China makes 30 pure gold Pikachu cards",
+   "summary": "Pokémon China made 99.9% gold versions of all 30 Pikachu cards from 30th Celebration, on show in Shanghai from November 28 to December 27, 2026.",
+   "source": "PokéBeach",
+   "host": "Zia",
+   "quip": "Finally, a Pikachu that's literally worth its weight in gold.",
+   "details": {
+    "facts": [
+     "Pokémon China made pure gold versions of all 30 Pikachu cards from the Pokémon TCG 30th Celebration.",
+     "Each card is 99.9% pure gold and weighs 30 grams, about 15 times a normal card's 2 grams.",
+     "The gold shows through on the borders, the Pikachu \"30\" logo borders and parts of the card back, under a printed layer.",
+     "They go on display at the Pokémon Card Art Illustration Exhibition, Lafayette Culture and Arts Center, Shanghai, November 28 to December 27, 2026.",
+     "They are exhibition pieces; no plans to sell them have been announced."
+    ],
+    "why": "It's one of the most striking pieces of the Pokémon TCG's 30th anniversary, and a rare chance to see gold Pikachu cards in person.",
+    "url": "https://www.pokebeach.com/2026/11/pokemon-china-unveils-30-pure-gold-pikachu-cards-for-30th-anniversary-celebration"
+   }
+  },
+  {
+   "clip": "clip72",
+   "when": "2026-11-25T20:00",
+   "game": "Weiss Schwarz",
+   "title": "Weiss Schwarz TCG: Beyblade X booster set lands May 7, 2027",
+   "summary": "Bushiroad's Weiss Schwarz TCG: Beyblade X booster set reaches retail May 7, 2027, with 100 card types plus parallels and voice cast signatures.",
+   "source": "ICv2",
+   "host": "Luna",
+   "quip": "Let it rip... then sleeve it.",
+   "details": {
+    "facts": [
+     "Bushiroad revealed Weiss Schwarz TCG: Beyblade X, a new booster set, on November 24, 2026 (ICv2).",
+     "It reaches retail on May 7, 2027.",
+     "It is the first time Beyblade X appears in Weiss Schwarz, with newly drawn character illustrations and hot-stamped voice cast signatures.",
+     "The set has 100 card types plus parallels; each display box holds one of 16 box topper cards.",
+     "A new 50-card Trial Deck with two foils releases with the set."
+    ],
+    "why": "It brings a popular anime to Weiss Schwarz with brand-new art and signature cards for collectors to chase.",
+    "url": "https://icv2.com/articles/news/view/63959/bushiroad-reveals-weiss-schwarz-tcg-beyblade-x"
+   }
+  },
+  {
+   "clip": "clip67",
+   "when": "2026-11-23T08:00",
+   "game": "Pokémon",
+   "title": "Brazil's Vinícius Fernandez wins Pokémon TCG at LAIC",
+   "summary": "Brazil's Vinícius Fernandez won the Pokémon TCG Masters title at the 2027 Latin America International Championships in São Paulo (Nov 20-22, 2026), topping 2,646 players.",
+   "source": "Pokémon (official)",
+   "host": "Zia",
+   "quip": "Home-court advantage: now available in card form.",
+   "details": {
+    "facts": [
+     "The 2027 Pokémon Latin America International Championships ran November 20-22, 2026 in São Paulo, Brazil, the first International Championships of the 2027 season.",
+     "Vinícius Fernandez of Brazil won the Pokémon TCG Masters division, which had 2,646 players; Damian Fernandez Urroz of Argentina finished second.",
+     "Owyn Kamerman (Netherlands) and Makani Tran (US) completed the Masters Top 4.",
+     "Lucas Tracy (US) won the Junior division and Oliver McNally (UK) the Senior division.",
+     "The event saw the debut of cards from Mega Evolution—Delta Reign; the next International is the Europe International Championships in London."
+    ],
+    "why": "It's the first big result of the 2027 season and the first major tournament with Delta Reign cards, won by a Brazilian player at home.",
+    "url": "https://www.pokemon.com/us/news/meet-the-2027-pokemon-latin-america-international-championships-laic-winners"
+   }
+  },
+  {
+   "clip": "clip70",
+   "when": "2026-11-24T20:00",
+   "game": "Star Wars",
+   "title": "Star Wars: Unlimited suspends Data Vault in Eternal",
+   "summary": "Star Wars: Unlimited suspended the Data Vault base from Eternal on November 23, 2026; suspensions now last three sets, so it's out until Icons 2028 Edition.",
+   "source": "Star Wars: Unlimited (official)",
+   "host": "Luna",
+   "quip": "Ten extra cards was never a drawback if you already brought sixty-two.",
+   "details": {
+    "facts": [
+     "Data Vault (Jump to Lightspeed, card 24) is suspended from the Eternal format, effective immediately (announced November 23, 2026).",
+     "The base increases its player's minimum deck size by 10 cards.",
+     "Top Eternal decks already run 51 to 56 cards, and some Data Vault decks go up to 62, so the drawback wasn't costing enough.",
+     "Eternal suspensions now last three set releases instead of two, so Data Vault returns with Icons 2028 Edition.",
+     "The first two Eternal suspensions, War Juggernaut and IG-2000, Assassin's Aggressor, came back with Homeworlds."
+    ],
+    "why": "Command/Vigilance Eternal decks lose a key base, and every future Eternal suspension will now last longer.",
+    "url": "https://starwarsunlimited.com/articles/eternal-format-update-november-2026"
+   }
+  },
+  {
+   "clip": "clip68",
+   "when": "2026-11-23T20:00",
+   "game": "Pokémon",
+   "title": "Pokémon's Aura Seeker reveals four secret rares",
+   "summary": "Creatures revealed Blastoise, Hatterene and Hawlucha illustration rares and a Mega Lucario Z ex special illustration rare from Aura Seeker, out in Japan November 27, 2026.",
+   "source": "PokéBeach",
+   "host": "Luna",
+   "quip": "Mega Lucario Z ex just raised the chase-card bar.",
+   "details": {
+    "facts": [
+     "Creatures officially revealed three illustration rares and one special illustration rare from the Japanese set Aura Seeker (PokéBeach, November 22, 2026).",
+     "Illustration rares: #081 Blastoise (Nurikabe), #084 Hatterene (mashu) and #086 Hawlucha (GOSSAN).",
+     "Special illustration rare: #110 Mega Lucario Z ex, illustrated by REND.",
+     "Aura Seeker releases in Japan on November 27, 2026.",
+     "English players get these cards in Mega Evolution—Flowing Fists on February 6, 2027."
+    ],
+    "why": "They're the first secret rares shown from the set behind Flowing Fists, so collectors get an early look at its chase cards.",
+    "url": "https://www.pokebeach.com/2026/11/four-aura-seeker-secret-rares-revealed-blastoise-hatterene-hawlucha-mega-lucario-z-ex"
+   }
+  }
+ ],
+ "radar": [
+  [
+   "Dec 9, 2026",
+   "Riftbound: Convergence Fest store events with the Ionic Spark battlefield promo (to Dec 15)"
+  ],
+  [
+   "Dec 11, 2026",
+   "Riftbound: Convergence Fest, Las Vegas (to Dec 13)"
+  ],
+  [
+   "Dec 13, 2026",
+   "Riftbound: Legacy previews at Convergence Fest (to Dec 15; dates conflict with the Fest's Dec 11–13) (reported)"
+  ],
+  [
+   "Dec 18, 2026",
+   "Dragon Ball Super Fusion World: FB12 Reach the God (English) (reported)"
+  ],
+  [
+   "Dec 18, 2026",
+   "Palworld: Eternal Ascent trial decks (Red-Green, Blue-Purple)"
+  ],
+  [
+   "Jan 7, 2027",
+   "Bandai (One Piece, Gundam, DBS): Bandai Card Games Fest 26-27 Orlando (to Jan 10)"
+  ],
+  [
+   "Jan 8, 2027",
+   "Magic: Magic Spotlight: Star Trek, Minneapolis and Lille (to Jan 10)"
+  ],
+  [
+   "Jan 15, 2027",
+   "Pokémon: Valentine's Box"
+  ]
+ ],
+ "sections": [
+  {
+   "h": "The big one",
+   "p": [
+    [
+     "Wizards of the Coast sues a Magic proxy printing ring.",
+     "Wizards of the Coast sued an alleged Utah proxy printing ring in federal court, calling its Magic proxies counterfeits, ICv2 reported November 24, 2026.",
+     "ICv2"
+    ]
+   ]
+  },
+  {
+   "h": "Top stories this week",
+   "li": [
+    [
+     "Pokémon: Pokémon's Aura Seeker is out: all 36 secret rares.",
+     "Japan's Aura Seeker releases November 27, 2026 with 36 secret rares, led by a gold Mega Lucario Z ex; the cards come to English Flowing Fists on February 6, 2027.",
+     "PokéBeach"
+    ],
+    [
+     "One Piece: One Piece bans Jewelry Bonney with Luffy and Law.",
+     "One Piece Card Game's new banned pairs take effect November 27, 2026: Jewelry Bonney can't share a deck with the OP13 Luffy or OP01 Law Leaders.",
+     "One Piece Card Game (official)"
+    ],
+    [
+     "Flesh and Blood: Flesh and Blood's Cindra becomes a Living Legend.",
+     "Cindra, Dracai of Retribution reached Living Legend status in Classic Constructed on October 30, 2026, Legend Story Studios confirmed on November 26.",
+     "Flesh and Blood (official)"
+    ],
+    [
+     "Yu-Gi-Oh!: Yu-Gi-Oh!'s Glorious Victors lands December 4.",
+     "Konami's 60-card Yu-Gi-Oh! TCG booster set Glorious Victors launches December 4, 2026 (Official Tournament Stores December 2) with the new Zenet, Raise Moon and Trirealm Rift strategies.",
+     "Yu-Gi-Oh! TCG (official); ICv2"
+    ],
+    [
+     "GTA VI: Panini's GTA VI Trading Cards land December 18.",
+     "Panini's officially licensed 70-card Grand Theft Auto VI Trading Card set reaches retail December 18, 2026, with a short-printed wrestling subset and Gold 1/1 parallels.",
+     "ICv2"
+    ],
+    [
+     "Pokémon: Pokémon's Unova Heavy Hitters Premium Collection lands Dec 4.",
+     "The Pokémon Company's Unova Heavy Hitters Premium Collection reaches stores December 4, 2026, with Zekrom ex, Reshiram ex, Victini and Zoroark foil promos and an oversized Kyurem ex.",
+     "ICv2"
+    ],
+    [
+     "Pokémon: Pokémon China makes 30 pure gold Pikachu cards.",
+     "Pokémon China made 99.9% gold versions of all 30 Pikachu cards from 30th Celebration, on show in Shanghai from November 28 to December 27, 2026.",
+     "PokéBeach"
+    ],
+    [
+     "Weiss Schwarz: Weiss Schwarz TCG: Beyblade X booster set lands May 7, 2027.",
+     "Bushiroad's Weiss Schwarz TCG: Beyblade X booster set reaches retail May 7, 2027, with 100 card types plus parallels and voice cast signatures.",
+     "ICv2"
+    ],
+    [
+     "Pokémon: Brazil's Vinícius Fernandez wins Pokémon TCG at LAIC.",
+     "Brazil's Vinícius Fernandez won the Pokémon TCG Masters title at the 2027 Latin America International Championships in São Paulo (Nov 20-22, 2026), topping 2,646 players.",
+     "Pokémon (official)"
+    ],
+    [
+     "Star Wars: Star Wars: Unlimited suspends Data Vault in Eternal.",
+     "Star Wars: Unlimited suspended the Data Vault base from Eternal on November 23, 2026; suspensions now last three sets, so it's out until Icons 2028 Edition.",
+     "Star Wars: Unlimited (official)"
+    ],
+    [
+     "Pokémon: Pokémon's Aura Seeker reveals four secret rares.",
+     "Creatures revealed Blastoise, Hatterene and Hawlucha illustration rares and a Mega Lucario Z ex special illustration rare from Aura Seeker, out in Japan November 27, 2026.",
+     "PokéBeach"
+    ]
+   ],
+   "clips": [
+    "clip75",
+    "clip76",
+    "clip74",
+    "clip77",
+    "clip73",
+    "clip78",
+    "clip69",
+    "clip72",
+    "clip67",
+    "clip70",
+    "clip68"
+   ]
+  },
+  {
+   "h": "Coming up this week",
+   "li": [
+    [
+     "Now to Nov 30",
+     "Magic: \"Rise of the Polygons\" Secret Lair for Extra Life",
+     "Confirmed"
+    ],
+    [
+     "Now to Dec 17",
+     "One Piece: 4th Anniversary Event for OP-18",
+     "Confirmed"
+    ],
+    [
+     "Mon, Nov 30",
+     "Magic: Secret Lair x Dune \"My Arrakis, My Superdrop\" on sale",
+     "Confirmed"
+    ],
+    [
+     "Fri, Dec 4",
+     "Yu-Gi-Oh!: Glorious Victors (EU Dec 3)",
+     "Confirmed"
+    ],
+    [
+     "Fri, Dec 4",
+     "Magic: Magic Presents: Marvel Double Issue, Two-Headed Giant event (to Dec 31)",
+     "Confirmed"
+    ],
+    [
+     "Fri, Dec 4",
+     "Pokémon: Unova Heavy Hitters Premium Collection",
+     "Confirmed"
+    ],
+    [
+     "Fri, Dec 4",
+     "Gundam: Gundam Card Game at PAX Unplugged, Philadelphia (to Dec 6)",
+     "Confirmed"
+    ],
+    [
+     "Fri, Dec 4",
+     "Gundam: \"Claim Miorine\" 3-on-3 Battle in stores (to Dec 31; again Jan 8–28)",
+     "Confirmed"
+    ]
+   ]
+  }
+ ],
+ "signoff": [
+  "Shuffle up,",
+  "Zia & Luna"
+ ]
+}
