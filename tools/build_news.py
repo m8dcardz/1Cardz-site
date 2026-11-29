@@ -328,6 +328,10 @@ for k, (n, p) in enumerate(site_parts.story_items(news, list(posts.values()))):
     # No external links on the site (user rule, Nov 16, 2026): the source is named in plain text.
     # details.url and "links" are kept in news.json only as an internal record.
     src_html = e(n['source'])
+    # Nov 30, 2026: link every story to the guides (same game first) so Google finds them
+    _rg = [g for g in guides if g.get('game') == n['game']] + [g for g in guides if g.get('game') != n['game']]
+    guides_html = ''.join(f'<li><a href="{g["slug"]}"><span class="g">Guide · {e(g["game"])}</span><b>{e(g["title"].rsplit(": ",1)[0])}</b></a></li>' for g in _rg[:3])
+    guides_box = f'<div class="more more-guides"><h2>{"Guides for " + e(n["game"]) if _rg and _rg[0].get("game") == n["game"] else "Guides"}</h2><ul>{guides_html}</ul></div>' if guides_html else ''
     article = f"""
 <main>
   <section class="wrap story">
@@ -349,6 +353,7 @@ for k, (n, p) in enumerate(site_parts.story_items(news, list(posts.values()))):
         {f'<div class="story-media">{clip_html}</div>' if clip_html else ''}
       </div>
     </article>
+    {guides_box}
     <div class="more">
       <h2>More headlines</h2>
       <ul>{more_html}</ul>
@@ -577,6 +582,29 @@ nf_body = f"""{nf_header}
 (root/'404.html').write_text('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
     '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
     + nf_head + style + '\n' + extra_css + '\n' + story_css + '\n</head>\n<body>\n' + nf_body + '\n' + scrolltop + '\n' + js + '\n</body>\n</html>\n')
+
+# ---------- Guides strip on the home page (Nov 30, 2026): newest guides, rebuilt with every run ----------
+_ix = root/'index.html'
+if _ix.exists() and guides:
+    _cards = ''.join(
+        f'<li><a href="{g["slug"]}"><img src="{g.get("image","img/guide-default.png")}" alt="" width="1200" height="520" loading="lazy" decoding="async">'
+        f'<span class="gs-g">{e(g["game"])}</span><b>{e(g["title"].rsplit(": ",1)[0])}</b></a></li>' for g in guides[:4])
+    _strip = ('<!--guides-strip--><section class="wrap gstrip" aria-labelledby="gs-h"><style>'
+              '.gstrip{margin-top:clamp(28px,4vw,48px)}.gstrip .gs-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 18px}'
+              '.gstrip h2{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:clamp(28px,3.4vw,40px);color:#fff;margin:0}'
+              '.gstrip .gs-all{font-family:var(--f-mono,monospace);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#ffd23f;text-decoration:none}'
+              '.gstrip ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}'
+              '.gstrip li a{display:flex;flex-direction:column;height:100%;border-radius:14px;overflow:hidden;text-decoration:none;color:#fff;background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.025));box-shadow:inset 0 0 0 1px rgba(255,255,255,.13)}'
+              '.gstrip li a:hover{box-shadow:inset 0 0 0 1px rgba(255,255,255,.32)}'
+              '.gstrip img{display:block;width:100%;height:auto;aspect-ratio:1200/520;object-fit:cover}'
+              '.gstrip .gs-g{display:block;font-family:var(--f-mono,monospace);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#8c93ad;margin:12px 14px 4px}'
+              '.gstrip b{display:block;font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:20px;line-height:1.2;margin:0 14px 14px}'
+              '</style><div class="gs-top"><h2 id="gs-h">Guides</h2><a class="gs-all" href="guides.html">All guides →</a></div>'
+              f'<ul>{_cards}</ul></section><!--/guides-strip-->')
+    _t = _ix.read_text()
+    _t2 = re.sub(r'<!--guides-strip-->.*?<!--/guides-strip-->', lambda m: _strip, _t, flags=re.S)
+    if _t2 != _t:
+        _ix.write_text(_t2); print('home: guides strip updated')
 
 # SEO pass (titles, share previews, structured data, sitemap.xml, robots.txt); safe to repeat
 try:
