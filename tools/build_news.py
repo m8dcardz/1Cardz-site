@@ -68,10 +68,10 @@ for k, n in enumerate(shown):
             <span class="t-txt">
               <span class="t-top"><span class="mw-game">{e(n['game'])}</span><time class="t-when" datetime="{e(n['when'])}:00+08:00">{when(n['when'])}</time></span>
               <h3 class="t-head">{e(n['title'])}</h3>
-              {f'<span class="t-sum">{e(n["summary"])}</span>' if k == 0 else ''}
+              {f'<span class="t-sum">{e(n["summary"])}</span>' if k == 0 else f'<span class="t-sum t-sum-m" id="sum{k}">{e(n["summary"])}</span>'}
               <span class="t-more">Read the story ›</span>
             </span>
-          </a>
+          </a>{'' if k == 0 else f'<button type="button" class="t-drop" aria-expanded="false" aria-controls="sum{k}" aria-label="Show summary"></button>'}
         </li>''')
 games = sorted({n['game'] for n in shown})
 # game filter: a dropdown (Nov 30, 2026; was a row of buttons)
@@ -124,6 +124,15 @@ extra_css = '''<style>
 .news-tile .t-sum{color:#cfd4e6;font-size:16px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 .news-tile .t-more{margin-top:auto;font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--c)}
 .news-tile:hover .t-more{text-decoration:underline}
+/* phone drop-down: arrow shows the story summary (Nov 30, 2026) */
+.news-tile .t-sum-m{display:none}
+.t-drop{display:none;position:absolute;right:4px;bottom:2px;z-index:3;width:30px;height:26px;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.t-drop::before{content:"";position:absolute;left:50%;top:50%;width:0;height:0;border-left:5.1px solid transparent;border-right:5.1px solid transparent;border-top:6.4px solid var(--c);transform:translate(-50%,-35%);filter:drop-shadow(0 0 3px var(--c)) drop-shadow(0 0 7px var(--c));animation:triGlow 2.2s ease-in-out infinite;transition:transform .25s}
+.news-tile.open .t-drop::before{transform:translate(-50%,-65%) rotate(180deg)}
+@keyframes triGlow{0%,100%{opacity:.75}50%{opacity:1}}
+.t-drop:focus-visible{outline:2px solid var(--c);outline-offset:-2px;border-radius:6px}
+@keyframes lineRun{from{background-position:0 100%}to{background-position:0 0}}
+@media (prefers-reduced-motion:reduce){.news-tile .t-pic::after{animation:none}.t-drop::before{transition:none;animation:none}}
 @media (prefers-reduced-motion:reduce){.news-tile,.news-tile .t-pic img{transition:none}}
 @media (max-width:759px){.news-tile:nth-child(n+26){display:none}}
 /* lead story: picture beside the text */
@@ -140,13 +149,19 @@ extra_css = '''<style>
 /* phones, after the lead story: compact rows with the picture box on the left (Nov 30, 2026) */
 @media (max-width:560px){.news-grid{gap:8px}
   .news-tile:not(.lead) .t-link{grid-template-rows:none;grid-template-columns:92px 1fr;align-items:stretch}
-  .news-tile:not(.lead) .t-pic{min-height:0;height:100%;aspect-ratio:1/1;border-bottom:0;border-right:3px solid var(--c)}
+  .news-tile:not(.lead) .t-pic{min-height:92px;height:auto;width:100%;aspect-ratio:auto;border-bottom:0;border-right:0}
+  .news-tile:not(.lead) .t-pic::after{content:"";position:absolute;top:0;right:0;bottom:0;width:1.5px;z-index:2;background:linear-gradient(180deg,var(--c) 0%,var(--c) 38%,#fff 50%,var(--c) 62%,var(--c) 100%);background-size:100% 300%;box-shadow:0 0 6px var(--c);animation:lineRun 2.6s linear infinite}
+  .news-tile:not(.lead):nth-child(3n+2) .t-pic::after{animation-delay:-.9s}.news-tile:not(.lead):nth-child(3n) .t-pic::after{animation-delay:-1.7s}
+  .news-tile:not(.lead) .t-drop{display:block}
+  .news-tile.open .t-sum-m{display:-webkit-box;font-size:13px;line-height:1.4;-webkit-line-clamp:5;margin-top:2px}
   .news-tile:not(.lead) .t-pic img.prod{padding:6px}.news-tile:not(.lead) .t-pic img{object-position:50% 18%}
   .news-tile:not(.lead) .t-noimg{font-size:13px}
   .news-tile:not(.lead) .t-txt{padding:7px 10px;gap:3px;justify-content:center}
+  .news-tile:not(.lead) .t-head,.news-tile:not(.lead) .t-sum-m{padding-right:22px}
   .news-tile:not(.lead) .t-head{font-size:15px;line-height:1.18;margin:3px 0 0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
   .news-tile:not(.lead) .mw-game{font-size:9px;padding:2px 7px}
-  .news-tile:not(.lead) .t-more{display:none}}
+  .news-tile:not(.lead) .t-more{display:none}
+  .news-tile.open:not(.lead) .t-txt{padding-bottom:26px}}
 </style>'''
 
 # ---------- Guides (evergreen articles, Nov 21, 2026): tools/guides.json + tools/<fragment> ----------
@@ -249,6 +264,7 @@ js = r'''<script>
     cov.addEventListener('pointerleave',()=>{cov.classList.remove('hover');ch.style.removeProperty('--hx');ch.style.removeProperty('--hy')})});
   /* game filter */
   const sel=document.getElementById('gameFilter'),tiles=[...document.querySelectorAll('.news-tile')],cnt=document.getElementById('newsCount');
+  document.querySelectorAll('.t-drop').forEach(b=>b.addEventListener('click',()=>{const o=b.closest('.news-tile').classList.toggle('open');b.setAttribute('aria-expanded',String(o));b.setAttribute('aria-label',o?'Hide summary':'Show summary')}));
   if(sel)sel.addEventListener('change',()=>{const g=sel.value;
     tiles.forEach(t=>{const ok=g==='all'||t.dataset.game===g;t.hidden=!ok});count()});
   /* count and date range of the boxes actually showing (35 on desktop, 25 on phones) */
