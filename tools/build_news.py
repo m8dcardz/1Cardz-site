@@ -74,8 +74,8 @@ for k, n in enumerate(shown):
           </a>
         </li>''')
 games = sorted({n['game'] for n in shown})
-chips = ['<button type="button" class="chip" data-g="all" aria-pressed="true">All games</button>']
-chips += [f'<button type="button" class="chip" data-g="{e(g)}" aria-pressed="false">{e(g)}</button>' for g in games]
+# game filter: a dropdown (Nov 30, 2026; was a row of buttons)
+chips = ['<option value="all">All games</option>'] + [f'<option value="{e(g)}">{e(g)}</option>' for g in games]
 first = datetime.datetime.fromisoformat(shown[-1]['when']); last = datetime.datetime.fromisoformat(shown[0]['when'])
 
 extra_css = '''<style>
@@ -85,6 +85,12 @@ extra_css = '''<style>
 .chip{font-family:var(--f-mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#c9cfe4;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:8px 14px;cursor:pointer}
 .chip:hover{border-color:rgba(233,196,106,.6)}
 .chip[aria-pressed="true"]{background:var(--foil);border-color:var(--foil);color:var(--cover)}
+.game-pick{display:flex;align-items:center;gap:12px;flex-basis:100%;width:100%;box-sizing:border-box;padding:4px 6px 4px 18px;border-radius:12px;background:linear-gradient(135deg,rgba(255,255,255,.14),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 8px 24px rgba(0,0,0,.28);-webkit-backdrop-filter:blur(12px) saturate(140%);backdrop-filter:blur(12px) saturate(140%)}
+.game-pick:focus-within{border-color:rgba(233,196,106,.75)}
+.game-pick>span{flex:none;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#aeb6d3}
+.game-pick select{flex:1;min-width:0;appearance:none;-webkit-appearance:none;font-family:var(--f-mono);font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23e9c46a' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center;border:0;border-radius:8px;padding:12px 40px 12px 4px;cursor:pointer}
+.game-pick select:focus-visible{outline:none}
+.game-pick select option{background:#16224d;color:#fff;text-transform:none}
 .btn.ghost{background:transparent;color:var(--foil);box-shadow:inset 0 0 0 1px rgba(233,196,106,.6)}
 .news .gd{margin-top:8px}
 .news-count{color:#8c93ad}
@@ -215,7 +221,7 @@ body = f'''{header}
   <h2 id="news-h">News Headlines</h2>
   <p>All the latest trading card game news, newest first. Pick a game, then tap a story to read it and watch the clip.</p>
       </div>
-      <div class="chips" role="group" aria-label="Filter by game">{"".join(chips)}</div>
+      <label class="game-pick"><span class="mono">Game</span><select id="gameFilter" aria-label="Filter headlines by game">{"".join(chips)}</select></label>
     </div>
     <div class="gd">
       <div class="mw-top">
@@ -242,9 +248,9 @@ js = r'''<script>
       ch.style.setProperty('--hx',((e.clientX-r.left)/r.width*100).toFixed(1)+'%');ch.style.setProperty('--hy',((e.clientY-r.top)/r.height*100).toFixed(1)+'%')});
     cov.addEventListener('pointerleave',()=>{cov.classList.remove('hover');ch.style.removeProperty('--hx');ch.style.removeProperty('--hy')})});
   /* game filter */
-  const chips=[...document.querySelectorAll('.chip')],tiles=[...document.querySelectorAll('.news-tile')],cnt=document.getElementById('newsCount');
-  chips.forEach(c=>c.addEventListener('click',()=>{chips.forEach(x=>x.setAttribute('aria-pressed',String(x===c)));const g=c.dataset.g;let n=0;
-    tiles.forEach(t=>{const ok=g==='all'||t.dataset.game===g;t.hidden=!ok});count()}));
+  const sel=document.getElementById('gameFilter'),tiles=[...document.querySelectorAll('.news-tile')],cnt=document.getElementById('newsCount');
+  if(sel)sel.addEventListener('change',()=>{const g=sel.value;
+    tiles.forEach(t=>{const ok=g==='all'||t.dataset.game===g;t.hidden=!ok});count()});
   /* count and date range of the boxes actually showing (35 on desktop, 25 on phones) */
   const rng=document.getElementById('newsRange'),M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   function count(){if(!cnt)return;const v=tiles.filter(t=>t.offsetParent);cnt.textContent=v.length+(v.length===1?' story':' stories');
