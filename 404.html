@@ -1085,6 +1085,16 @@ html{font-synthesis-weight:none}
   .news-tile .t-pic{min-height:160px}.news-tile .t-pic img{object-position:50% 24%}.news-tile .t-txt{justify-content:center;padding:14px 16px}.news-tile .t-more{margin-top:6px}.news-tile .t-head{font-size:19px}
   .news-tile .t-head{font-size:15px}.news-tile .t-when{font-size:9px}
   .news-tile.lead{grid-column:1/-1}.news-tile.lead .t-link{grid-template-rows:auto auto}.news-tile.lead .t-pic{aspect-ratio:16/10}.news-tile.lead .t-head{font-size:22px}.news-tile.lead .t-sum{font-size:14px;-webkit-line-clamp:3}}
+/* phones, after the lead story: compact rows with the picture box on the left (Nov 30, 2026) */
+@media (max-width:560px){.news-grid{gap:8px}
+  .news-tile:not(.lead) .t-link{grid-template-rows:none;grid-template-columns:92px 1fr;align-items:stretch}
+  .news-tile:not(.lead) .t-pic{min-height:0;height:100%;aspect-ratio:1/1;border-bottom:0;border-right:3px solid var(--c)}
+  .news-tile:not(.lead) .t-pic img.prod{padding:6px}.news-tile:not(.lead) .t-pic img{object-position:50% 18%}
+  .news-tile:not(.lead) .t-noimg{font-size:13px}
+  .news-tile:not(.lead) .t-txt{padding:7px 10px;gap:3px;justify-content:center}
+  .news-tile:not(.lead) .t-head{font-size:15px;line-height:1.18;margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .news-tile:not(.lead) .mw-game{font-size:9px;padding:2px 7px}
+  .news-tile:not(.lead) .t-more{display:none}}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600&display=swap">
 <style>
