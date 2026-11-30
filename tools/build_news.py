@@ -158,7 +158,7 @@ extra_css = '''<style>
   .news-tile:not(.lead) .t-noimg{font-size:13px}
   .news-tile:not(.lead) .t-txt{padding:7px 10px;gap:3px;justify-content:center}
   .news-tile:not(.lead) .t-head,.news-tile:not(.lead) .t-sum-m{padding-right:22px}
-  .news-tile:not(.lead) .t-head{font-size:15px;line-height:1.18;margin:3px 0 0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .news-tile:not(.lead) .t-head{font-family:var(--f-body);font-weight:700;font-stretch:normal;letter-spacing:0;font-size:15px;line-height:1.25;margin:3px 0 0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
   .news-tile:not(.lead) .mw-game{font-size:9px;padding:2px 7px}
   .news-tile:not(.lead) .t-more{display:none}
   .news-tile.open:not(.lead) .t-txt{padding-bottom:26px}}
