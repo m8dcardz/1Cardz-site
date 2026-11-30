@@ -1080,6 +1080,20 @@ html{font-synthesis-weight:none}
 /* phone drop-down: arrow shows the story summary (Nov 30, 2026) */
 .news-tile .t-sum-m{display:none}
 .news-tile .t-go{display:none}
+/* drop-down on every screen size (desktop too, Nov 30, 2026): tap a box to show the summary, link at the bottom opens the story */
+.news-tile:not(.lead) .t-drop{display:block}
+.news-tile:not(.lead) .t-more{display:none}
+.news-tile:not(.lead) .t-txt{padding-bottom:26px}
+.news-tile.open .t-sum-m{display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;line-height:1.45;-webkit-line-clamp:7;margin-top:2px;color:#cfd4e6}
+.news-tile.open:not(.lead) .t-go{display:block;padding:9px 12px 10px;border-top:1px solid color-mix(in srgb,var(--c) 45%,transparent);font-family:var(--f-mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--c);text-decoration:none;text-align:right;background:rgba(0,0,0,.18)}
+.news-tile.open:not(.lead) .t-go:hover{text-decoration:underline}.news-tile.open:not(.lead) .t-go:active{background:rgba(255,255,255,.06)}
+.news-tile.open:not(.lead) .t-drop{bottom:38px}
+/* thin divider with a running glow under the picture (desktop); phones turn it into a vertical line */
+.news-tile:not(.lead) .t-pic{border-bottom:0}
+.news-tile:not(.lead) .t-pic::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;z-index:2;background:linear-gradient(90deg,var(--c) 0%,var(--c) 38%,#fff 50%,var(--c) 62%,var(--c) 100%);background-size:300% 100%;box-shadow:0 0 6px var(--c);animation:lineRunX 2.6s linear infinite}
+.news-tile:not(.lead):nth-child(3n+2) .t-pic::after{animation-delay:-.9s}.news-tile:not(.lead):nth-child(3n) .t-pic::after{animation-delay:-1.7s}
+@keyframes lineRunX{from{background-position:100% 0}to{background-position:0 0}}
+@media (min-width:561px){.news-grid{align-items:start}.news-tile:not(.lead) .t-link{grid-template-rows:150px auto;height:auto}.news-tile:not(.lead) .t-pic{min-height:0}}
 .t-drop{display:none;position:absolute;right:4px;bottom:2px;z-index:3;width:30px;height:26px;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .t-drop::before{content:"";position:absolute;left:50%;top:50%;width:0;height:0;border-left:5.1px solid transparent;border-right:5.1px solid transparent;border-top:6.4px solid var(--c);transform:translate(-50%,-35%);filter:drop-shadow(0 0 3px var(--c)) drop-shadow(0 0 7px var(--c));animation:triGlow 2.2s ease-in-out infinite;transition:transform .25s}
 .news-tile.open .t-drop::before{transform:translate(-50%,-65%) rotate(180deg)}
@@ -1104,21 +1118,18 @@ html{font-synthesis-weight:none}
 @media (max-width:560px){.news-grid{gap:8px}
   .news-tile:not(.lead) .t-link{grid-template-rows:none;grid-template-columns:92px 1fr;align-items:stretch;height:auto}
   .news-tile:not(.lead) .t-pic{min-height:92px;height:auto;width:100%;aspect-ratio:auto;border-bottom:0;border-right:0}
-  .news-tile:not(.lead) .t-pic::after{content:"";position:absolute;top:0;right:0;bottom:0;width:1.5px;z-index:2;background:linear-gradient(180deg,var(--c) 0%,var(--c) 38%,#fff 50%,var(--c) 62%,var(--c) 100%);background-size:100% 300%;box-shadow:0 0 6px var(--c);animation:lineRun 2.6s linear infinite}
+  .news-tile:not(.lead) .t-pic::after{content:"";position:absolute;top:0;right:0;bottom:0;left:auto;height:auto;width:1.5px;z-index:2;background:linear-gradient(180deg,var(--c) 0%,var(--c) 38%,#fff 50%,var(--c) 62%,var(--c) 100%);background-size:100% 300%;box-shadow:0 0 6px var(--c);animation:lineRun 2.6s linear infinite}
   .news-tile:not(.lead):nth-child(3n+2) .t-pic::after{animation-delay:-.9s}.news-tile:not(.lead):nth-child(3n) .t-pic::after{animation-delay:-1.7s}
-  .news-tile:not(.lead) .t-drop{display:block}
-  .news-tile.open .t-sum-m{display:-webkit-box;font-size:13px;line-height:1.4;-webkit-line-clamp:5;margin-top:2px}
+  .news-tile.open .t-sum-m{font-size:13px;line-height:1.4;-webkit-line-clamp:5}
   .news-tile:not(.lead) .t-pic img.prod{padding:6px}.news-tile:not(.lead) .t-pic img{object-position:50% 18%}
   .news-tile:not(.lead) .t-noimg{font-size:13px}
   .news-tile:not(.lead) .t-txt{padding:7px 10px;gap:3px;justify-content:center}
   .news-tile:not(.lead) .t-head,.news-tile:not(.lead) .t-sum-m{padding-right:22px}
   .news-tile:not(.lead) .t-head{font-family:var(--f-body);font-weight:700;font-stretch:normal;letter-spacing:0;font-size:15px;line-height:1.25;margin:3px 0 0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
   .news-tile:not(.lead) .mw-game{font-size:9px;padding:2px 7px}
-  .news-tile:not(.lead) .t-more{display:none}
   .news-tile.open:not(.lead) .t-txt{padding-bottom:26px}
-  .news-tile.open:not(.lead) .t-go{display:block;padding:9px 12px 10px;border-top:1px solid color-mix(in srgb,var(--c) 45%,transparent);font-family:var(--f-mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--c);text-decoration:none;text-align:right;background:rgba(0,0,0,.18)}
-  .news-tile.open:not(.lead) .t-go:active{background:rgba(255,255,255,.06)}
-  .news-tile.open:not(.lead) .t-drop{bottom:38px}}
+  .news-tile.open:not(.lead) .t-go{padding:9px 12px 10px;border-top:1px solid color-mix(in srgb,var(--c) 45%,transparent);font-family:var(--f-mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--c);text-decoration:none;text-align:right;background:rgba(0,0,0,.18)}
+}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600&display=swap">
 <style>
@@ -1415,11 +1426,10 @@ html{font-synthesis-weight:none}
     cov.addEventListener('pointerleave',()=>{cov.classList.remove('hover');ch.style.removeProperty('--hx');ch.style.removeProperty('--hy')})});
   /* game filter */
   const sel=document.getElementById('gameFilter'),tiles=[...document.querySelectorAll('.news-tile')],cnt=document.getElementById('newsCount');
-  /* phones: tapping a headline row (or its triangle) drops the summary down; the link at the bottom opens the story (Nov 30, 2026) */
-  const phone=matchMedia('(max-width:560px)');
+  /* tapping a headline box (or its triangle) drops the summary down; the link at the bottom opens the story (Nov 30, 2026) */
   function tog(li){const o=li.classList.toggle('open'),b=li.querySelector('.t-drop');if(b){b.setAttribute('aria-expanded',String(o));b.setAttribute('aria-label',o?'Hide summary':'Show summary')}}
   document.querySelectorAll('.t-drop').forEach(b=>b.addEventListener('click',()=>tog(b.closest('.news-tile'))));
-  document.querySelectorAll('.news-tile:not(.lead) .t-link').forEach(a=>a.addEventListener('click',ev=>{if(!phone.matches)return;ev.preventDefault();tog(a.closest('.news-tile'))}));
+  document.querySelectorAll('.news-tile:not(.lead) .t-link').forEach(a=>a.addEventListener('click',ev=>{ev.preventDefault();tog(a.closest('.news-tile'))}));
   if(sel)sel.addEventListener('change',()=>{const g=sel.value;
     tiles.forEach(t=>{const ok=g==='all'||t.dataset.game===g;t.hidden=!ok});count()});
   /* count and date range of the boxes actually showing (35 on desktop, 25 on phones) */
