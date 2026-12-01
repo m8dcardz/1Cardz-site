@@ -119,7 +119,7 @@ extra_css = '''<style>
 @keyframes tagRun{from{background-position:150% 0}to{background-position:-100% 0}}
 @keyframes tagGlow{0%,100%{box-shadow:0 0 6px color-mix(in srgb,var(--c) 55%,transparent)}50%{box-shadow:0 0 16px var(--c)}}
 @media (prefers-reduced-motion:reduce){.news-tile .mw-game,.news-tile .mw-game::after{animation:none}}
-.news-tile .t-when{font-family:var(--f-mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:#8c93ad}
+.news-tile .t-when{font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#8c93ad}
 .news-tile .t-head{font-family:var(--f-display);font-weight:700;font-stretch:88%;font-size:17px;line-height:1.15;color:#fff;margin:2px 0 0}
 .news-tile .t-sum{color:#cfd4e6;font-size:16px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 .news-tile .t-more{margin-top:auto;font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--c)}
@@ -149,7 +149,6 @@ extra_css = '''<style>
 @keyframes lineRun{from{background-position:0 100%}to{background-position:0 0}}
 @media (prefers-reduced-motion:reduce){.news-tile .t-pic::after{animation:none}.t-drop::before{transition:none;animation:none}}
 @media (prefers-reduced-motion:reduce){.news-tile,.news-tile .t-pic img{transition:none}}
-@media (max-width:759px){.news-tile:nth-child(n+26){display:none}}
 /* lead story: picture beside the text */
 @media (min-width:640px){.news-tile.lead{grid-column:1/-1}
   .news-tile.lead .t-link{grid-template-rows:none;grid-template-columns:clamp(200px,24%,260px) 1fr}
@@ -159,7 +158,7 @@ extra_css = '''<style>
 /* phones: one card per row */
 @media (max-width:560px){.news-grid{grid-template-columns:1fr;gap:12px;padding:12px}
   .news-tile .t-pic{min-height:160px}.news-tile .t-pic img{object-position:50% 24%}.news-tile .t-txt{justify-content:center;padding:14px 16px}.news-tile .t-more{margin-top:6px}.news-tile .t-head{font-size:19px}
-  .news-tile .t-head{font-size:15px}.news-tile .t-when{font-size:9px}
+  .news-tile .t-head{font-size:15px}.news-tile .t-when{font-size:11px}
   .news-tile.lead{grid-column:1/-1}.news-tile.lead .t-link{grid-template-rows:auto auto}.news-tile.lead .t-pic{aspect-ratio:16/10}.news-tile.lead .t-head{font-size:22px}.news-tile.lead .t-sum{font-size:14px;-webkit-line-clamp:3}}
 /* phones, after the lead story: compact rows with the picture box on the left (Nov 30, 2026) */
 @media (max-width:560px){.news-grid{gap:8px}
@@ -173,7 +172,7 @@ extra_css = '''<style>
   .news-tile:not(.lead) .t-txt{padding:7px 10px;gap:3px;justify-content:center}
   .news-tile:not(.lead) .t-head,.news-tile:not(.lead) .t-sum-m{padding-right:22px}
   .news-tile:not(.lead) .t-head{font-family:var(--f-body);font-weight:700;font-stretch:normal;letter-spacing:0;font-size:15px;line-height:1.25;margin:3px 0 0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-  .news-tile:not(.lead) .mw-game{font-size:9px;padding:2px 7px}
+  .news-tile:not(.lead) .mw-game{font-size:11px;padding:2px 8px}
   .news-tile.open:not(.lead) .t-txt{padding-bottom:26px}
   .news-tile.open:not(.lead) .t-go{padding:9px 12px 10px;border-top:1px solid color-mix(in srgb,var(--c) 45%,transparent);font-family:var(--f-mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--c);text-decoration:none;text-align:right;background:rgba(0,0,0,.18)}
 }
