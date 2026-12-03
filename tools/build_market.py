@@ -65,14 +65,11 @@ extra_css = '''<style>
 @media (max-width:560px){.mkt .gd.mw.mkt-arcade{box-shadow:0 0 0 7px #0d0b16,0 0 0 9px #ff3ea5 !important}
   /* phones: no full-height scanline/glow overlay on this tall box (it made phones show the box blank for a long time) */
   .mkt-arcade .mkt-fx{background:none;box-shadow:inset 0 0 0 2px #ff3ea5}.mkt-arcade .mkt-bg{display:none}.mkt .gd.mw.mkt-arcade{background:linear-gradient(180deg,#1a1030,#0b0912 40%,#120a22)}.mw-label i{animation:none}}
-</style>'''
+</style>''' + '\n<style>' + site_parts.PICK_CSS + '</style>'
 
-chips = ['<button type="button" class="chip" data-k="all" aria-pressed="true">All</button>',
-         '<button type="button" class="chip" data-k="sealed" aria-pressed="false">Sealed</button>',
-         '<button type="button" class="chip" data-k="single" aria-pressed="false">Chase singles</button>',
-         '<span class="chip-sep" aria-hidden="true"></span>',
-         '<button type="button" class="chip" data-g="all" aria-pressed="true">Every game</button>']
-chips += [f'<button type="button" class="chip" data-g="{g}" aria-pressed="false">{g}</button>' for g in games]
+# filters: two dropdowns like the Headlines page (Dec 3, 2026; were rows of buttons)
+kind_opts = '<option value="all">All items</option><option value="sealed">Sealed</option><option value="single">Chase singles</option>'
+game_opts = '<option value="all">All games</option>' + ''.join(f'<option value="{g}">{g}</option>' for g in games)
 
 header = header + '\n\n' + site_parts.navbar(src, 'market.html')
 footer = site_parts.newsletter_section(src) + '\n' + footer + '\n\n' + site_parts.newsletter_script(src)
@@ -85,7 +82,7 @@ body = f'''{header}
   <h2 id="mkt-h">Market Watch</h2>
   <p>Fifteen picks from the newest sets across seven games: sealed boxes and chase singles at today's price, refreshed daily.</p>
       </div>
-      <div class="chips" role="group" aria-label="Filter the list">{"".join(chips)}</div>
+      <div class="pick-row"><label class="game-pick"><span class="mono">Show</span><select id="kindFilter" aria-label="Filter by item type">{kind_opts}</select></label><label class="game-pick"><span class="mono">Game</span><select id="gameFilter" aria-label="Filter by game">{game_opts}</select></label></div>
     </div>
     <div class="gd mw mkt-arcade">
       <div class="mkt-bg" aria-hidden="true"></div><div class="mkt-fx" aria-hidden="true"></div>
@@ -150,11 +147,9 @@ js = r'''<script>
     upd.textContent='Prices as of '+fmtDate(data.updated);
     cnt.textContent=items.length+' picks today · rotates daily';
   }
-  const chips=[...document.querySelectorAll('.chip')];
-  chips.forEach(c=>c.addEventListener('click',()=>{
-    if(c.dataset.k){kind=c.dataset.k;chips.filter(x=>x.dataset.k).forEach(x=>x.setAttribute('aria-pressed',String(x===c)))}
-    else{game=c.dataset.g;chips.filter(x=>x.dataset.g).forEach(x=>x.setAttribute('aria-pressed',String(x===c)))}
-    render()}));
+  const ks=document.getElementById('kindFilter'),gs=document.getElementById('gameFilter');
+  if(ks)ks.addEventListener('change',()=>{kind=ks.value;render()});
+  if(gs)gs.addEventListener('change',()=>{game=gs.value;render()});
   const tip=document.createElement('div');tip.className='mw-tip';tip.hidden=true;document.querySelector('.mw').appendChild(tip);
   list.addEventListener('pointermove',e=>{const r=e.target.closest('.mw-row');if(!r||!r.dataset.tip){tip.hidden=true;return}
     const [n,p,l]=r.dataset.tip.split('|');tip.innerHTML='<b>'+n+'</b><br>Market '+p+' · Lowest listing '+l;tip.hidden=false;

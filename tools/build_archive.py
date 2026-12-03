@@ -87,12 +87,11 @@ for k, p in enumerate(newest):
 
 hosts = sorted({p['host'] for p in posts}, key=lambda h: (h != 'Zia', h))
 games = sorted({p['game'] for p in posts})
-chips = ['<button type="button" class="chip mono" data-f="all" aria-pressed="true">All</button>']
-chips += [f'<button type="button" class="chip mono" data-f="host:{e(h)}" aria-pressed="false">{e(h)}</button>' for h in hosts]
-chips.append('<span class="chip-sep" aria-hidden="true"></span>')
-chips += [f'<button type="button" class="chip mono" data-f="game:{e(g)}" aria-pressed="false">{e(g)}</button>' for g in games]
+# filters: two dropdowns like the Headlines page (Dec 3, 2026; were rows of buttons)
+host_opts = '<option value="all">All hosts</option>' + ''.join(f'<option value="{e(h)}">{e(h)}</option>' for h in hosts)
+game_opts = '<option value="all">All games</option>' + ''.join(f'<option value="{e(g)}">{e(g)}</option>' for g in games)
 
-extra_css = '''<style>
+extra_css = '<style>' + site_parts.PICK_CSS + '</style>\n' + '''<style>
 .snd.ytwatch{text-decoration:none;display:inline-flex;align-items:center;gap:4px}
 .art.ytart::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:calc(62cqw * 9 / 16);transform:translateX(-50%);background:var(--p) center/cover no-repeat;z-index:1}
 /* archive page */
@@ -119,7 +118,7 @@ body = f'''{header}
   <h2 id="set-h">Library Archives</h2>
   <p>Catch up on every clip from the 8 AM and 8 PM drops. Tap a clip to watch it big, or tap Sound to hear it here.</p>
       </div>
-      <div class="chips" role="group" aria-label="Filter posts">{"".join(chips)}</div>
+      <div class="pick-row"><label class="game-pick"><span class="mono">Host</span><select id="hostFilter" aria-label="Filter clips by host">{host_opts}</select></label><label class="game-pick"><span class="mono">Game</span><select id="gameFilter" aria-label="Filter clips by game">{game_opts}</select></label></div>
     </div>
     <div class="page">
       <div class="pockets" id="archGrid">
@@ -161,11 +160,12 @@ js = r'''<script>
     s.forEach((f,i)=>setTimeout(()=>{setF(f,on);if(i===s.length-1)sync()},reduce?0:i*90))});
 
   /* filters */
-  const chips=[...document.querySelectorAll('.chip')],empty=document.getElementById('archEmpty'),cnt=document.getElementById('archCount'),total=flips.length;
-  chips.forEach(c=>c.addEventListener('click',()=>{chips.forEach(x=>x.setAttribute('aria-pressed',String(x===c)));
-    const [k,v]=c.dataset.f.split(':');let shown=0;
-    document.querySelectorAll('.pockets .pocket').forEach(p=>{const ok=k==='all'||p.dataset[k]===v;p.hidden=!ok;if(ok)shown++});
-    empty.hidden=shown>0;cnt.textContent=k==='all'?'Set 1CZ · posts 001–'+String(total).padStart(3,'0'):shown+' of '+total+' posts · '+v;sync();schedule()}));
+  const hs=document.getElementById('hostFilter'),gs=document.getElementById('gameFilter'),empty=document.getElementById('archEmpty'),cnt=document.getElementById('archCount'),total=flips.length;
+  function filt(){const h=hs?hs.value:'all',g=gs?gs.value:'all';let shown=0;
+    document.querySelectorAll('.pockets .pocket').forEach(p=>{const ok=(h==='all'||p.dataset.host===h)&&(g==='all'||p.dataset.game===g);p.hidden=!ok;if(ok)shown++});
+    const lab=[h,g].filter(x=>x!=='all').join(' · ');
+    empty.hidden=shown>0;cnt.textContent=!lab?'Set 1CZ · posts 001–'+String(total).padStart(3,'0'):shown+' of '+total+' posts · '+lab;sync();schedule()}
+  [hs,gs].forEach(x=>x&&x.addEventListener('change',filt));
 
   /* videos: face-up cards on screen play, at most 3 at once */
   const MAXPLAY=3,vis=new Set();let raf=0;

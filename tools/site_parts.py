@@ -50,3 +50,15 @@ def clip_page(p, news):
         if n.get('when') == w:
             return story_url(n)
     return story_url(p)
+
+# glass dropdown filter styles shared by Market and Library (copied from build_news.py .game-pick)
+PICK_CSS = r"""/* game dropdowns, same look as the Headlines page (Dec 3, 2026) */
+.game-pick{display:flex;align-items:center;gap:12px;flex-basis:100%;width:100%;box-sizing:border-box;padding:4px 6px 4px 18px;border-radius:12px;background:linear-gradient(135deg,rgba(255,255,255,.14),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 8px 24px rgba(0,0,0,.28);-webkit-backdrop-filter:blur(12px) saturate(140%);backdrop-filter:blur(12px) saturate(140%)}
+.game-pick:focus-within{border-color:rgba(233,196,106,.75)}
+.game-pick>span{flex:none;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#aeb6d3}
+.game-pick select{flex:1;min-width:0;appearance:none;-webkit-appearance:none;font-family:var(--f-mono);font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23e9c46a' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center;border:0;border-radius:8px;padding:12px 40px 12px 4px;cursor:pointer}
+.game-pick select:focus-visible{outline:none}
+.game-pick select option{background:#16224d;color:#fff;text-transform:none}
+.pick-row{display:flex;gap:12px;flex-basis:100%;width:100%}
+.pick-row>.game-pick{flex:1 1 0;min-width:0}
+@media (max-width:560px){.pick-row{flex-direction:column;gap:10px}}"""
