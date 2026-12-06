@@ -1037,6 +1037,9 @@ body>header .cover .top-cover{z-index:0}
 html{font-synthesis-weight:none}
 /* DROP CAP = site default for reading text (user, Dec 6, 2026: "like on the Guides pages ... across the entire site"). The first letter of the first paragraph of any article body (.body, story pages and guides) or of any block marked .dropcap is a big yellow DM Serif Display letter. Short blurbs (tile summaries, intros, headline box) don't get one. */
 .body>p:first-of-type::first-letter,.dropcap::first-letter{font-family:"DM Serif Display",Georgia,serif;font-weight:400;float:left;font-size:68px;line-height:.86;margin:6px 10px 0 0;color:#ffd23f}
+/* Big Cap on the Home headline box summary, in the story's colour (user, Dec 6, 2026; same as the Headlines page boxes). --hc is set per game by the hl-live script. */
+.hl-copy>p::first-letter{font-family:"DM Serif Display",Georgia,serif;font-weight:400;float:left;font-size:23px;line-height:.86;margin:2px 4px 0 0;color:var(--hc,#ffd23f)}
+@media (max-width:560px){.hl-copy>p::first-letter{float:none;font-size:22px;line-height:.8;margin:0 2px 0 0}}
 /* bottom Newsletter box keeps its original fonts (user, Nov 22, 2026: "Do not change the bottom Newsletter section. revert it") */
 .signup-deck,.signup-deck+footer,footer.cover-zone,body>footer{--f-display:"Bricolage Grotesque","Arial Narrow",system-ui,sans-serif;--f-body:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;font-synthesis-weight:auto}
 .signup-deck,body>footer{font-family:var(--f-body)}
@@ -2047,6 +2050,7 @@ html{font-synthesis-weight:none}
 (function(){
   const panels=[...document.querySelectorAll('.gd-stage .hl')],tabs=[...document.querySelectorAll('.hl-tab')];if(panels.length<3)return;
   const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const HC={"Pokémon":"#ffd23f","Magic":"#ff8a5c","One Piece":"#ff5c7a","Lorcana":"#9d8cff","Flesh and Blood":"#ff6b4a","Yu-Gi-Oh!":"#c58cff","Riftbound":"#5ce1ff","Gundam":"#9fe870","Dragon Ball":"#ffb347","Star Wars":"#cfd8ff"};
   const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   const fmt=w=>{const m=/^(\d{4})-(\d\d)-(\d\d)T(\d\d):(\d\d)/.exec(w||'');if(!m)return'';let h=+m[4];const ap=h>=12?'PM':'AM';h=h%12||12;return M[+m[2]-1]+' '+(+m[3])+' · '+h+':'+m[5]+' '+ap};
   const get=u=>fetch(u+'?v='+Math.floor(Date.now()/600000),{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject());
@@ -2058,6 +2062,7 @@ html{font-synthesis-weight:none}
     box.innerHTML='';
     top.forEach((p,i)=>{const n=byWhen[p.when]||{},title=n.title||p.title,sum=n.summary||p.blurb,src=n.source||p.source,el=panels[i],tb=tabs[i];
       const key='hl-'+p.clip,vq=p.post_id?'?v='+p.post_id:'';
+      el.style.setProperty('--hc',HC[p.game]||'#7cf3ff');
       el.querySelector('.hl-meta').innerHTML='<span class="hl-game">'+esc(p.game)+'</span><span>'+esc(fmt(p.when))+'</span><span>With '+esc(p.host)+'</span>';
       const h3=el.querySelector('h3');
       if(n.title&&n.when){const sl=String(n.title).normalize('NFKD').replace(/[^\x00-\x7F]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,70).replace(/-+$/,'');
