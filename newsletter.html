@@ -948,6 +948,10 @@ button.holo-btn{border:0;cursor:default}
 .holo-soon:hover,.holo-soon:active{color:#16224d;text-shadow:0 1px 0 rgba(255,255,255,.55);transform:none}
 .holo-btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
 @media (max-width:560px){.holo-nav{gap:10px;margin-inline:9px}.holo-btn{font-size:9px;padding:11px 12px}}
+/* nav: when the buttons need 2 rows, the 2nd row always starts with Library (user, Dec 7, 2026) */
+.nav-br{display:none}
+@media (max-width:1199px){.nav-br{display:block;flex-basis:100%;height:0;margin:0;padding:0}.holo-nav,.navbar-wrap .holo-nav{row-gap:0 !important}.nav-br~.holo-btn{margin-top:14px}}
+@media (max-width:560px){.nav-br~.holo-btn{margin-top:8px}}
 /* phones: the 7 nav buttons fit in 2 rows (user, Dec 6, 2026) */
 @media (max-width:560px){.holo-nav,.navbar-wrap .holo-nav{gap:8px 5px;margin-inline:2px}.holo-btn{font-size:8px;padding:10px 7px;letter-spacing:0}}
 /* active/hover yellow text gets a very dark yellow stroke (Nov 1) */
@@ -1442,6 +1446,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <a class="holo-btn" href="news.html">Headlines</a>
     <a class="holo-btn" href="market.html">Market</a>
     <a class="holo-btn" href="guides.html">Guides</a>
+    <span class="nav-br" aria-hidden="true"></span>
     <a class="holo-btn" href="archive.html">Library</a>
     <a class="holo-btn" href="newsletter.html" aria-current="page">Newsletter</a>
     <a class="holo-btn" href="board.html">Message Board</a>
