@@ -1009,6 +1009,9 @@ button.holo-btn{border:0;cursor:default}
   background:transparent;box-shadow:none}
 .sheet-title>:is(h1,h2){white-space:nowrap;margin:0;align-self:end}
 .sheet-title>p{margin:0;max-width:60ch;line-height:1.65;align-self:start;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4}
+/* Big Cap on each page heading's intro line (user, Dec 6, 2026; same small cap as the headline summaries, site yellow) */
+.sheet-title>p::first-letter{font-family:"DM Serif Display",Georgia,serif;font-weight:400;float:left;font-size:23px;line-height:.86;margin:2px 4px 0 0;color:#ffd23f}
+@media (max-width:560px){.sheet-title>p::first-letter{float:none;font-size:22px;line-height:.8;margin:0 2px 0 0}}
 /* phones (Nov 3): tighter, but the same invisible fixed box on every page - no padding, 10px title to intro, fixed 3-line intro area, 16px between box, filters and content */
 @media (max-width:560px){.navbar-wrap+main{padding-top:0}
   .sheet-head{row-gap:16px;margin-bottom:16px}
