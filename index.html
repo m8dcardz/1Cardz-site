@@ -1064,6 +1064,18 @@ html{font-synthesis-weight:none}
 .hl .hl-foot{margin:4px -11px 0;padding:0;display:block}
 .hl .hl-read{display:block;text-align:right;border:0;border-top:1px solid color-mix(in srgb,var(--hc,#7cf3ff) 45%,transparent);border-radius:0;background:none;color:var(--hc,#7cf3ff);font-size:12px;padding:9px 11px 10px;box-shadow:none}
 }
+/* no border, edge to edge, Read the article at the bottom (user, Dec 6, 2026) */
+@media (max-width:560px){
+.gd-stage>.hl{margin:0;border-radius:0;background:none;box-shadow:none}
+.hl .hl-shot{min-height:190px}
+.hl .hl-copy{padding:12px 14px 0}
+.hl .hl-foot{margin:6px -14px 0}
+.hl .hl-read{padding:10px 14px 11px}
+}
+@media (max-width:560px){
+.hl .hl-copy{display:flex;flex-direction:column;gap:5px}
+.hl .hl-foot{margin-top:auto}
+}
 /* bottom Newsletter box keeps its original fonts (user, Nov 22, 2026: "Do not change the bottom Newsletter section. revert it") */
 .signup-deck,.signup-deck+footer,footer.cover-zone,body>footer{--f-display:"Bricolage Grotesque","Arial Narrow",system-ui,sans-serif;--f-body:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;font-synthesis-weight:auto}
 .signup-deck,body>footer{font-family:var(--f-body)}
