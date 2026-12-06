@@ -438,7 +438,7 @@ for k, (n, p) in enumerate(site_parts.story_items(news, list(posts.values()))):
           <p class="story-kicker"><span class="mw-game">{e(n['game'])}</span><time datetime="{iso(n['when'])}">{when(n['when'])}</time>{host}</p>
           <h1>{e(title)}</h1>
           {f'<div class="story-media-m">{clip_html}</div>' if clip_html else ''}
-          <p class="lead">{e(desc)}</p>
+          <p class="lead{'' if art else ' dropcap'}">{e(desc)}</p>
           {art_html}
           {specs_html}
           {f'<p class="quip">{e(p.get("quip",""))}</p>' if p and p.get('quip') else ''}
