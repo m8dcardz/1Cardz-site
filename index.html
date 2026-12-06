@@ -1006,6 +1006,19 @@ button.holo-btn{border:0;cursor:default}
 /* nav buttons stretch to the width of the top binder (user, Dec 7, 2026) */
 .navbar-wrap .holo-nav{margin-left:0 !important;margin-right:0 !important}
 .navbar-wrap .holo-btn{flex:1 1 auto;text-align:center}
+/* top card edge thinner (user, Dec 7, 2026) */
+.window>.runlight::before{padding:1px}
+@media (max-width:560px){.window>.runlight{inset:-.5px}.window>.runlight::before{padding:1px}}
+/* active nav button: silver metallic, with the top card's running gold light (user, Dec 7, 2026) */
+.holo-btn{position:relative}
+.holo-btn:hover,.holo-btn:focus-visible,.holo-btn[aria-current="page"]{background:linear-gradient(180deg,#fdfdfe 0%,#e2e5eb 20%,#b4bac6 47%,#949cab 53%,#c9cdd6 80%,#f1f2f5 100%) !important;-webkit-text-stroke:1.2px #5c4300 !important;paint-order:stroke fill;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -2px 0 rgba(60,66,80,.35) !important}
+.holo-btn[aria-current="page"]{box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -2px 0 rgba(60,66,80,.35),0 0 3px rgba(250,206,72,.95),0 0 9px rgba(242,192,48,.62) !important}
+.holo-btn[aria-current="page"]::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;
+  background:conic-gradient(from var(--ra),#88672a 0deg,#9a7832 40deg,#c4943c 95deg,#e8bb5c 140deg,#fcedb4 165deg,#dcb049 175deg,#9a7832 200deg,#88672a 220deg,#c4943c 275deg,#e8bb5c 320deg,#fcedb4 345deg,#dcb049 355deg,#88672a 360deg);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
+  animation:runlight 3.2s linear infinite}
+@media (prefers-reduced-motion: reduce){.holo-btn[aria-current="page"]::after{animation:none}}
 /* top binder: fixed size on every page (the intro text always takes 3 lines, so shorter text can't shrink the binder) */
 @media (min-width:561px){body>header .cover .copy p{height:calc(3 * 1.2em);line-height:1.2;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
   body>header .cover .row{flex-wrap:nowrap}body>header .cover .row .btn{white-space:nowrap;min-width:163px;justify-content:center;text-align:center}}
@@ -1286,295 +1299,13 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </section>
 
 <main>
-  <section class="wrap" id="set" aria-label="Fresh Hits">
-    <div class="sheet-head">
-      <div class="sheet-tools">
-  <button class="btn" id="flipAll" type="button" aria-pressed="false">Flip all cards</button>
-      </div>
-    </div>
-    <div class="page">
-      <div class="rings" aria-hidden="true"><span class="ring"></span><span class="ring"></span><span class="ring"></span></div>
-      <div class="pockets">
 
-        <div class="pocket"><div class="tcg holo flip" role="button" tabindex="0" aria-pressed="true" aria-label="Zia, holo rare 001 of 101. Tap to flip">
-          <div class="inner">
-            <div class="face back"><em>001/101</em><span>Tap to flip</span></div>
-            <div class="face front">
-              <header class="nm"><h3>Zia</h3><span class="cost" data-g="☀">8:00 AM</span></header>
-              <div class="art"><img src="img/zia.webp" width="640" height="960" alt="Zia with silver ponytail and round tortoiseshell glasses" style="object-position:50% 10%"><div class="shine"></div></div>
-              <div class="typeline"><span>Reporter · Special edition</span><span>Lead</span><i class="setsym holo" aria-hidden="true">★</i></div>
-              <div class="txt">
-                <p><b>Opener.</b> “Zia here!” and the story is out before your coffee is.</p>
-                <p><b>Style.</b> Quick-witted, fast-talking and allergic to boring.</p>
-                <p class="flav">Speed-reads spoilers, slow-sips coffee.</p>
-              </div>
-              <footer class="foot"><span>1CZ · 001/101</span><span class="rar" title="Holo rare">★</span></footer>
-            </div>
-          </div>
-          <div class="shine"></div><div class="glare"></div>
-        </div></div>
-
-        <div class="pocket"><div class="tcg holo flip" role="button" tabindex="0" aria-pressed="true" aria-label="Luna, holo rare 002 of 101. Tap to flip">
-          <div class="inner">
-            <div class="face back"><em>002/101</em><span>Tap to flip</span></div>
-            <div class="face front">
-              <header class="nm"><h3>Luna</h3><span class="cost" data-g="☾">8:00 PM</span></header>
-              <div class="art"><img src="img/luna.webp" width="640" height="960" alt="Luna with a black low bun and black rectangular glasses" style="object-position:50% 10%"><div class="shine"></div></div>
-              <div class="typeline"><span>Librarian · Limited edition</span><span>Co-host</span><i class="setsym holo" aria-hidden="true">★</i></div>
-              <div class="txt">
-                <p><b>Opener.</b> “Luna here!” Then tonight’s news, no late fees.</p>
-                <p><b>Style.</b> Soft voice, sharp facts, zero late returns.</p>
-                <p class="flav">Every story sleeved. Every secret shelved.</p>
-              </div>
-              <footer class="foot"><span>1CZ · 002/101</span><span class="rar" title="Holo rare">★</span></footer>
-            </div>
-          </div>
-          <div class="shine"></div><div class="glare"></div>
-        </div></div>
-
-        <div class="pocket"><div class="tcg holo flip" role="button" tabindex="0" aria-pressed="true" aria-label="The Studio, holo rare 003 of 101. Tap to flip">
-          <div class="inner">
-            <div class="face back"><em>003/101</em><span>Tap to flip</span></div>
-            <div class="face front">
-              <header class="nm"><h3>The Studio</h3><span class="cost" data-g="⌂">Set</span></header>
-              <div class="art"><img src="img/studio-card.webp" alt="The arcade-library studio with the yellow NEWS sign"><div class="shine"></div></div>
-              <div class="typeline"><span>Home base · Location</span><span>Field</span><i class="setsym holo" aria-hidden="true">★</i></div>
-              <div class="txt">
-                <p><b>Arcade library.</b> Half library, half high-score hall. The librarian shushes. The cabinets don't.</p>
-                <p><b>Rule.</b> The furniture is strictly off duty. The camera does laps so it doesn't have to.</p>
-                <p class="flav">Late fees payable in holo rares only.</p>
-              </div>
-              <footer class="foot"><span>1CZ · 003/101</span><span class="rar" title="Holo rare">★</span></footer>
-            </div>
-          </div>
-          <div class="shine"></div><div class="glare"></div>
-        </div></div>
-
-        <div class="pocket"><div class="tcg secret flip clipcard" data-pk="0" role="button" tabindex="0" aria-pressed="false" aria-label="Clip: One Piece OP-18, One Piece, secret rare 004 of 101. Tap to flip and play">
-          <div class="inner">
-            <div class="face back"><em>004/101</em><span>Tap to flip</span></div>
-            <div class="face front">
-              <header class="nm"><h3>One Piece OP-18</h3><span class="cost">One Piece</span></header>
-              <div class="art clip" data-p="img/clip54.jpg"><video src="img/clip54-s.mp4" data-full="img/clip54.mp4" data-poster="img/clip54.jpg" muted loop playsinline preload="none"></video></div>
-              <button class="snd" type="button" aria-pressed="false" aria-label="Turn sound on">Sound off</button>
-              <div class="typeline"><span>Clip · Luna · Nov 16 · 8 PM</span><i class="setsym sec" aria-hidden="true">✦</i></div>
-              <div class="txt">
-                <p>One Piece&#x27;s The Dominance of God lands November 20 with six new Leaders and a 4th Anniversary Event with a Luffy promo.</p>
-                <p class="flav">Four years old and still asking for more Leaders. Franky approves.</p>
-                <p class="src">Source: One Piece Card Game (official)</p>
-              </div>
-              <footer class="foot"><span>1CZ · 004/101</span><span class="rar" title="Secret rare">✦</span></footer>
-            </div>
-          </div>
-          <div class="shine"></div><div class="glare"></div>
-        </div></div>
-
-        <div class="pocket"><div class="tcg flip clipcard" data-pk="1" role="button" tabindex="0" aria-pressed="false" aria-label="Clip: Schütz Wins Worlds, Magic, uncommon 005 of 101. Tap to flip and play">
-          <div class="inner">
-            <div class="face back"><em>005/101</em><span>Tap to flip</span></div>
-            <div class="face front">
-              <header class="nm"><h3>Schütz Wins Worlds</h3><span class="cost">Magic</span></header>
-              <div class="art clip" data-p="img/clip53.jpg"><video src="img/clip53-s.mp4" data-full="img/clip53.mp4" data-poster="img/clip53.jpg" muted loop playsinline preload="none"></video></div>
-              <button class="snd" type="button" aria-pressed="false" aria-label="Turn sound on">Sound off</button>
-              <div class="typeline"><span>Clip · Zia · Nov 16 · 8 AM</span><i class="setsym unc" aria-hidden="true">◆</i></div>
-              <div class="txt">
-                <p>Stefan Schütz won Magic World Championship 32 in Atlanta with Izzet Mission, taking the $100,000 first prize.</p>
-                <p class="flav">Mission accomplished. Literally, it was the deck name.</p>
-                <p class="src">Source: Magic: The Gathering (official)</p>
-              </div>
-              <footer class="foot"><span>1CZ · 005/101</span><span class="rar" title="Uncommon">◆</span></footer>
-            </div>
-          </div>
-          <div class="shine"></div><div class="glare"></div>
-        </div></div>
-
-        <div class="pocket"><div class="tcg flip clipcard" data-pk="2" role="button" tabindex="0" aria-pressed="false" aria-label="Clip: God Packs Arrive, Magic, uncommon 006 of 101. Tap to flip and play">
-          <div class="inner">
-            <div class="face back"><em>006/101</em><span>Tap to flip</span></div>
-            <div class="face front">
-              <header class="nm"><h3>God Packs Arrive</h3><span class="cost">Magic</span></header>
-              <div class="art clip" data-p="img/clip52.jpg"><video src="img/clip52-s.mp4" data-full="img/clip52.mp4" data-poster="img/clip52.jpg" muted loop playsinline preload="none"></video></div>
-              <button class="snd" type="button" aria-pressed="false" aria-label="Turn sound on">Sound off</button>
-              <div class="typeline"><span>Clip · Luna · Nov 15 · 8 PM</span><i class="setsym unc" aria-hidden="true">◆</i></div>
-              <div class="txt">
-                <p>Nauctis: The Sunken Realm brings Magic&#x27;s first God Packs on February 5, 2027: about 1 in 1,000 Booster Packs is all rares and mythics.</p>
-                <p class="flav">One in a thousand. Start practicing your shocked face now.</p>
-                <p class="src">Source: Magic: The Gathering (official)</p>
-              </div>
-              <footer class="foot"><span>1CZ · 006/101</span><span class="rar" title="Uncommon">◆</span></footer>
-            </div>
-          </div>
-          <div class="shine"></div><div class="glare"></div>
-        </div></div>
-
-        <div class="pocket"><div class="tcg flip clipcard" data-pk="3" role="button" tabindex="0" aria-pressed="false" aria-label="Clip: All-Foil HEROes, Yu-Gi-Oh!, uncommon 007 of 101. Tap to flip and play">
-          <div class="inner">
-            <div class="face back"><em>007/101</em><span>Tap to flip</span></div>
-            <div class="face front">
-              <header class="nm"><h3>All-Foil HEROes</h3><span class="cost">Yu-Gi-Oh!</span></header>
-              <div class="art clip" data-p="img/clip51.jpg"><video src="img/clip51-s.mp4" data-full="img/clip51.mp4" data-poster="img/clip51.jpg" muted loop playsinline preload="none"></video></div>
-              <button class="snd" type="button" aria-pressed="false" aria-label="Turn sound on">Sound off</button>
-              <div class="typeline"><span>Clip · Zia · Nov 15 · 8 AM</span><i class="setsym unc" aria-hidden="true">◆</i></div>
-              <div class="txt">
-                <p>Konami&#x27;s Structure Deck: HERO Force (All-Foil Edition) brings 55 foil cards of Jaden and Aster&#x27;s HEROes on February 26, 2027.</p>
-                <p class="flav">Every card a foil. Your sleeves are about to work overtime.</p>
-                <p class="src">Source: Yu-Gi-Oh! TCG (official); ICv2</p>
-              </div>
-              <footer class="foot"><span>1CZ · 007/101</span><span class="rar" title="Uncommon">◆</span></footer>
-            </div>
-          </div>
-          <div class="shine"></div><div class="glare"></div>
-        </div></div>
-
-        <div class="pocket"><div class="tcg flip clipcard" data-pk="4" role="button" tabindex="0" aria-pressed="false" aria-label="Clip: Magic hits Netflix, Magic, uncommon 008 of 101. Tap to flip and play">
-          <div class="inner">
-            <div class="face back"><em>008/101</em><span>Tap to flip</span></div>
-            <div class="face front">
-              <header class="nm"><h3>Magic hits Netflix</h3><span class="cost">Magic</span></header>
-              <div class="art clip" data-p="img/clip50.jpg"><video src="img/clip50-s.mp4" data-full="img/clip50.mp4" data-poster="img/clip50.jpg" muted loop playsinline preload="none"></video></div>
-              <button class="snd" type="button" aria-pressed="false" aria-label="Turn sound on">Sound off</button>
-              <div class="typeline"><span>Clip · Luna · Nov 14 · 8 PM</span><i class="setsym unc" aria-hidden="true">◆</i></div>
-              <div class="txt">
-                <p>Netflix revealed PLANESWALKER, an animated Magic: The Gathering series starring Chandra, premiering in 2027.</p>
-                <p class="flav">Finally, a reason to binge-watch that counts as deck research.</p>
-                <p class="src">Source: Magic: The Gathering (official)</p>
-              </div>
-              <footer class="foot"><span>1CZ · 008/101</span><span class="rar" title="Uncommon">◆</span></footer>
-            </div>
-          </div>
-          <div class="shine"></div><div class="glare"></div>
-        </div></div>
-
-        <div class="pocket"><div class="tcg flip clipcard" data-pk="5" role="button" tabindex="0" aria-pressed="false" aria-label="Clip: Riftbound bans, Riftbound, uncommon 009 of 101. Tap to flip and play">
-          <div class="inner">
-            <div class="face back"><em>009/101</em><span>Tap to flip</span></div>
-            <div class="face front">
-              <header class="nm"><h3>Riftbound bans</h3><span class="cost">Riftbound</span></header>
-              <div class="art clip" data-p="img/clip49.jpg"><video src="img/clip49-s.mp4" data-full="img/clip49.mp4" data-poster="img/clip49.jpg" muted loop playsinline preload="none"></video></div>
-              <button class="snd" type="button" aria-pressed="false" aria-label="Turn sound on">Sound off</button>
-              <div class="typeline"><span>Clip · Zia · Nov 14 · 8 AM</span><i class="setsym unc" aria-hidden="true">◆</i></div>
-              <div class="txt">
-                <p>Riftbound bans eight cards and two battlefields, Riven and Dazzling Aurora included, from Monday, November 23.</p>
-                <p class="flav">Riven players, it&#x27;s time to find a new main.</p>
-                <p class="src">Source: Riftbound (official)</p>
-              </div>
-              <footer class="foot"><span>1CZ · 009/101</span><span class="rar" title="Uncommon">◆</span></footer>
-            </div>
-          </div>
-          <div class="shine"></div><div class="glare"></div>
-        </div></div>
-
-        <div class="pocket"><div class="tcg flip clipcard" role="button" tabindex="0" aria-pressed="false" aria-label="Clip: Set Alert, Pokémon, uncommon 010 of 101. Tap to flip and play">
-          <div class="inner">
-            <div class="face back"><em>010/101</em><span>Tap to flip</span></div>
-            <div class="face front">
-              <header class="nm"><h3>Set Alert</h3><span class="cost">Pokémon</span></header>
-              <div class="art clip" data-p="img/clip7.jpg"><video src="img/clip7-s.mp4" data-full="img/clip7.mp4" data-poster="img/clip7.jpg" muted loop playsinline preload="none"></video></div>
-              <button class="snd" type="button" aria-pressed="false" aria-label="Turn sound on">Sound off</button>
-              <div class="typeline"><span>Clip · Luna · Oct 26 · 10 PM</span><i class="setsym unc" aria-hidden="true">◆</i></div>
-              <div class="txt">
-                <p>The Deck Crafter's Collection is out now, packed with competitive staples, and Lorcana heads to Disney Cruise Line ships in 2027.</p>
-                <p class="flav">New staples. Same old shuffle face.</p>
-                <p class="src">Source: Official announcements</p>
-              </div>
-              <footer class="foot"><span>1CZ · 010/101</span><span class="rar" title="Uncommon">◆</span></footer>
-            </div>
-          </div>
-          <div class="shine"></div><div class="glare"></div>
-        </div></div>
-        <div class="pocket"><div class="tcg flip" role="button" tabindex="0" aria-pressed="false" aria-label="The Mic, uncommon 011 of 101. Tap to flip">
-          <div class="inner">
-            <div class="face back"><em>011/101</em><span>Tap to flip</span></div>
-            <div class="face front">
-              <header class="nm"><h3>The Mic</h3><span class="cost" data-g="◆">Item</span></header>
-              <div class="art mic"><video class="loopv" src="img/loop-mic.mp4" data-poster="img/loop-mic.jpg" muted loop playsinline preload="none" aria-label="Close-up of the royal-blue news mic in use"></video></div>
-              <div class="typeline"><span>Item · Mythic</span><i class="setsym unc" aria-hidden="true">◆</i></div>
-              <div class="txt">
-                <p><b>Hot mic.</b> Always on air. If you can read this, it can probably hear you.</p>
-                <p><b>Feedback loop.</b> Every time a host says "breaking news", it squeals a little. It can't help it.</p>
-                <p class="flav">Some cards are rare. This one is just loud.</p>
-              </div>
-              <footer class="foot"><span>1CZ · 011/101</span><span class="rar" title="Uncommon">◆</span></footer>
-            </div>
-          </div>
-          <div class="shine"></div><div class="glare"></div>
-        </div></div>
-        <div class="pocket"><div class="tcg flip" role="button" tabindex="0" aria-pressed="false" aria-label="The Beat, common 012 of 101. Tap to flip">
-          <div class="inner">
-            <div class="face back"><em>012/101</em><span>Tap to flip</span></div>
-            <div class="face front">
-              <header class="nm"><h3>The Beat</h3><span class="cost" data-g="N">News</span></header>
-              <div class="art games"><video class="loopv" src="img/loop-beat.mp4" data-poster="img/loop-beat.jpg" muted loop playsinline preload="none" aria-label="A quick montage of the latest clips"></video><span>Pokémon</span><span>Magic</span><span>One Piece</span><span>Yu-Gi-Oh!</span><span>Lorcana</span><span>Riftbound</span></div>
-              <div class="typeline"><span>Coverage · Six games</span><i class="setsym com" aria-hidden="true">●</i></div>
-              <div class="txt">
-                <p><b>Sources.</b> Publisher pages and trusted trade press. Rumor mills need not apply.</p>
-                <p><b>Rules.</b> Leaks are labeled as reported. No buying advice, ever.</p>
-                <p class="flav">Six games, two hosts, zero chill.</p>
-              </div>
-              <footer class="foot"><span>1CZ · 012/101</span><span class="rar" title="Common">●</span></footer>
-            </div>
-          </div>
-          <div class="shine"></div><div class="glare"></div>
-        </div></div>
-        <div class="pocket"><div class="tcg flip" role="button" tabindex="0" aria-pressed="false" aria-label="Morning Drop, common 013 of 101. Tap to flip">
-          <div class="inner">
-            <div class="face back"><em>013/101</em><span>Tap to flip</span></div>
-            <div class="face front">
-              <header class="nm"><h3>Morning Drop</h3><span class="cost" data-g="☀">AM</span></header>
-              <div class="art type sun"><video class="loopv" src="img/loop-am.mp4" data-poster="img/loop-am.jpg" muted loop playsinline preload="none" aria-label="Zia on set for the morning edition"></video><strong>08:00</strong></div>
-              <div class="typeline"><span>Schedule · Daily</span><i class="setsym com" aria-hidden="true">●</i></div>
-              <div class="txt">
-                <p><b>Zia's slot.</b> Researched from 6:00 AM, live at 8:00, served hot like fresh toast.</p>
-                <p><b>Posts to.</b> Instagram Reels, YouTube Shorts and TikTok, all at once.</p>
-                <p class="flav">The early bird gets the pull rates.</p>
-              </div>
-              <footer class="foot"><span>1CZ · 013/101</span><span class="rar" title="Common">●</span></footer>
-            </div>
-          </div>
-          <div class="shine"></div><div class="glare"></div>
-        </div></div>
-        <div class="pocket"><div class="tcg flip" role="button" tabindex="0" aria-pressed="false" aria-label="Night Drop, common 014 of 101. Tap to flip">
-          <div class="inner">
-            <div class="face back"><em>014/101</em><span>Tap to flip</span></div>
-            <div class="face front">
-              <header class="nm"><h3>Night Drop</h3><span class="cost" data-g="☾">PM</span></header>
-              <div class="art type moon"><video class="loopv" src="img/loop-pm.mp4" data-poster="img/loop-pm.jpg" muted loop playsinline preload="none" aria-label="Luna on set for the night edition"></video><strong>20:00</strong></div>
-              <div class="typeline"><span>Schedule · Daily</span><i class="setsym com" aria-hidden="true">●</i></div>
-              <div class="txt">
-                <p><b>Luna's slot.</b> A brand new story, prepped from 6:00 PM, live at 8:00.</p>
-                <p><b>Length.</b> 8 seconds, about 22 words. Shorter than your shuffle.</p>
-                <p class="flav">Lights low, sleeves on, one more story before bed.</p>
-              </div>
-              <footer class="foot"><span>1CZ · 014/101</span><span class="rar" title="Common">●</span></footer>
-            </div>
-          </div>
-          <div class="shine"></div><div class="glare"></div>
-        </div></div>
-        <div class="pocket"><div class="tcg holo secret flip" role="button" tabindex="0" aria-pressed="false" aria-label="Next Drop, secret rare 015 of 101. Tap to flip">
-          <div class="inner">
-            <div class="face back"><em>015/101</em><span>Tap to flip</span></div>
-            <div class="face front">
-              <header class="nm"><h3>Next Drop</h3><span class="cost" data-g="●">Live</span></header>
-              <div class="art type" style="background:#f6f2e6"><span class="count" id="count">--:--:--</span></div>
-              <div class="typeline"><span>Secret rare event</span><span id="who">—</span><i class="setsym sec" aria-hidden="true">✦</i></div>
-              <div class="txt">
-                <p><b>Counting down.</b> At zero, a fresh clip hits all three channels.</p>
-                <p class="flav">Stay curious. Shuffle up.</p>
-              </div>
-              <footer class="foot"><span>1CZ · 015/101</span><span class="rar" title="Secret rare">✦</span></footer>
-            </div>
-          </div>
-          <div class="shine"></div><div class="glare"></div>
-        </div></div>
-
-      </div>
-      <div class="sheet-foot mono"><span>Fifteen-pocket page · side-loading sleeves</span><span>Set 1CZ · cards 001–015</span></div>
-    </div>
-  </section>
 
 </main>
 
-<!--guides-strip--><section class="wrap gstrip" aria-labelledby="gs-h"><style>.gstrip{margin-top:clamp(28px,4vw,48px)}.gstrip .gs-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 18px}.gstrip h2{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:clamp(28px,3.4vw,40px);color:#fff;margin:0}.gstrip .gs-all{font-family:var(--f-mono,monospace);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#ffd23f;text-decoration:none}.gstrip ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}.gstrip li a{display:flex;flex-direction:column;height:100%;border-radius:14px;overflow:hidden;text-decoration:none;color:#fff;background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.025));box-shadow:inset 0 0 0 1px rgba(255,255,255,.13)}.gstrip li a:hover{box-shadow:inset 0 0 0 1px rgba(255,255,255,.32)}.gstrip img{display:block;width:100%;height:auto;aspect-ratio:1200/520;object-fit:cover}.gstrip .gs-g{display:block;font-family:var(--f-mono,monospace);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#8c93ad;margin:12px 14px 4px}.gstrip b{display:block;font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:20px;line-height:1.2;margin:0 14px 14px}</style><div class="gs-top"><h2 id="gs-h">Guides</h2><a class="gs-all" href="guides.html">All guides →</a></div><ul><li><a href="guide-lorcana-sets-in-order.html"><img src="img/guide-lorcana-sets-in-order.png" alt="" width="1200" height="520" loading="lazy" decoding="async"><span class="gs-g">Lorcana</span><b>Lorcana Sets in Order</b></a></li><li><a href="guide-pokemon-booster-packs.html"><img src="img/guide-pokemon-booster-packs.png" alt="" width="1200" height="520" loading="lazy" decoding="async"><span class="gs-g">Pokémon</span><b>Pokémon Booster Packs</b></a></li><li><a href="guide-pokemon-tcg-starter-decks.html"><img src="img/guide-pokemon-tcg-starter-decks.png" alt="" width="1200" height="520" loading="lazy" decoding="async"><span class="gs-g">Pokémon</span><b>Pokémon TCG Starter Decks</b></a></li><li><a href="guide-mtg-starter-decks.html"><img src="img/guide-mtg-starter-decks.png" alt="" width="1200" height="520" loading="lazy" decoding="async"><span class="gs-g">Magic</span><b>MTG Starter Decks 2026: Every Magic</b></a></li></ul></section><!--/guides-strip-->
+<!--news-strip--><section class="wrap nstrip" aria-labelledby="ns-h"><style>.nstrip{margin-top:clamp(28px,4vw,48px)}.nstrip .ns-tophead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 18px}.nstrip h2{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:clamp(28px,3.4vw,40px);color:#fff;margin:0}.nstrip ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.nstrip li a{display:flex;flex-direction:column;height:100%;border-radius:12px;overflow:hidden;text-decoration:none;color:#fff;background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.025));box-shadow:inset 0 0 0 1px rgba(255,255,255,.13),0 10px 24px rgba(0,0,0,.3);transition:transform .2s,box-shadow .2s}.nstrip li a:hover{transform:translateY(-3px);box-shadow:inset 0 0 0 1px var(--c),0 16px 32px rgba(0,0,0,.42)}.nstrip .ns-pic{position:relative;display:block;height:170px;overflow:hidden;background:#121621 url(img/card-back-h.webp) center/cover no-repeat;border-bottom:2px solid var(--c)}.nstrip .ns-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}@media (max-width:560px){.nstrip .ns-pic img{object-position:50% 15%}}.nstrip .ns-pic img.prod{object-fit:contain;object-position:50% 50%;padding:12px;box-sizing:border-box;filter:drop-shadow(0 0 1.5px rgba(255,255,255,.95)) drop-shadow(0 0 4px rgba(255,255,255,.75)) drop-shadow(-4px 0 12px rgba(0,229,255,.95)) drop-shadow(4px 0 12px rgba(255,0,200,.8));animation:prodGlow 3s linear infinite}.nstrip li:nth-child(2) .ns-pic img.prod{animation-delay:-1s}.nstrip li:nth-child(3) .ns-pic img.prod{animation-delay:-2s}@keyframes prodGlow{0%,100%{filter:drop-shadow(0 0 1.5px rgba(255,255,255,.95)) drop-shadow(0 0 4px rgba(255,255,255,.75)) drop-shadow(-4px 0 12px rgba(0,229,255,.95)) drop-shadow(4px 0 12px rgba(255,0,200,.8))}33%{filter:drop-shadow(0 0 1.5px rgba(255,255,255,.95)) drop-shadow(0 0 4px rgba(255,255,255,.75)) drop-shadow(0 -4px 12px rgba(255,0,200,.95)) drop-shadow(0 4px 12px rgba(255,200,40,.8))}66%{filter:drop-shadow(0 0 1.5px rgba(255,255,255,.95)) drop-shadow(0 0 4px rgba(255,255,255,.75)) drop-shadow(4px 0 12px rgba(255,200,40,.95)) drop-shadow(-4px 0 12px rgba(0,229,255,.8))}}@media (prefers-reduced-motion:reduce){.nstrip .ns-pic img.prod{animation:none}}.nstrip .ns-noimg{display:grid;place-items:center;height:100%;font-family:var(--f-display);font-size:22px;color:var(--c);text-transform:uppercase}.nstrip .ns-txt{display:flex;flex-direction:column;gap:6px;padding:12px 14px 16px}.nstrip .ns-top{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}.nstrip .ns-game{font-family:var(--f-mono,monospace);font-size:11px;letter-spacing:.06em;text-transform:uppercase;background:var(--c);color:#12162b;border-radius:999px;padding:2px 9px}.nstrip time{font-family:var(--f-mono,monospace);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#8c93ad}.nstrip .ns-head{font-family:var(--f-display);font-weight:700;font-size:18px;line-height:1.2;color:var(--c)}.nstrip .ns-sum{display:block;color:#cfd4e6;font-size:14.5px;line-height:1.5;max-height:calc(1.5em * 4);overflow:hidden;-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 1.5em),transparent);mask-image:linear-gradient(180deg,#000 calc(100% - 1.5em),transparent)}.nstrip .ns-sum::first-letter{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:23px;line-height:.8;margin:0 1px 0 0;color:var(--c)}.nstrip .ns-all{font-family:var(--f-mono,monospace);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#ffd23f;text-decoration:none}.nstrip .ns-all:hover{text-decoration:underline}.nstrip ul{align-items:start}.nstrip .ns-tile{position:relative;border-radius:12px;overflow:hidden;background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.025));box-shadow:inset 0 0 0 1px rgba(255,255,255,.13),0 10px 24px rgba(0,0,0,.3)}.nstrip li a.ns-link{background:none;box-shadow:none;border-radius:0;padding-bottom:22px}.nstrip li a.ns-link:hover{transform:none;box-shadow:none}.nstrip .ns-tile:hover{box-shadow:inset 0 0 0 1px var(--c),0 16px 32px rgba(0,0,0,.42)}.nstrip .ns-tile:not(.open) .ns-sum{display:none}.nstrip .ns-drop{position:absolute;right:4px;bottom:2px;z-index:3;width:30px;height:26px;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}.nstrip .ns-drop::before{content:"";position:absolute;left:50%;top:50%;width:0;height:0;border-left:5.1px solid transparent;border-right:5.1px solid transparent;border-top:6.4px solid var(--c);transform:translate(-50%,-35%);filter:drop-shadow(0 0 3px var(--c)) drop-shadow(0 0 7px var(--c));animation:nsTri 2.2s ease-in-out infinite;transition:transform .25s}.nstrip .ns-tile.open .ns-drop{bottom:40px}.nstrip .ns-tile.open .ns-drop::before{transform:translate(-50%,-65%) rotate(180deg)}@keyframes nsTri{0%,100%{opacity:.75}50%{opacity:1}}.nstrip .ns-drop:focus-visible{outline:2px solid var(--c);outline-offset:-2px;border-radius:6px}.nstrip li a.ns-go{background:none;box-shadow:none;border-radius:0;height:auto;transition:none}.nstrip li a.ns-go:hover{transform:none;box-shadow:none}.nstrip .ns-go{display:none}.nstrip .ns-tile.open .ns-go{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:10px 12px 11px;border-top:1px solid color-mix(in srgb,var(--c) 45%,transparent);font-family:var(--f-mono,monospace);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--c);text-decoration:none;text-align:center}.nstrip .ns-tile.open .ns-go:hover{text-decoration:underline}.nstrip .ns-tile.open a.ns-link{padding-bottom:6px}@media (prefers-reduced-motion:reduce){.nstrip .ns-drop::before{animation:none;transition:none}}@media (max-width:560px){.nstrip ul{grid-template-columns:minmax(0,1fr);gap:8px}.nstrip li a{flex-direction:row}.nstrip .ns-pic{flex:0 0 92px;height:auto;min-height:110px;border-bottom:0;border-right:2px solid var(--c)}.nstrip .ns-pic img.prod{padding:6px}.nstrip .ns-txt{padding:8px 10px;gap:4px;justify-content:center;min-width:0}.nstrip .ns-head{font-family:var(--f-body);font-size:15px;line-height:1.25}.nstrip .ns-sum{font-size:13px;line-height:1.4;max-height:calc(1.4em * 3)}.nstrip .ns-sum::first-letter{font-size:19px}}</style><div class="ns-tophead"><h2 id="ns-h">Latest headlines</h2><a class="ns-all" href="news.html">All headlines →</a></div><ul><li class="ns-tile" style="--c:#7cf3ff"><a class="ns-link" href="news-2026-12-06-this-week-in-cards-fab-bans-riftbound-vegas-sol-ring.html"><span class="ns-pic"><img src="img/clip94.jpg" alt="TCG news: This week in cards: FaB bans, Riftbound Vegas, Sol Ring" width="400" height="711" loading="lazy" decoding="async"></span><span class="ns-txt"><span class="ns-top"><span class="ns-game">TCG</span><time datetime="2026-12-06T20:00:00+08:00">Sun, Dec 6 · 8:00 PM</time></span><b class="ns-head">This week in cards: FaB bans, Riftbound Vegas, Sol Ring</b><span class="ns-sum" id="nss0">Flesh and Blood&#x27;s bans take effect December 7, 2026; Riftbound&#x27;s NA Regional Championship and Magic&#x27;s retro Sol Ring promo both start December 11.</span></span></a><button type="button" class="ns-drop" aria-expanded="false" aria-controls="nss0" aria-label="Show summary"></button><a class="ns-go" href="news-2026-12-06-this-week-in-cards-fab-bans-riftbound-vegas-sol-ring.html">Read the full story ›</a></li><li class="ns-tile" style="--c:#ff8a5c"><a class="ns-link" href="news-2026-12-06-mtg-arena-adds-discord-and-new-social-features-dec-8.html"><span class="ns-pic"><img src="img/clip93.jpg" alt="Magic news: MTG Arena adds Discord and new social features Dec 8" width="400" height="711" loading="lazy" decoding="async"></span><span class="ns-txt"><span class="ns-top"><span class="ns-game">Magic</span><time datetime="2026-12-06T11:00:00+08:00">Sun, Dec 6 · 11:00 AM</time></span><b class="ns-head">MTG Arena adds Discord and new social features Dec 8</b><span class="ns-sum" id="nss1">Wizards of the Coast&#x27;s MTG Arena social update lands December 8, 2026, with Discord friends in game, chat across both apps and a 2,000 gold reward for connecting.</span></span></a><button type="button" class="ns-drop" aria-expanded="false" aria-controls="nss1" aria-label="Show summary"></button><a class="ns-go" href="news-2026-12-06-mtg-arena-adds-discord-and-new-social-features-dec-8.html">Read the full story ›</a></li><li class="ns-tile" style="--c:#ffb347"><a class="ns-link" href="news-2026-12-05-dragon-ball-fusion-world-fb14-another-world-brings-assassins.html"><span class="ns-pic"><img src="img/clip92.jpg" alt="Dragon Ball news: Dragon Ball Fusion World FB14 &#x27;Another World&#x27; brings Assassins" width="400" height="711" loading="lazy" decoding="async"></span><span class="ns-txt"><span class="ns-top"><span class="ns-game">Dragon Ball</span><time datetime="2026-12-05T23:00:00+08:00">Sat, Dec 5 · 11:00 PM</time></span><b class="ns-head">Dragon Ball Fusion World FB14 &#x27;Another World&#x27; brings Assassins</b><span class="ns-sum" id="nss2">Bandai&#x27;s Dragon Ball Super Card Game Fusion World Booster Set 14 [FB14], themed &#x27;Another World,&#x27; hits retail July 30, 2027 with Assassins, new Leaders and a new mechanic.</span></span></a><button type="button" class="ns-drop" aria-expanded="false" aria-controls="nss2" aria-label="Show summary"></button><a class="ns-go" href="news-2026-12-05-dragon-ball-fusion-world-fb14-another-world-brings-assassins.html">Read the full story ›</a></li></ul><script>(function(){const L=[...document.querySelectorAll('.nstrip .ns-tile')];if(!L.length)return;const set=(li,o)=>{li.classList.toggle('open',o);const b=li.querySelector('.ns-drop');b.setAttribute('aria-expanded',String(o));b.setAttribute('aria-label',o?'Hide summary':'Show summary')};const tog=li=>set(li,!li.classList.contains('open'));const ph=matchMedia('(max-width:560px)').matches;L.forEach((li,i)=>set(li,ph?i===0:true));L.forEach(li=>{li.querySelector('.ns-drop').addEventListener('click',()=>tog(li));li.querySelector('.ns-link').addEventListener('click',e=>{e.preventDefault();tog(li)})})})();</script></section><!--/news-strip-->
+
+<!--guides-strip--><section class="wrap gstrip" aria-labelledby="gs-h"><style>.gstrip{margin-top:clamp(28px,4vw,48px)}.gstrip .gs-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 18px}.gstrip h2{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:clamp(28px,3.4vw,40px);color:#fff;margin:0}.gstrip .gs-all{font-family:var(--f-mono,monospace);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#ffd23f;text-decoration:none}.gstrip ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}@media (min-width:561px){.gstrip ul{grid-template-columns:repeat(3,minmax(0,1fr))}}@media (max-width:560px){.gstrip li:nth-child(n+2){display:none}}.gstrip li a{display:flex;flex-direction:column;height:100%;border-radius:14px;overflow:hidden;text-decoration:none;color:#fff;background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.025));box-shadow:inset 0 0 0 1px rgba(255,255,255,.13)}.gstrip li a:hover{box-shadow:inset 0 0 0 1px rgba(255,255,255,.32)}.gstrip img{display:block;width:100%;height:auto;aspect-ratio:1200/520;object-fit:cover}.gstrip .gs-g{display:block;font-family:var(--f-mono,monospace);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#8c93ad;margin:12px 14px 4px}.gstrip b{display:block;font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:20px;line-height:1.2;margin:0 14px 14px}</style><div class="gs-top"><h2 id="gs-h">Guides</h2><a class="gs-all" href="guides.html">All guides →</a></div><ul><li><a href="guide-lorcana-sets-in-order.html"><img src="img/guide-lorcana-sets-in-order.png" alt="" width="1200" height="520" loading="lazy" decoding="async"><span class="gs-g">Lorcana</span><b>Lorcana Sets in Order</b></a></li><li><a href="guide-pokemon-booster-packs.html"><img src="img/guide-pokemon-booster-packs.png" alt="" width="1200" height="520" loading="lazy" decoding="async"><span class="gs-g">Pokémon</span><b>Pokémon Booster Packs</b></a></li><li><a href="guide-pokemon-tcg-starter-decks.html"><img src="img/guide-pokemon-tcg-starter-decks.png" alt="" width="1200" height="520" loading="lazy" decoding="async"><span class="gs-g">Pokémon</span><b>Pokémon TCG Starter Decks</b></a></li></ul></section><!--/guides-strip-->
 
 <section class="wrap signup-deck" id="newsletter" aria-labelledby="su-h">
   <div class="gd signup" data-list="newsletter">
@@ -1667,12 +1398,12 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   /* tap to flip, every card */
   const flips=[...document.querySelectorAll('.flip')],all=document.getElementById('flipAll');
   const setF=(el,on)=>el.setAttribute('aria-pressed',on?'true':'false');
-  const sync=()=>{const up=flips.every(f=>f.getAttribute('aria-pressed')==='true');all.textContent=up?'Turn all face down':'Flip all cards';all.setAttribute('aria-pressed',up?'true':'false')};
+  const sync=()=>{if(!all)return;const up=flips.every(f=>f.getAttribute('aria-pressed')==='true');all.textContent=up?'Turn all face down':'Flip all cards';all.setAttribute('aria-pressed',up?'true':'false')};
   flips.forEach(f=>{
     f.addEventListener('click',()=>{setF(f,f.getAttribute('aria-pressed')!=='true');sync()});
     f.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f.click()}});
   });
-  all.addEventListener('click',()=>{const on=all.getAttribute('aria-pressed')!=='true';
+  if(all)all.addEventListener('click',()=>{const on=all.getAttribute('aria-pressed')!=='true';
     flips.forEach((f,i)=>setTimeout(()=>{setF(f,on);if(i===flips.length-1)sync()},reduce?0:i*90))});
 
   /* card videos: only face-up cards on screen play, at most 3 at once (the ones nearest the middle of the screen) */

@@ -1,0 +1,287 @@
+<!-- Home binder cards section ("Flip all cards" button + the 15 card pockets: Zia, Luna, The Studio, the 6 latest clips, Set Alert, Mic, Beat, Morning/Night/Next Drop), parked Dec 7, 2026 at the user's request ("Remove Flip All Cards button and all the cards section below, save it for later use").
+To bring it back: replace the <!--news-strip-->...<!--/news-strip--> block inside <main> in index.html with the section below (or put it after it), and remove the news-strip code from tools/build_news.py if it should go away. The cards' CSS and scripts (flip, pk-live, holo, Shuffle Machine landing) were left in index.html and do nothing while #set is missing. -->
+  <section class="wrap" id="set" aria-label="Fresh Hits">
+    <div class="sheet-head">
+      <div class="sheet-tools">
+  <button class="btn" id="flipAll" type="button" aria-pressed="false">Flip all cards</button>
+      </div>
+    </div>
+    <div class="page">
+      <div class="rings" aria-hidden="true"><span class="ring"></span><span class="ring"></span><span class="ring"></span></div>
+      <div class="pockets">
+
+        <div class="pocket"><div class="tcg holo flip" role="button" tabindex="0" aria-pressed="true" aria-label="Zia, holo rare 001 of 101. Tap to flip">
+          <div class="inner">
+            <div class="face back"><em>001/101</em><span>Tap to flip</span></div>
+            <div class="face front">
+              <header class="nm"><h3>Zia</h3><span class="cost" data-g="☀">8:00 AM</span></header>
+              <div class="art"><img src="img/zia.webp" width="640" height="960" alt="Zia with silver ponytail and round tortoiseshell glasses" style="object-position:50% 10%"><div class="shine"></div></div>
+              <div class="typeline"><span>Reporter · Special edition</span><span>Lead</span><i class="setsym holo" aria-hidden="true">★</i></div>
+              <div class="txt">
+                <p><b>Opener.</b> “Zia here!” and the story is out before your coffee is.</p>
+                <p><b>Style.</b> Quick-witted, fast-talking and allergic to boring.</p>
+                <p class="flav">Speed-reads spoilers, slow-sips coffee.</p>
+              </div>
+              <footer class="foot"><span>1CZ · 001/101</span><span class="rar" title="Holo rare">★</span></footer>
+            </div>
+          </div>
+          <div class="shine"></div><div class="glare"></div>
+        </div></div>
+
+        <div class="pocket"><div class="tcg holo flip" role="button" tabindex="0" aria-pressed="true" aria-label="Luna, holo rare 002 of 101. Tap to flip">
+          <div class="inner">
+            <div class="face back"><em>002/101</em><span>Tap to flip</span></div>
+            <div class="face front">
+              <header class="nm"><h3>Luna</h3><span class="cost" data-g="☾">8:00 PM</span></header>
+              <div class="art"><img src="img/luna.webp" width="640" height="960" alt="Luna with a black low bun and black rectangular glasses" style="object-position:50% 10%"><div class="shine"></div></div>
+              <div class="typeline"><span>Librarian · Limited edition</span><span>Co-host</span><i class="setsym holo" aria-hidden="true">★</i></div>
+              <div class="txt">
+                <p><b>Opener.</b> “Luna here!” Then tonight’s news, no late fees.</p>
+                <p><b>Style.</b> Soft voice, sharp facts, zero late returns.</p>
+                <p class="flav">Every story sleeved. Every secret shelved.</p>
+              </div>
+              <footer class="foot"><span>1CZ · 002/101</span><span class="rar" title="Holo rare">★</span></footer>
+            </div>
+          </div>
+          <div class="shine"></div><div class="glare"></div>
+        </div></div>
+
+        <div class="pocket"><div class="tcg holo flip" role="button" tabindex="0" aria-pressed="true" aria-label="The Studio, holo rare 003 of 101. Tap to flip">
+          <div class="inner">
+            <div class="face back"><em>003/101</em><span>Tap to flip</span></div>
+            <div class="face front">
+              <header class="nm"><h3>The Studio</h3><span class="cost" data-g="⌂">Set</span></header>
+              <div class="art"><img src="img/studio-card.webp" alt="The arcade-library studio with the yellow NEWS sign"><div class="shine"></div></div>
+              <div class="typeline"><span>Home base · Location</span><span>Field</span><i class="setsym holo" aria-hidden="true">★</i></div>
+              <div class="txt">
+                <p><b>Arcade library.</b> Half library, half high-score hall. The librarian shushes. The cabinets don't.</p>
+                <p><b>Rule.</b> The furniture is strictly off duty. The camera does laps so it doesn't have to.</p>
+                <p class="flav">Late fees payable in holo rares only.</p>
+              </div>
+              <footer class="foot"><span>1CZ · 003/101</span><span class="rar" title="Holo rare">★</span></footer>
+            </div>
+          </div>
+          <div class="shine"></div><div class="glare"></div>
+        </div></div>
+
+        <div class="pocket"><div class="tcg secret flip clipcard" data-pk="0" role="button" tabindex="0" aria-pressed="false" aria-label="Clip: One Piece OP-18, One Piece, secret rare 004 of 101. Tap to flip and play">
+          <div class="inner">
+            <div class="face back"><em>004/101</em><span>Tap to flip</span></div>
+            <div class="face front">
+              <header class="nm"><h3>One Piece OP-18</h3><span class="cost">One Piece</span></header>
+              <div class="art clip" data-p="img/clip54.jpg"><video src="img/clip54-s.mp4" data-full="img/clip54.mp4" data-poster="img/clip54.jpg" muted loop playsinline preload="none"></video></div>
+              <button class="snd" type="button" aria-pressed="false" aria-label="Turn sound on">Sound off</button>
+              <div class="typeline"><span>Clip · Luna · Nov 16 · 8 PM</span><i class="setsym sec" aria-hidden="true">✦</i></div>
+              <div class="txt">
+                <p>One Piece&#x27;s The Dominance of God lands November 20 with six new Leaders and a 4th Anniversary Event with a Luffy promo.</p>
+                <p class="flav">Four years old and still asking for more Leaders. Franky approves.</p>
+                <p class="src">Source: One Piece Card Game (official)</p>
+              </div>
+              <footer class="foot"><span>1CZ · 004/101</span><span class="rar" title="Secret rare">✦</span></footer>
+            </div>
+          </div>
+          <div class="shine"></div><div class="glare"></div>
+        </div></div>
+
+        <div class="pocket"><div class="tcg flip clipcard" data-pk="1" role="button" tabindex="0" aria-pressed="false" aria-label="Clip: Schütz Wins Worlds, Magic, uncommon 005 of 101. Tap to flip and play">
+          <div class="inner">
+            <div class="face back"><em>005/101</em><span>Tap to flip</span></div>
+            <div class="face front">
+              <header class="nm"><h3>Schütz Wins Worlds</h3><span class="cost">Magic</span></header>
+              <div class="art clip" data-p="img/clip53.jpg"><video src="img/clip53-s.mp4" data-full="img/clip53.mp4" data-poster="img/clip53.jpg" muted loop playsinline preload="none"></video></div>
+              <button class="snd" type="button" aria-pressed="false" aria-label="Turn sound on">Sound off</button>
+              <div class="typeline"><span>Clip · Zia · Nov 16 · 8 AM</span><i class="setsym unc" aria-hidden="true">◆</i></div>
+              <div class="txt">
+                <p>Stefan Schütz won Magic World Championship 32 in Atlanta with Izzet Mission, taking the $100,000 first prize.</p>
+                <p class="flav">Mission accomplished. Literally, it was the deck name.</p>
+                <p class="src">Source: Magic: The Gathering (official)</p>
+              </div>
+              <footer class="foot"><span>1CZ · 005/101</span><span class="rar" title="Uncommon">◆</span></footer>
+            </div>
+          </div>
+          <div class="shine"></div><div class="glare"></div>
+        </div></div>
+
+        <div class="pocket"><div class="tcg flip clipcard" data-pk="2" role="button" tabindex="0" aria-pressed="false" aria-label="Clip: God Packs Arrive, Magic, uncommon 006 of 101. Tap to flip and play">
+          <div class="inner">
+            <div class="face back"><em>006/101</em><span>Tap to flip</span></div>
+            <div class="face front">
+              <header class="nm"><h3>God Packs Arrive</h3><span class="cost">Magic</span></header>
+              <div class="art clip" data-p="img/clip52.jpg"><video src="img/clip52-s.mp4" data-full="img/clip52.mp4" data-poster="img/clip52.jpg" muted loop playsinline preload="none"></video></div>
+              <button class="snd" type="button" aria-pressed="false" aria-label="Turn sound on">Sound off</button>
+              <div class="typeline"><span>Clip · Luna · Nov 15 · 8 PM</span><i class="setsym unc" aria-hidden="true">◆</i></div>
+              <div class="txt">
+                <p>Nauctis: The Sunken Realm brings Magic&#x27;s first God Packs on February 5, 2027: about 1 in 1,000 Booster Packs is all rares and mythics.</p>
+                <p class="flav">One in a thousand. Start practicing your shocked face now.</p>
+                <p class="src">Source: Magic: The Gathering (official)</p>
+              </div>
+              <footer class="foot"><span>1CZ · 006/101</span><span class="rar" title="Uncommon">◆</span></footer>
+            </div>
+          </div>
+          <div class="shine"></div><div class="glare"></div>
+        </div></div>
+
+        <div class="pocket"><div class="tcg flip clipcard" data-pk="3" role="button" tabindex="0" aria-pressed="false" aria-label="Clip: All-Foil HEROes, Yu-Gi-Oh!, uncommon 007 of 101. Tap to flip and play">
+          <div class="inner">
+            <div class="face back"><em>007/101</em><span>Tap to flip</span></div>
+            <div class="face front">
+              <header class="nm"><h3>All-Foil HEROes</h3><span class="cost">Yu-Gi-Oh!</span></header>
+              <div class="art clip" data-p="img/clip51.jpg"><video src="img/clip51-s.mp4" data-full="img/clip51.mp4" data-poster="img/clip51.jpg" muted loop playsinline preload="none"></video></div>
+              <button class="snd" type="button" aria-pressed="false" aria-label="Turn sound on">Sound off</button>
+              <div class="typeline"><span>Clip · Zia · Nov 15 · 8 AM</span><i class="setsym unc" aria-hidden="true">◆</i></div>
+              <div class="txt">
+                <p>Konami&#x27;s Structure Deck: HERO Force (All-Foil Edition) brings 55 foil cards of Jaden and Aster&#x27;s HEROes on February 26, 2027.</p>
+                <p class="flav">Every card a foil. Your sleeves are about to work overtime.</p>
+                <p class="src">Source: Yu-Gi-Oh! TCG (official); ICv2</p>
+              </div>
+              <footer class="foot"><span>1CZ · 007/101</span><span class="rar" title="Uncommon">◆</span></footer>
+            </div>
+          </div>
+          <div class="shine"></div><div class="glare"></div>
+        </div></div>
+
+        <div class="pocket"><div class="tcg flip clipcard" data-pk="4" role="button" tabindex="0" aria-pressed="false" aria-label="Clip: Magic hits Netflix, Magic, uncommon 008 of 101. Tap to flip and play">
+          <div class="inner">
+            <div class="face back"><em>008/101</em><span>Tap to flip</span></div>
+            <div class="face front">
+              <header class="nm"><h3>Magic hits Netflix</h3><span class="cost">Magic</span></header>
+              <div class="art clip" data-p="img/clip50.jpg"><video src="img/clip50-s.mp4" data-full="img/clip50.mp4" data-poster="img/clip50.jpg" muted loop playsinline preload="none"></video></div>
+              <button class="snd" type="button" aria-pressed="false" aria-label="Turn sound on">Sound off</button>
+              <div class="typeline"><span>Clip · Luna · Nov 14 · 8 PM</span><i class="setsym unc" aria-hidden="true">◆</i></div>
+              <div class="txt">
+                <p>Netflix revealed PLANESWALKER, an animated Magic: The Gathering series starring Chandra, premiering in 2027.</p>
+                <p class="flav">Finally, a reason to binge-watch that counts as deck research.</p>
+                <p class="src">Source: Magic: The Gathering (official)</p>
+              </div>
+              <footer class="foot"><span>1CZ · 008/101</span><span class="rar" title="Uncommon">◆</span></footer>
+            </div>
+          </div>
+          <div class="shine"></div><div class="glare"></div>
+        </div></div>
+
+        <div class="pocket"><div class="tcg flip clipcard" data-pk="5" role="button" tabindex="0" aria-pressed="false" aria-label="Clip: Riftbound bans, Riftbound, uncommon 009 of 101. Tap to flip and play">
+          <div class="inner">
+            <div class="face back"><em>009/101</em><span>Tap to flip</span></div>
+            <div class="face front">
+              <header class="nm"><h3>Riftbound bans</h3><span class="cost">Riftbound</span></header>
+              <div class="art clip" data-p="img/clip49.jpg"><video src="img/clip49-s.mp4" data-full="img/clip49.mp4" data-poster="img/clip49.jpg" muted loop playsinline preload="none"></video></div>
+              <button class="snd" type="button" aria-pressed="false" aria-label="Turn sound on">Sound off</button>
+              <div class="typeline"><span>Clip · Zia · Nov 14 · 8 AM</span><i class="setsym unc" aria-hidden="true">◆</i></div>
+              <div class="txt">
+                <p>Riftbound bans eight cards and two battlefields, Riven and Dazzling Aurora included, from Monday, November 23.</p>
+                <p class="flav">Riven players, it&#x27;s time to find a new main.</p>
+                <p class="src">Source: Riftbound (official)</p>
+              </div>
+              <footer class="foot"><span>1CZ · 009/101</span><span class="rar" title="Uncommon">◆</span></footer>
+            </div>
+          </div>
+          <div class="shine"></div><div class="glare"></div>
+        </div></div>
+
+        <div class="pocket"><div class="tcg flip clipcard" role="button" tabindex="0" aria-pressed="false" aria-label="Clip: Set Alert, Pokémon, uncommon 010 of 101. Tap to flip and play">
+          <div class="inner">
+            <div class="face back"><em>010/101</em><span>Tap to flip</span></div>
+            <div class="face front">
+              <header class="nm"><h3>Set Alert</h3><span class="cost">Pokémon</span></header>
+              <div class="art clip" data-p="img/clip7.jpg"><video src="img/clip7-s.mp4" data-full="img/clip7.mp4" data-poster="img/clip7.jpg" muted loop playsinline preload="none"></video></div>
+              <button class="snd" type="button" aria-pressed="false" aria-label="Turn sound on">Sound off</button>
+              <div class="typeline"><span>Clip · Luna · Oct 26 · 10 PM</span><i class="setsym unc" aria-hidden="true">◆</i></div>
+              <div class="txt">
+                <p>The Deck Crafter's Collection is out now, packed with competitive staples, and Lorcana heads to Disney Cruise Line ships in 2027.</p>
+                <p class="flav">New staples. Same old shuffle face.</p>
+                <p class="src">Source: Official announcements</p>
+              </div>
+              <footer class="foot"><span>1CZ · 010/101</span><span class="rar" title="Uncommon">◆</span></footer>
+            </div>
+          </div>
+          <div class="shine"></div><div class="glare"></div>
+        </div></div>
+        <div class="pocket"><div class="tcg flip" role="button" tabindex="0" aria-pressed="false" aria-label="The Mic, uncommon 011 of 101. Tap to flip">
+          <div class="inner">
+            <div class="face back"><em>011/101</em><span>Tap to flip</span></div>
+            <div class="face front">
+              <header class="nm"><h3>The Mic</h3><span class="cost" data-g="◆">Item</span></header>
+              <div class="art mic"><video class="loopv" src="img/loop-mic.mp4" data-poster="img/loop-mic.jpg" muted loop playsinline preload="none" aria-label="Close-up of the royal-blue news mic in use"></video></div>
+              <div class="typeline"><span>Item · Mythic</span><i class="setsym unc" aria-hidden="true">◆</i></div>
+              <div class="txt">
+                <p><b>Hot mic.</b> Always on air. If you can read this, it can probably hear you.</p>
+                <p><b>Feedback loop.</b> Every time a host says "breaking news", it squeals a little. It can't help it.</p>
+                <p class="flav">Some cards are rare. This one is just loud.</p>
+              </div>
+              <footer class="foot"><span>1CZ · 011/101</span><span class="rar" title="Uncommon">◆</span></footer>
+            </div>
+          </div>
+          <div class="shine"></div><div class="glare"></div>
+        </div></div>
+        <div class="pocket"><div class="tcg flip" role="button" tabindex="0" aria-pressed="false" aria-label="The Beat, common 012 of 101. Tap to flip">
+          <div class="inner">
+            <div class="face back"><em>012/101</em><span>Tap to flip</span></div>
+            <div class="face front">
+              <header class="nm"><h3>The Beat</h3><span class="cost" data-g="N">News</span></header>
+              <div class="art games"><video class="loopv" src="img/loop-beat.mp4" data-poster="img/loop-beat.jpg" muted loop playsinline preload="none" aria-label="A quick montage of the latest clips"></video><span>Pokémon</span><span>Magic</span><span>One Piece</span><span>Yu-Gi-Oh!</span><span>Lorcana</span><span>Riftbound</span></div>
+              <div class="typeline"><span>Coverage · Six games</span><i class="setsym com" aria-hidden="true">●</i></div>
+              <div class="txt">
+                <p><b>Sources.</b> Publisher pages and trusted trade press. Rumor mills need not apply.</p>
+                <p><b>Rules.</b> Leaks are labeled as reported. No buying advice, ever.</p>
+                <p class="flav">Six games, two hosts, zero chill.</p>
+              </div>
+              <footer class="foot"><span>1CZ · 012/101</span><span class="rar" title="Common">●</span></footer>
+            </div>
+          </div>
+          <div class="shine"></div><div class="glare"></div>
+        </div></div>
+        <div class="pocket"><div class="tcg flip" role="button" tabindex="0" aria-pressed="false" aria-label="Morning Drop, common 013 of 101. Tap to flip">
+          <div class="inner">
+            <div class="face back"><em>013/101</em><span>Tap to flip</span></div>
+            <div class="face front">
+              <header class="nm"><h3>Morning Drop</h3><span class="cost" data-g="☀">AM</span></header>
+              <div class="art type sun"><video class="loopv" src="img/loop-am.mp4" data-poster="img/loop-am.jpg" muted loop playsinline preload="none" aria-label="Zia on set for the morning edition"></video><strong>08:00</strong></div>
+              <div class="typeline"><span>Schedule · Daily</span><i class="setsym com" aria-hidden="true">●</i></div>
+              <div class="txt">
+                <p><b>Zia's slot.</b> Researched from 6:00 AM, live at 8:00, served hot like fresh toast.</p>
+                <p><b>Posts to.</b> Instagram Reels, YouTube Shorts and TikTok, all at once.</p>
+                <p class="flav">The early bird gets the pull rates.</p>
+              </div>
+              <footer class="foot"><span>1CZ · 013/101</span><span class="rar" title="Common">●</span></footer>
+            </div>
+          </div>
+          <div class="shine"></div><div class="glare"></div>
+        </div></div>
+        <div class="pocket"><div class="tcg flip" role="button" tabindex="0" aria-pressed="false" aria-label="Night Drop, common 014 of 101. Tap to flip">
+          <div class="inner">
+            <div class="face back"><em>014/101</em><span>Tap to flip</span></div>
+            <div class="face front">
+              <header class="nm"><h3>Night Drop</h3><span class="cost" data-g="☾">PM</span></header>
+              <div class="art type moon"><video class="loopv" src="img/loop-pm.mp4" data-poster="img/loop-pm.jpg" muted loop playsinline preload="none" aria-label="Luna on set for the night edition"></video><strong>20:00</strong></div>
+              <div class="typeline"><span>Schedule · Daily</span><i class="setsym com" aria-hidden="true">●</i></div>
+              <div class="txt">
+                <p><b>Luna's slot.</b> A brand new story, prepped from 6:00 PM, live at 8:00.</p>
+                <p><b>Length.</b> 8 seconds, about 22 words. Shorter than your shuffle.</p>
+                <p class="flav">Lights low, sleeves on, one more story before bed.</p>
+              </div>
+              <footer class="foot"><span>1CZ · 014/101</span><span class="rar" title="Common">●</span></footer>
+            </div>
+          </div>
+          <div class="shine"></div><div class="glare"></div>
+        </div></div>
+        <div class="pocket"><div class="tcg holo secret flip" role="button" tabindex="0" aria-pressed="false" aria-label="Next Drop, secret rare 015 of 101. Tap to flip">
+          <div class="inner">
+            <div class="face back"><em>015/101</em><span>Tap to flip</span></div>
+            <div class="face front">
+              <header class="nm"><h3>Next Drop</h3><span class="cost" data-g="●">Live</span></header>
+              <div class="art type" style="background:#f6f2e6"><span class="count" id="count">--:--:--</span></div>
+              <div class="typeline"><span>Secret rare event</span><span id="who">—</span><i class="setsym sec" aria-hidden="true">✦</i></div>
+              <div class="txt">
+                <p><b>Counting down.</b> At zero, a fresh clip hits all three channels.</p>
+                <p class="flav">Stay curious. Shuffle up.</p>
+              </div>
+              <footer class="foot"><span>1CZ · 015/101</span><span class="rar" title="Secret rare">✦</span></footer>
+            </div>
+          </div>
+          <div class="shine"></div><div class="glare"></div>
+        </div></div>
+
+      </div>
+      <div class="sheet-foot mono"><span>Fifteen-pocket page · side-loading sleeves</span><span>Set 1CZ · cards 001–015</span></div>
+    </div>
+  </section>

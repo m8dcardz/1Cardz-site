@@ -696,12 +696,13 @@ _ix = root/'index.html'
 if _ix.exists() and guides:
     _cards = ''.join(
         f'<li><a href="{g["slug"]}"><img src="{g.get("image","img/guide-default.png")}" alt="" width="1200" height="520" loading="lazy" decoding="async">'
-        f'<span class="gs-g">{e(g["game"])}</span><b>{e(g["title"].rsplit(": ",1)[0])}</b></a></li>' for g in guides[:4])
+        f'<span class="gs-g">{e(g["game"])}</span><b>{e(g["title"].rsplit(": ",1)[0])}</b></a></li>' for g in guides[:3])
     _strip = ('<!--guides-strip--><section class="wrap gstrip" aria-labelledby="gs-h"><style>'
               '.gstrip{margin-top:clamp(28px,4vw,48px)}.gstrip .gs-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 18px}'
               '.gstrip h2{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:clamp(28px,3.4vw,40px);color:#fff;margin:0}'
               '.gstrip .gs-all{font-family:var(--f-mono,monospace);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#ffd23f;text-decoration:none}'
               '.gstrip ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}'
+              '@media (min-width:561px){.gstrip ul{grid-template-columns:repeat(3,minmax(0,1fr))}}@media (max-width:560px){.gstrip li:nth-child(n+2){display:none}}'
               '.gstrip li a{display:flex;flex-direction:column;height:100%;border-radius:14px;overflow:hidden;text-decoration:none;color:#fff;background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.025));box-shadow:inset 0 0 0 1px rgba(255,255,255,.13)}'
               '.gstrip li a:hover{box-shadow:inset 0 0 0 1px rgba(255,255,255,.32)}'
               '.gstrip img{display:block;width:100%;height:auto;aspect-ratio:1200/520;object-fit:cover}'
@@ -713,6 +714,65 @@ if _ix.exists() and guides:
     _t2 = re.sub(r'<!--guides-strip-->.*?<!--/guides-strip-->', lambda m: _strip, _t, flags=re.S)
     if _t2 != _t:
         _ix.write_text(_t2); print('home: guides strip updated')
+
+# ---------- News Headlines strip on the home page (Dec 7, 2026, user): the 3 newest stories + a button to the Headlines page ----------
+if _ix.exists():
+    _ns = []
+    for k, n in enumerate(shown[:3]):
+        _p = _pw.get(n['when'])
+        if n.get('image') and (root/n['image']).exists():
+            _pic = f'<img class="prod" src="{e(n["image"])}" alt="{e(n.get("image_alt") or n["title"])}" loading="lazy" decoding="async">'
+        elif _p and _p.get('clip') and (root/'img'/f"{_p['clip']}.jpg").exists():
+            _pic = f'<img src="img/{_p["clip"]}.jpg" alt="{e(n["game"] + " news: " + n["title"])}" width="400" height="711" loading="lazy" decoding="async">'
+        else:
+            _pic = f'<span class="ns-noimg">{e(n["game"])}</span>'
+        _ns.append(f'<li class="ns-tile" style="--c:{GC.get(n["game"], "#7cf3ff")}"><a class="ns-link" href="{story_url(n)}"><span class="ns-pic">{_pic}</span><span class="ns-txt">'
+                   f'<span class="ns-top"><span class="ns-game">{e(n["game"])}</span><time datetime="{e(n["when"])}:00+08:00">{when(n["when"])}</time></span>'
+                   f'<b class="ns-head">{e(n["title"])}</b><span class="ns-sum" id="nss{k}">{e(n["summary"])}</span></span></a>'
+                   f'<button type="button" class="ns-drop" aria-expanded="false" aria-controls="nss{k}" aria-label="Show summary"></button>'
+                   f'<a class="ns-go" href="{story_url(n)}">Read the full story ›</a></li>')
+    _NSJS = "<script>(function(){const L=[...document.querySelectorAll('.nstrip .ns-tile')];if(!L.length)return;const set=(li,o)=>{li.classList.toggle('open',o);const b=li.querySelector('.ns-drop');b.setAttribute('aria-expanded',String(o));b.setAttribute('aria-label',o?'Hide summary':'Show summary')};const tog=li=>set(li,!li.classList.contains('open'));const ph=matchMedia('(max-width:560px)').matches;L.forEach((li,i)=>set(li,ph?i===0:true));L.forEach(li=>{li.querySelector('.ns-drop').addEventListener('click',()=>tog(li));li.querySelector('.ns-link').addEventListener('click',e=>{e.preventDefault();tog(li)})})})();</script>"
+    _nstrip = ('<!--news-strip--><section class="wrap nstrip" aria-labelledby="ns-h"><style>'
+        '.nstrip{margin-top:clamp(28px,4vw,48px)}.nstrip .ns-tophead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 18px}'
+        '.nstrip h2{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:clamp(28px,3.4vw,40px);color:#fff;margin:0}'
+        '.nstrip ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}'
+        '.nstrip li a{display:flex;flex-direction:column;height:100%;border-radius:12px;overflow:hidden;text-decoration:none;color:#fff;background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.025));box-shadow:inset 0 0 0 1px rgba(255,255,255,.13),0 10px 24px rgba(0,0,0,.3);transition:transform .2s,box-shadow .2s}'
+        '.nstrip li a:hover{transform:translateY(-3px);box-shadow:inset 0 0 0 1px var(--c),0 16px 32px rgba(0,0,0,.42)}'
+        '.nstrip .ns-pic{position:relative;display:block;height:170px;overflow:hidden;background:#121621 url(img/card-back-h.webp) center/cover no-repeat;border-bottom:2px solid var(--c)}'
+        '.nstrip .ns-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}@media (max-width:560px){.nstrip .ns-pic img{object-position:50% 15%}}'
+        '.nstrip .ns-pic img.prod{object-fit:contain;object-position:50% 50%;padding:12px;box-sizing:border-box;filter:drop-shadow(0 0 1.5px rgba(255,255,255,.95)) drop-shadow(0 0 4px rgba(255,255,255,.75)) drop-shadow(-4px 0 12px rgba(0,229,255,.95)) drop-shadow(4px 0 12px rgba(255,0,200,.8));animation:prodGlow 3s linear infinite}'
+        '.nstrip li:nth-child(2) .ns-pic img.prod{animation-delay:-1s}.nstrip li:nth-child(3) .ns-pic img.prod{animation-delay:-2s}'
+        '@keyframes prodGlow{0%,100%{filter:drop-shadow(0 0 1.5px rgba(255,255,255,.95)) drop-shadow(0 0 4px rgba(255,255,255,.75)) drop-shadow(-4px 0 12px rgba(0,229,255,.95)) drop-shadow(4px 0 12px rgba(255,0,200,.8))}33%{filter:drop-shadow(0 0 1.5px rgba(255,255,255,.95)) drop-shadow(0 0 4px rgba(255,255,255,.75)) drop-shadow(0 -4px 12px rgba(255,0,200,.95)) drop-shadow(0 4px 12px rgba(255,200,40,.8))}66%{filter:drop-shadow(0 0 1.5px rgba(255,255,255,.95)) drop-shadow(0 0 4px rgba(255,255,255,.75)) drop-shadow(4px 0 12px rgba(255,200,40,.95)) drop-shadow(-4px 0 12px rgba(0,229,255,.8))}}'
+        '@media (prefers-reduced-motion:reduce){.nstrip .ns-pic img.prod{animation:none}}'
+        '.nstrip .ns-noimg{display:grid;place-items:center;height:100%;font-family:var(--f-display);font-size:22px;color:var(--c);text-transform:uppercase}'
+        '.nstrip .ns-txt{display:flex;flex-direction:column;gap:6px;padding:12px 14px 16px}'
+        '.nstrip .ns-top{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}'
+        '.nstrip .ns-game{font-family:var(--f-mono,monospace);font-size:11px;letter-spacing:.06em;text-transform:uppercase;background:var(--c);color:#12162b;border-radius:999px;padding:2px 9px}'
+        '.nstrip time{font-family:var(--f-mono,monospace);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#8c93ad}'
+        '.nstrip .ns-head{font-family:var(--f-display);font-weight:700;font-size:18px;line-height:1.2;color:var(--c)}'
+        '.nstrip .ns-sum{display:block;color:#cfd4e6;font-size:14.5px;line-height:1.5;max-height:calc(1.5em * 4);overflow:hidden;-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 1.5em),transparent);mask-image:linear-gradient(180deg,#000 calc(100% - 1.5em),transparent)}'
+        '.nstrip .ns-sum::first-letter{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:23px;line-height:.8;margin:0 1px 0 0;color:var(--c)}'
+        '.nstrip .ns-all{font-family:var(--f-mono,monospace);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#ffd23f;text-decoration:none}.nstrip .ns-all:hover{text-decoration:underline}'
+        '.nstrip ul{align-items:start}.nstrip .ns-tile{position:relative;border-radius:12px;overflow:hidden;background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.025));box-shadow:inset 0 0 0 1px rgba(255,255,255,.13),0 10px 24px rgba(0,0,0,.3)}'
+        '.nstrip li a.ns-link{background:none;box-shadow:none;border-radius:0;padding-bottom:22px}.nstrip li a.ns-link:hover{transform:none;box-shadow:none}.nstrip .ns-tile:hover{box-shadow:inset 0 0 0 1px var(--c),0 16px 32px rgba(0,0,0,.42)}'
+        '.nstrip .ns-tile:not(.open) .ns-sum{display:none}'
+        '.nstrip .ns-drop{position:absolute;right:4px;bottom:2px;z-index:3;width:30px;height:26px;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}'
+        '.nstrip .ns-drop::before{content:"";position:absolute;left:50%;top:50%;width:0;height:0;border-left:5.1px solid transparent;border-right:5.1px solid transparent;border-top:6.4px solid var(--c);transform:translate(-50%,-35%);filter:drop-shadow(0 0 3px var(--c)) drop-shadow(0 0 7px var(--c));animation:nsTri 2.2s ease-in-out infinite;transition:transform .25s}'
+        '.nstrip .ns-tile.open .ns-drop{bottom:40px}.nstrip .ns-tile.open .ns-drop::before{transform:translate(-50%,-65%) rotate(180deg)}@keyframes nsTri{0%,100%{opacity:.75}50%{opacity:1}}'
+        '.nstrip .ns-drop:focus-visible{outline:2px solid var(--c);outline-offset:-2px;border-radius:6px}'
+        '.nstrip li a.ns-go{background:none;box-shadow:none;border-radius:0;height:auto;transition:none}.nstrip li a.ns-go:hover{transform:none;box-shadow:none}.nstrip .ns-go{display:none}.nstrip .ns-tile.open .ns-go{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:10px 12px 11px;border-top:1px solid color-mix(in srgb,var(--c) 45%,transparent);font-family:var(--f-mono,monospace);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--c);text-decoration:none;text-align:center}'
+        '.nstrip .ns-tile.open .ns-go:hover{text-decoration:underline}.nstrip .ns-tile.open a.ns-link{padding-bottom:6px}'
+        '@media (prefers-reduced-motion:reduce){.nstrip .ns-drop::before{animation:none;transition:none}}'
+        '@media (max-width:560px){.nstrip ul{grid-template-columns:minmax(0,1fr);gap:8px}.nstrip li a{flex-direction:row}'
+        '.nstrip .ns-pic{flex:0 0 92px;height:auto;min-height:110px;border-bottom:0;border-right:2px solid var(--c)}.nstrip .ns-pic img.prod{padding:6px}'
+        '.nstrip .ns-txt{padding:8px 10px;gap:4px;justify-content:center;min-width:0}.nstrip .ns-head{font-family:var(--f-body);font-size:15px;line-height:1.25}'
+        '.nstrip .ns-sum{font-size:13px;line-height:1.4;max-height:calc(1.4em * 3)}.nstrip .ns-sum::first-letter{font-size:19px}}'
+        '</style><div class="ns-tophead"><h2 id="ns-h">Latest headlines</h2><a class="ns-all" href="news.html">All headlines →</a></div>'
+        f'<ul>{"".join(_ns)}</ul>' + _NSJS + '</section><!--/news-strip-->')
+    _t = _ix.read_text()
+    _t2 = re.sub(r'<!--news-strip-->.*?<!--/news-strip-->', lambda m: _nstrip, _t, flags=re.S)
+    if _t2 != _t:
+        _ix.write_text(_t2); print('home: news strip updated')
 
 # SEO pass (titles, share previews, structured data, sitemap.xml, robots.txt); safe to repeat
 try:

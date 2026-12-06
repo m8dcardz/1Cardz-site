@@ -1004,6 +1004,19 @@ button.holo-btn{border:0;cursor:default}
 /* nav buttons stretch to the width of the top binder (user, Dec 7, 2026) */
 .navbar-wrap .holo-nav{margin-left:0 !important;margin-right:0 !important}
 .navbar-wrap .holo-btn{flex:1 1 auto;text-align:center}
+/* top card edge thinner (user, Dec 7, 2026) */
+.window>.runlight::before{padding:1px}
+@media (max-width:560px){.window>.runlight{inset:-.5px}.window>.runlight::before{padding:1px}}
+/* active nav button: silver metallic, with the top card's running gold light (user, Dec 7, 2026) */
+.holo-btn{position:relative}
+.holo-btn:hover,.holo-btn:focus-visible,.holo-btn[aria-current="page"]{background:linear-gradient(180deg,#fdfdfe 0%,#e2e5eb 20%,#b4bac6 47%,#949cab 53%,#c9cdd6 80%,#f1f2f5 100%) !important;-webkit-text-stroke:1.2px #5c4300 !important;paint-order:stroke fill;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -2px 0 rgba(60,66,80,.35) !important}
+.holo-btn[aria-current="page"]{box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -2px 0 rgba(60,66,80,.35),0 0 3px rgba(250,206,72,.95),0 0 9px rgba(242,192,48,.62) !important}
+.holo-btn[aria-current="page"]::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;
+  background:conic-gradient(from var(--ra),#88672a 0deg,#9a7832 40deg,#c4943c 95deg,#e8bb5c 140deg,#fcedb4 165deg,#dcb049 175deg,#9a7832 200deg,#88672a 220deg,#c4943c 275deg,#e8bb5c 320deg,#fcedb4 345deg,#dcb049 355deg,#88672a 360deg);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
+  animation:runlight 3.2s linear infinite}
+@media (prefers-reduced-motion: reduce){.holo-btn[aria-current="page"]::after{animation:none}}
 /* top binder: fixed size on every page (the intro text always takes 3 lines, so shorter text can't shrink the binder) */
 @media (min-width:561px){body>header .cover .copy p{height:calc(3 * 1.2em);line-height:1.2;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
   body>header .cover .row{flex-wrap:nowrap}body>header .cover .row .btn{white-space:nowrap;min-width:163px;justify-content:center;text-align:center}}
