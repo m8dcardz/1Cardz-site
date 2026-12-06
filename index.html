@@ -1013,8 +1013,8 @@ button.holo-btn{border:0;cursor:default}
 .sheet-title>:is(h1,h2){white-space:nowrap;margin:0;align-self:end}
 .sheet-title>p{margin:0;max-width:60ch;line-height:1.65;align-self:start;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4}
 /* Big Cap on each page heading's intro line (user, Dec 6, 2026; same small cap as the headline summaries, site yellow) */
-.sheet-title>p::first-letter{font-family:"DM Serif Display",Georgia,serif;font-weight:400;float:left;font-size:23px;line-height:.86;margin:2px 1px 0 0;color:#ffd23f}
-@media (max-width:560px){.sheet-title>p::first-letter{float:none;font-size:22px;line-height:.8;margin:0}}
+.sheet-title>p .cap1{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:23px;line-height:.8;margin:0 1px 0 0;color:#ffd23f}
+@media (max-width:560px){.sheet-title>p .cap1{float:none;font-size:22px;line-height:.8;margin:0}}
 /* phones (Nov 3): tighter, but the same invisible fixed box on every page - no padding, 10px title to intro, fixed 3-line intro area, 16px between box, filters and content */
 @media (max-width:560px){.navbar-wrap+main{padding-top:0}
   .sheet-head{row-gap:16px;margin-bottom:16px}
@@ -1137,6 +1137,9 @@ html{font-synthesis-weight:none}
 @media (min-width:561px){.drop:has(.flapclock){align-items:center}}
 @media (prefers-reduced-motion:reduce){.flapclock .rim{animation:none}}
 </style>
+<script id="cap-js">/* Small Cap: wrap the first letter in span.cap1 (Safari ignores ::first-letter on line-clamped text; user, Dec 6, 2026) */
+(function(){function cap(){document.querySelectorAll('.sheet-title>p,.news-tile .t-sum,.news-tile .t-sum-m').forEach(function(el){if(el.querySelector('.cap1'))return;var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,null),n;while((n=w.nextNode())){var m=/^(\s*)(\S)/.exec(n.data);if(m){var t=n.splitText(m[1].length);t.splitText(1);var sp=document.createElement('span');sp.className='cap1';t.parentNode.insertBefore(sp,t);sp.appendChild(t);return}}})}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',cap);else cap()})();</script>
 <script id="flap-js">
 (function(){const b=document.getElementById('coverCount');if(!b||b.dataset.flap)return;b.dataset.flap='1';
   const box=document.createElement('span');box.className='flapclock';box.setAttribute('aria-hidden','true');b.after(box);b.classList.add('cz-sr');

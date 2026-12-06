@@ -135,9 +135,9 @@ extra_css = '''<style>
 .news-tile .t-head{font-family:var(--f-display);font-weight:700;font-stretch:88%;font-size:17px;line-height:1.15;color:var(--c,#fff);margin:2px 0 0}
 .news-tile .t-sum{color:#cfd4e6;font-size:16px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 /* Big Cap on the summary line, in the story's colour (user, Dec 6, 2026; half size, inline on phones) */
-.news-tile .t-sum::first-letter,.news-tile .t-sum-m::first-letter{font-family:"DM Serif Display",Georgia,serif;font-weight:400;float:left;font-size:23px;line-height:.86;margin:2px 1px 0 0;color:var(--c)}
-.news-tile.open .t-sum-m::first-letter{font-size:20px}
-@media (max-width:560px){.news-tile .t-sum::first-letter,.news-tile .t-sum-m::first-letter{float:none;font-size:22px;line-height:.8;margin:0}.news-tile.open .t-sum-m::first-letter{font-size:19px}}
+.news-tile .t-sum .cap1,.news-tile .t-sum-m .cap1{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:23px;line-height:.8;margin:0 1px 0 0;color:var(--c)}
+.news-tile.open .t-sum-m .cap1{font-size:20px}
+@media (max-width:560px){.news-tile .t-sum .cap1,.news-tile .t-sum-m .cap1{float:none;font-size:22px;line-height:.8;margin:0}.news-tile.open .t-sum-m .cap1{font-size:19px}}
 .news-tile .t-more{margin-top:auto;font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--c)}
 .news-tile:hover .t-more{text-decoration:underline}
 /* phone drop-down: arrow shows the story summary (Nov 30, 2026) */

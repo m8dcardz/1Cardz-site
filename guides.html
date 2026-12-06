@@ -1010,8 +1010,8 @@ button.holo-btn{border:0;cursor:default}
 .sheet-title>:is(h1,h2){white-space:nowrap;margin:0;align-self:end}
 .sheet-title>p{margin:0;max-width:60ch;line-height:1.65;align-self:start;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4}
 /* Big Cap on each page heading's intro line (user, Dec 6, 2026; same small cap as the headline summaries, site yellow) */
-.sheet-title>p::first-letter{font-family:"DM Serif Display",Georgia,serif;font-weight:400;float:left;font-size:23px;line-height:.86;margin:2px 1px 0 0;color:#ffd23f}
-@media (max-width:560px){.sheet-title>p::first-letter{float:none;font-size:22px;line-height:.8;margin:0}}
+.sheet-title>p .cap1{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:23px;line-height:.8;margin:0 1px 0 0;color:#ffd23f}
+@media (max-width:560px){.sheet-title>p .cap1{float:none;font-size:22px;line-height:.8;margin:0}}
 /* phones (Nov 3): tighter, but the same invisible fixed box on every page - no padding, 10px title to intro, fixed 3-line intro area, 16px between box, filters and content */
 @media (max-width:560px){.navbar-wrap+main{padding-top:0}
   .sheet-head{row-gap:16px;margin-bottom:16px}
@@ -1075,6 +1075,18 @@ html{font-synthesis-weight:none}
 .news-tile .t-pic img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 12%;transition:transform .5s}
 .news-tile .t-pic img.prod{object-fit:contain;object-position:50% 50%;padding:10px;box-sizing:border-box;filter:drop-shadow(0 8px 14px rgba(0,0,0,.45))}
 .news-tile:hover .t-pic img{transform:scale(1.04)}
+/* item glow like the clip overlays: white edge + rotating cyan/magenta/gold (user, Dec 6, 2026) */
+.news-tile .t-pic img.prod{filter:drop-shadow(0 0 1.5px rgba(255,255,255,.95)) drop-shadow(0 0 4px rgba(255,255,255,.75)) drop-shadow(-4px 0 12px rgba(0,229,255,.95)) drop-shadow(4px 0 12px rgba(255,0,200,.8));animation:prodGlow 3s linear infinite}
+@keyframes prodGlow{
+0%{filter:drop-shadow(0 0 1.5px rgba(255,255,255,.95)) drop-shadow(0 0 4px rgba(255,255,255,.75)) drop-shadow(-4px 0 12px rgba(0,229,255,.95)) drop-shadow(4px 0 12px rgba(255,0,200,.8))}
+33%{filter:drop-shadow(0 0 1.5px rgba(255,255,255,.95)) drop-shadow(0 0 4px rgba(255,255,255,.75)) drop-shadow(0 -4px 12px rgba(255,0,200,.95)) drop-shadow(0 4px 12px rgba(255,200,40,.8))}
+66%{filter:drop-shadow(0 0 1.5px rgba(255,255,255,.95)) drop-shadow(0 0 4px rgba(255,255,255,.75)) drop-shadow(4px 0 12px rgba(255,200,40,.95)) drop-shadow(-4px 0 12px rgba(0,229,255,.8))}
+100%{filter:drop-shadow(0 0 1.5px rgba(255,255,255,.95)) drop-shadow(0 0 4px rgba(255,255,255,.75)) drop-shadow(-4px 0 12px rgba(0,229,255,.95)) drop-shadow(4px 0 12px rgba(255,0,200,.8))}}
+/* phones: no big lead box at the top (user, Dec 6, 2026) */
+@media (max-width:560px){.news-tile.lead{display:none}}
+/* items glow out of step, so neighbours show different colours (user, Dec 6, 2026) */
+.news-tile:nth-child(7n+1) .t-pic img.prod{animation-delay:-0.43s}.news-tile:nth-child(7n+2) .t-pic img.prod{animation-delay:-0.86s}.news-tile:nth-child(7n+3) .t-pic img.prod{animation-delay:-1.29s}.news-tile:nth-child(7n+4) .t-pic img.prod{animation-delay:-1.72s}.news-tile:nth-child(7n+5) .t-pic img.prod{animation-delay:-2.15s}.news-tile:nth-child(7n+6) .t-pic img.prod{animation-delay:-2.58s}.news-tile:nth-child(7n+7) .t-pic img.prod{animation-delay:-3.01s}
+@media (prefers-reduced-motion:reduce){.news-tile .t-pic img.prod{animation:none}}
 .news-tile .t-noimg{display:grid;place-items:center;height:100%;font-family:var(--f-display);font-weight:800;font-size:24px;color:var(--c);text-transform:uppercase}
 .news-tile .t-txt{display:flex;flex-direction:column;gap:6px;padding:10px 12px 12px;flex:1}
 .news-tile .t-top{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
@@ -1091,9 +1103,9 @@ html{font-synthesis-weight:none}
 .news-tile .t-head{font-family:var(--f-display);font-weight:700;font-stretch:88%;font-size:17px;line-height:1.15;color:var(--c,#fff);margin:2px 0 0}
 .news-tile .t-sum{color:#cfd4e6;font-size:16px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 /* Big Cap on the summary line, in the story's colour (user, Dec 6, 2026; half size, inline on phones) */
-.news-tile .t-sum::first-letter,.news-tile .t-sum-m::first-letter{font-family:"DM Serif Display",Georgia,serif;font-weight:400;float:left;font-size:23px;line-height:.86;margin:2px 1px 0 0;color:var(--c)}
-.news-tile.open .t-sum-m::first-letter{font-size:20px}
-@media (max-width:560px){.news-tile .t-sum::first-letter,.news-tile .t-sum-m::first-letter{float:none;font-size:22px;line-height:.8;margin:0}.news-tile.open .t-sum-m::first-letter{font-size:19px}}
+.news-tile .t-sum .cap1,.news-tile .t-sum-m .cap1{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:23px;line-height:.8;margin:0 1px 0 0;color:var(--c)}
+.news-tile.open .t-sum-m .cap1{font-size:20px}
+@media (max-width:560px){.news-tile .t-sum .cap1,.news-tile .t-sum-m .cap1{float:none;font-size:22px;line-height:.8;margin:0}.news-tile.open .t-sum-m .cap1{font-size:19px}}
 .news-tile .t-more{margin-top:auto;font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--c)}
 .news-tile:hover .t-more{text-decoration:underline}
 /* phone drop-down: arrow shows the story summary (Nov 30, 2026) */
@@ -1309,6 +1321,9 @@ html{font-synthesis-weight:none}
 @media (min-width:561px){.drop:has(.flapclock){align-items:center}}
 @media (prefers-reduced-motion:reduce){.flapclock .rim{animation:none}}
 </style>
+<script id="cap-js">/* Small Cap: wrap the first letter in span.cap1 (Safari ignores ::first-letter on line-clamped text; user, Dec 6, 2026) */
+(function(){function cap(){document.querySelectorAll('.sheet-title>p,.news-tile .t-sum,.news-tile .t-sum-m').forEach(function(el){if(el.querySelector('.cap1'))return;var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,null),n;while((n=w.nextNode())){var m=/^(\s*)(\S)/.exec(n.data);if(m){var t=n.splitText(m[1].length);t.splitText(1);var sp=document.createElement('span');sp.className='cap1';t.parentNode.insertBefore(sp,t);sp.appendChild(t);return}}})}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',cap);else cap()})();</script>
 <script id="flap-js">
 (function(){const b=document.getElementById('coverCount');if(!b||b.dataset.flap)return;b.dataset.flap='1';
   const box=document.createElement('span');box.className='flapclock';box.setAttribute('aria-hidden','true');b.after(box);b.classList.add('cz-sr');
