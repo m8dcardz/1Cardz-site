@@ -1083,6 +1083,8 @@ html{font-synthesis-weight:none}
 33%{filter:drop-shadow(0 0 1.5px rgba(255,255,255,.95)) drop-shadow(0 0 4px rgba(255,255,255,.75)) drop-shadow(0 -4px 12px rgba(255,0,200,.95)) drop-shadow(0 4px 12px rgba(255,200,40,.8))}
 66%{filter:drop-shadow(0 0 1.5px rgba(255,255,255,.95)) drop-shadow(0 0 4px rgba(255,255,255,.75)) drop-shadow(4px 0 12px rgba(255,200,40,.95)) drop-shadow(-4px 0 12px rgba(0,229,255,.8))}
 100%{filter:drop-shadow(0 0 1.5px rgba(255,255,255,.95)) drop-shadow(0 0 4px rgba(255,255,255,.75)) drop-shadow(-4px 0 12px rgba(0,229,255,.95)) drop-shadow(4px 0 12px rgba(255,0,200,.8))}}
+/* phones: no big lead box at the top (user, Dec 6, 2026) */
+@media (max-width:560px){.news-tile.lead{display:none}}
 /* items glow out of step, so neighbours show different colours (user, Dec 6, 2026) */
 .news-tile:nth-child(7n+1) .t-pic img.prod{animation-delay:-0.43s}.news-tile:nth-child(7n+2) .t-pic img.prod{animation-delay:-0.86s}.news-tile:nth-child(7n+3) .t-pic img.prod{animation-delay:-1.29s}.news-tile:nth-child(7n+4) .t-pic img.prod{animation-delay:-1.72s}.news-tile:nth-child(7n+5) .t-pic img.prod{animation-delay:-2.15s}.news-tile:nth-child(7n+6) .t-pic img.prod{animation-delay:-2.58s}.news-tile:nth-child(7n+7) .t-pic img.prod{animation-delay:-3.01s}
 @media (prefers-reduced-motion:reduce){.news-tile .t-pic img.prod{animation:none}}
