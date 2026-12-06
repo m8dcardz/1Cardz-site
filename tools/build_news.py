@@ -120,7 +120,7 @@ extra_css = '''<style>
 @keyframes tagGlow{0%,100%{box-shadow:0 0 6px color-mix(in srgb,var(--c) 55%,transparent)}50%{box-shadow:0 0 16px var(--c)}}
 @media (prefers-reduced-motion:reduce){.news-tile .mw-game,.news-tile .mw-game::after{animation:none}}
 .news-tile .t-when{font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#8c93ad}
-.news-tile .t-head{font-family:var(--f-display);font-weight:700;font-stretch:88%;font-size:17px;line-height:1.15;color:#fff;margin:2px 0 0}
+.news-tile .t-head{font-family:var(--f-display);font-weight:700;font-stretch:88%;font-size:17px;line-height:1.15;color:var(--c,#fff);margin:2px 0 0}
 .news-tile .t-sum{color:#cfd4e6;font-size:16px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 /* Big Cap on the summary line, in the story's colour (user, Dec 6, 2026; half size, inline on phones) */
 .news-tile .t-sum::first-letter,.news-tile .t-sum-m::first-letter{font-family:"DM Serif Display",Georgia,serif;font-weight:400;float:left;font-size:23px;line-height:.86;margin:2px 1px 0 0;color:var(--c)}
