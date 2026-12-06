@@ -1310,13 +1310,13 @@ html{font-synthesis-weight:none}
     if(!h||h.length<2)return '<svg viewBox="0 0 96 26" aria-hidden="true"><line x1="2" y1="13" x2="94" y2="13" stroke="rgba(255,255,255,.25)" stroke-width="2" stroke-dasharray="3 4"/></svg>';
     const v=h.map(x=>x[1]),mn=Math.min(...v),mx=Math.max(...v),r=mx-mn||1;
     const pts=v.map((y,i)=>[2+i*(92/(v.length-1)),22-((y-mn)/r)*18]);
-    const up=v[v.length-1]>=v[0],c=up?'#5be39b':'#ff7a8a',l=pts[pts.length-1];
+    const up=v[v.length-1]>=v[v.length-2],c=up?'#5be39b':'#ff7a8a',l=pts[pts.length-1];
     return '<svg viewBox="0 0 96 26" aria-hidden="true"><polyline fill="none" stroke="'+c+'" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="'+pts.map(p=>p.map(n=>n.toFixed(1)).join(',')).join(' ')+'"/><circle cx="'+l[0].toFixed(1)+'" cy="'+l[1].toFixed(1)+'" r="3" fill="'+c+'"/></svg>';
   }
   function chg(h){
     if(!h||h.length<2)return '<span class="mw-chg new">trend from '+(h&&h[0]?fmtDate(h[0][0]).replace(/, \d{4}$/,''):'today')+'</span>';
-    const a=h[0][1],b=h[h.length-1][1],p=(b-a)/a*100,cls=Math.abs(p)<0.05?'flat':p>0?'up':'down',ar=cls==='up'?'▲':cls==='down'?'▼':'■';
-    return '<span class="mw-chg '+cls+'">'+ar+' '+Math.abs(p).toFixed(1)+'% · '+h.length+'d</span>';
+    const a=h[h.length-2][1],b=h[h.length-1][1],p=(b-a)/a*100,cls=Math.abs(p)<0.05?'flat':p>0?'up':'down',ar=cls==='up'?'▲':cls==='down'?'▼':'■';
+    return '<span class="mw-chg '+cls+'">'+ar+' '+Math.abs(p).toFixed(1)+'% 1D</span>';
   }
   /* 15 picks, rotated daily (site date, UTC+8): round-robin across games, each game's list shifted by the day */
   const SHOW=15;
