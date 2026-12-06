@@ -1088,6 +1088,12 @@ html{font-synthesis-weight:none}
 /* bottom Newsletter box keeps its original fonts (user, Nov 22, 2026: "Do not change the bottom Newsletter section. revert it") */
 .signup-deck,.signup-deck+footer,footer.cover-zone,body>footer{--f-display:"Bricolage Grotesque","Arial Narrow",system-ui,sans-serif;--f-body:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;font-synthesis-weight:auto}
 .signup-deck,body>footer{font-family:var(--f-body)}
+/* top card: no fan cards, no holo, simple flip; TCG NEWS on one line; compact on phones (user, Dec 7, 2026) */
+body>header #coverWin{transform:none !important}
+body>header #coverWin>.fan,body>header #coverWin>.shine,body>header #coverWin>.glare{display:none !important}
+html body>header .cover :is(h1,.h1x){white-space:nowrap}
+html body>header .cover :is(h1,.h1x) br{display:none}
+@media (max-width:560px){html body>header .cover :is(h1,.h1x){font-size:clamp(20px,calc((100vw - 252px) / 6.1),40px);line-height:.95}html body>header .cover .copy{grid-template-columns:minmax(0,1fr)}html body>header .cover .copy>:is(h1,.h1x){width:max-content;max-width:none}}
 </style>
 <style>
 /* news headlines page: card grid */
@@ -1322,15 +1328,15 @@ html{font-synthesis-weight:none}
         <div class="drop"><span class="mono">Next drop</span><b id="coverCount">--:--:--</b><span class="mono" id="coverWho">—</span></div>
       </div>
     </div>
-    <div class="window holo" id="coverWin">
-      <div class="fan fan1" aria-hidden="true"></div><div class="fan fan2" aria-hidden="true"></div><div class="runlight" aria-hidden="true"></div>
+    <div class="window" id="coverWin">
+      <div class="runlight" aria-hidden="true"></div>
       <div class="coverflip" id="coverCard" role="button" tabindex="0" aria-pressed="false" data-face="back" aria-label="Tap to flip and see which host is up next">
         <div class="cside back-side">
           <div class="back"></div><video class="globe" src="img/globe.mp4" poster="img/globe-poster.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
           <span class="tap">Tap to flip</span>
         </div>
         <div class="cside front">
-          <div class="face holo">
+          <div class="face">
             <header class="nm"><h3 id="ncName">Luna</h3><span class="cost" id="ncTime" data-g="☾">8:00 PM</span></header>
 
             <div class="art"><img id="ncImg" src="img/luna.webp" width="640" height="960" alt="Luna, the next host" style="object-position:50% 10%"><span class="live">Up next</span></div>
@@ -1344,8 +1350,7 @@ html{font-synthesis-weight:none}
           </div>
         </div>
       </div>
-      <div class="shine"></div><div class="glare"></div>
-    </div>
+      </div>
     <div class="strap" aria-hidden="true"></div>
   </div>
 <style id="flap-css">
@@ -1559,7 +1564,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       cw.style.setProperty('--rx',((.5-py)*16).toFixed(2)+'deg');cw.style.setProperty('--ry',((px-.5)*20).toFixed(2)+'deg');cw.style.setProperty('--o','1')});
     cw.addEventListener('pointerleave',()=>{['--mx','--my'].forEach(k=>cw.style.setProperty(k,'50%'));cw.style.setProperty('--rx','0deg');cw.style.setProperty('--ry','0deg');cw.style.setProperty('--o','0')})}
   /* two-step flip (turn to edge, swap sides, turn back): no 3D back-faces, so Safari draws it cleanly */
-  let ccBusy=false;const FAN=420;
+  let ccBusy=false;const FAN=0;
   function doFlip(to,done){const set=()=>{cc.setAttribute('aria-pressed',String(to));cc.dataset.face=to?'front':'back'};
     if(reduce){set();done&&done();return}
     cc.style.transition='transform .26s cubic-bezier(.5,0,.9,.6)';cc.style.transform='perspective(900px) rotateY(90deg)';

@@ -228,7 +228,7 @@ js = r'''<script>
       cw.style.setProperty('--rx',((.5-py)*16).toFixed(2)+'deg');cw.style.setProperty('--ry',((px-.5)*20).toFixed(2)+'deg');cw.style.setProperty('--o','1')});
     cw.addEventListener('pointerleave',()=>{['--mx','--my'].forEach(k=>cw.style.setProperty(k,'50%'));cw.style.setProperty('--rx','0deg');cw.style.setProperty('--ry','0deg');cw.style.setProperty('--o','0')})}
   /* two-step flip (turn to edge, swap sides, turn back): no 3D back-faces, so Safari draws it cleanly */
-  let ccBusy=false;const FAN=420;
+  let ccBusy=false;const FAN=0;
   function doFlip(to,done){const set=()=>{cc.setAttribute('aria-pressed',String(to));cc.dataset.face=to?'front':'back'};
     if(reduce){set();done&&done();return}
     cc.style.transition='transform .26s cubic-bezier(.5,0,.9,.6)';cc.style.transform='perspective(900px) rotateY(90deg)';
