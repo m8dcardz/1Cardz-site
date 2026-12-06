@@ -1011,8 +1011,8 @@ button.holo-btn{border:0;cursor:default}
 .sheet-title>:is(h1,h2){white-space:nowrap;margin:0;align-self:end}
 .sheet-title>p{margin:0;max-width:60ch;line-height:1.65;align-self:start;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4}
 /* Big Cap on each page heading's intro line (user, Dec 6, 2026; same small cap as the headline summaries, site yellow) */
-.sheet-title>p::first-letter{font-family:"DM Serif Display",Georgia,serif;font-weight:400;float:left;font-size:23px;line-height:.86;margin:2px 4px 0 0;color:#ffd23f}
-@media (max-width:560px){.sheet-title>p::first-letter{float:none;font-size:22px;line-height:.8;margin:0 2px 0 0}}
+.sheet-title>p::first-letter{font-family:"DM Serif Display",Georgia,serif;font-weight:400;float:left;font-size:23px;line-height:.86;margin:2px 1px 0 0;color:#ffd23f}
+@media (max-width:560px){.sheet-title>p::first-letter{float:none;font-size:22px;line-height:.8;margin:0}}
 /* phones (Nov 3): tighter, but the same invisible fixed box on every page - no padding, 10px title to intro, fixed 3-line intro area, 16px between box, filters and content */
 @media (max-width:560px){.navbar-wrap+main{padding-top:0}
   .sheet-head{row-gap:16px;margin-bottom:16px}
@@ -1039,8 +1039,8 @@ html{font-synthesis-weight:none}
 /* DROP CAP = site default for reading text (user, Dec 6, 2026: "like on the Guides pages ... across the entire site"). The first letter of the first paragraph of any article body (.body, story pages and guides) or of any block marked .dropcap is a big yellow DM Serif Display letter. Short blurbs (tile summaries, intros, headline box) don't get one. */
 .body>p:first-of-type::first-letter,.dropcap::first-letter{font-family:"DM Serif Display",Georgia,serif;font-weight:400;float:left;font-size:66px;line-height:.86;margin:4px 10px 0 0;color:#ffd23f}
 /* Big Cap on the Home headline box summary, in the story's colour (user, Dec 6, 2026; same as the Headlines page boxes). --hc is set per game by the hl-live script. */
-.hl-copy>p::first-letter{font-family:"DM Serif Display",Georgia,serif;font-weight:400;float:left;font-size:23px;line-height:.86;margin:2px 4px 0 0;color:var(--hc,#ffd23f)}
-@media (max-width:560px){.hl-copy>p::first-letter{float:none;font-size:22px;line-height:.8;margin:0 2px 0 0}}
+.hl-copy>p::first-letter{font-family:"DM Serif Display",Georgia,serif;font-weight:400;float:left;font-size:23px;line-height:.86;margin:2px 1px 0 0;color:var(--hc,#ffd23f)}
+@media (max-width:560px){.hl-copy>p::first-letter{float:none;font-size:22px;line-height:.8;margin:0}}
 /* bottom Newsletter box keeps its original fonts (user, Nov 22, 2026: "Do not change the bottom Newsletter section. revert it") */
 .signup-deck,.signup-deck+footer,footer.cover-zone,body>footer{--f-display:"Bricolage Grotesque","Arial Narrow",system-ui,sans-serif;--f-body:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;font-synthesis-weight:auto}
 .signup-deck,body>footer{font-family:var(--f-body)}
@@ -1090,9 +1090,9 @@ html{font-synthesis-weight:none}
 .news-tile .t-head{font-family:var(--f-display);font-weight:700;font-stretch:88%;font-size:17px;line-height:1.15;color:#fff;margin:2px 0 0}
 .news-tile .t-sum{color:#cfd4e6;font-size:16px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 /* Big Cap on the summary line, in the story's colour (user, Dec 6, 2026; half size, inline on phones) */
-.news-tile .t-sum::first-letter,.news-tile .t-sum-m::first-letter{font-family:"DM Serif Display",Georgia,serif;font-weight:400;float:left;font-size:23px;line-height:.86;margin:2px 4px 0 0;color:var(--c)}
+.news-tile .t-sum::first-letter,.news-tile .t-sum-m::first-letter{font-family:"DM Serif Display",Georgia,serif;font-weight:400;float:left;font-size:23px;line-height:.86;margin:2px 1px 0 0;color:var(--c)}
 .news-tile.open .t-sum-m::first-letter{font-size:20px}
-@media (max-width:560px){.news-tile .t-sum::first-letter,.news-tile .t-sum-m::first-letter{float:none;font-size:22px;line-height:.8;margin:0 2px 0 0}.news-tile.open .t-sum-m::first-letter{font-size:19px}}
+@media (max-width:560px){.news-tile .t-sum::first-letter,.news-tile .t-sum-m::first-letter{float:none;font-size:22px;line-height:.8;margin:0}.news-tile.open .t-sum-m::first-letter{font-size:19px}}
 .news-tile .t-more{margin-top:auto;font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--c)}
 .news-tile:hover .t-more{text-decoration:underline}
 /* phone drop-down: arrow shows the story summary (Nov 30, 2026) */
