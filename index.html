@@ -1003,6 +1003,9 @@ button.holo-btn{border:0;cursor:default}
 .navbar-wrap+.glassdeck{margin-top:clamp(24px,2.8vw,34px) !important}
 .navbar-wrap+main{padding-top:calc(clamp(26px,3.6vw,46px) - 20px)}
 @media (max-width:560px){.navbar-wrap .holo-nav{margin:0 7px}}
+/* nav buttons stretch to the width of the top binder (user, Dec 7, 2026) */
+.navbar-wrap .holo-nav{margin-left:0 !important;margin-right:0 !important}
+.navbar-wrap .holo-btn{flex:1 1 auto;text-align:center}
 /* top binder: fixed size on every page (the intro text always takes 3 lines, so shorter text can't shrink the binder) */
 @media (min-width:561px){body>header .cover .copy p{height:calc(3 * 1.2em);line-height:1.2;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
   body>header .cover .row{flex-wrap:nowrap}body>header .cover .row .btn{white-space:nowrap;min-width:163px;justify-content:center;text-align:center}}
