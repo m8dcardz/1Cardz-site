@@ -234,7 +234,7 @@ guide_css = """<link rel="stylesheet" href="https://fonts.googleapis.com/css2?fa
 .story.guide .lead{font-family:"DM Serif Display",Georgia,serif;font-style:italic;font-size:clamp(19px,1.9vw,23px);line-height:1.45}
 .story.guide .body{font-family:Inter,system-ui,sans-serif}
 .story.guide .body>p{font-size:17px;line-height:1.8}
-.story.guide .body>p:first-of-type::first-letter{font-family:"DM Serif Display",Georgia,serif;float:left;font-size:64px;line-height:.86;margin:6px 10px 0 0;color:#ffd23f}
+.story.guide .body>p:first-of-type::first-letter{font-family:"DM Serif Display",Georgia,serif;float:left;font-size:66px;line-height:.86;margin:4px 10px 0 0;color:#ffd23f}
 .story:not(.guide) .body{max-width:68ch}
 .story:not(.guide) .body>p{line-height:1.8}
 .story.guide .body h2{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-stretch:normal;font-size:clamp(26px,2.8vw,32px);letter-spacing:-.005em;line-height:1.15}
