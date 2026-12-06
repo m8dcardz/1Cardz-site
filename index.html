@@ -950,6 +950,8 @@ button.holo-btn{border:0;cursor:default}
 .holo-soon:hover,.holo-soon:active{color:#16224d;text-shadow:0 1px 0 rgba(255,255,255,.55);transform:none}
 .holo-btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
 @media (max-width:560px){.holo-nav{gap:10px;margin-inline:9px}.holo-btn{font-size:9px;padding:11px 12px}}
+/* phones: the 7 nav buttons fit in 2 rows (user, Dec 6, 2026) */
+@media (max-width:560px){.holo-nav,.navbar-wrap .holo-nav{gap:8px 5px;margin-inline:2px}.holo-btn{font-size:8px;padding:10px 7px;letter-spacing:0}}
 /* active/hover yellow text gets a very dark yellow stroke (Nov 1) */
 .holo-btn:hover,.holo-btn:focus-visible,.holo-btn:active,.holo-btn[aria-current="page"]{-webkit-text-stroke:1.2px #5c4300;paint-order:stroke fill}
 .holo-soon:hover,.holo-soon:active{-webkit-text-stroke:0}
@@ -993,6 +995,8 @@ button.holo-btn{border:0;cursor:default}
 .navbar-wrap.wrap{max-width:1400px;padding-left:max(4vw, env(safe-area-inset-left, 0px));padding-right:max(4vw, env(safe-area-inset-right, 0px));margin-top:calc(-1 * clamp(12px,3.6vw,52px) - 16px);margin-bottom:16px;position:relative;top:-2px;z-index:5}
 .navbar-wrap .holo-nav{margin:0 10px}
 .navbar-wrap+.storm-wrap.wrap{margin-top:clamp(24px,2.8vw,34px)}
+/* Shuffle Machine parked (Dec 6, 2026): the news box takes its gap under the nav bar */
+.navbar-wrap+.glassdeck{margin-top:clamp(24px,2.8vw,34px) !important}
 .navbar-wrap+main{padding-top:calc(clamp(26px,3.6vw,46px) - 20px)}
 @media (max-width:560px){.navbar-wrap .holo-nav{margin:0 7px}}
 /* top binder: fixed size on every page (the intro text always takes 3 lines, so shorter text can't shrink the binder) */
@@ -1118,7 +1122,7 @@ html{font-synthesis-weight:none}
     <div class="copy">
       <div class="label mono"><span>1Cardz.news</span><span>Collector's edition</span><span>101 Cards</span></div>
       <h1 class="foil">TCG <br>News</h1>
-      <p class="home-intro">Your daily pull of trading card game news. Zia opens the binder at 8&nbsp;AM, Luna closes it at 8&nbsp;PM, and every story gets sleeved, numbered and filed.</p>
+      <p class="home-intro">Your daily pull of trading card game news.</p>
       <div class="row">
         <div class="drop"><span class="mono">Next drop</span><b id="coverCount">--:--:--</b><span class="mono" id="coverWho">—</span></div>
       </div>
@@ -1220,20 +1224,6 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <a class="holo-btn" href="board.html">Message Board</a>
 </nav>
 </div>
-
-<section class="wrap storm-wrap" aria-labelledby="storm-h">
-  <div class="gd storm style-arcade" id="storm">
-    <div class="storm-bg" aria-hidden="true"></div><div class="storm-fx" aria-hidden="true"></div>
-    <canvas id="stormCanvas" aria-hidden="true"></canvas>
-    <div class="storm-hud">
-      <span class="mono storm-label"><i></i><span id="storm-h">Shuffle Machine</span></span>
-      <span class="mono storm-hint" id="stormHint">Tap any card to flip it. Catch a holo to collect today's set</span>
-      <span class="mono storm-found" id="stormFound" aria-live="polite"><b id="stormFoundN">0/0</b> found today<i class="sf-pips" id="stormPips" aria-hidden="true"></i></span>
-      
-    </div>
-    <button class="storm-a11y" id="stormBtn" type="button">Catch a holo card: flip a random face-down card in Fresh Hits</button>
-  </div>
-</section>
 
 <section class="wrap glassdeck" aria-labelledby="hl-h">
   <div class="gd">
@@ -1933,7 +1923,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     d.setUTCHours(24);return{at:d,host:'Zia · 8 AM',who:'zia'}}
   function clock(){const n=next(Date.now()),t=Math.max(0,Math.floor((n.at-Date.now())/1000));
     const txt=`${p2(Math.floor(t/3600))}:${p2(Math.floor(t/60)%60)}:${p2(t%60)}`;
-    ids.forEach(el=>el.textContent=txt);whos.forEach(el=>el.textContent=n.host);
+    ids.forEach(el=>el.textContent=txt);whos.forEach(el=>el.textContent=el.id==='coverWho'?n.host.split(' · ')[0]:n.host);
     document.getElementById('ncCount').textContent=txt;
     if(n.who!==shown){shown=n.who;const h=HOSTS[n.who];
       document.getElementById('ncName').textContent=h.name;const nt=document.getElementById('ncTime');nt.textContent=h.time;nt.dataset.g=h.time.endsWith('AM')?'☀':'☾';

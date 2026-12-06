@@ -43,7 +43,7 @@ span = f"{fd.strftime('%b')} {fd.day} – {ld.strftime('%b')} {ld.day}, {ld.year
 # top binder copy for the archive
 header = header.replace('<span>101 Cards</span>', f'<span>{n} posts</span>')
 header = re.sub(r'<p class="home-intro">.*?</p>|<p>The trading card game news channel.*?</p>',
-    '<p>The Library Archives. Every clip Zia and Luna have posted, sleeved and numbered, newest first.</p>', header, flags=re.S)
+    '<p>Your daily pull of trading card game news.</p>', header, flags=re.S)
 header = header.replace('<a class="btn" href="#set" id="seeLatest">See the latest</a>', '<a class="btn" href="index.html">Back home</a>')
 
 e = html.escape
@@ -216,7 +216,7 @@ js = r'''<script>
     d.setUTCHours(24);return{at:d,host:'Zia · 8 AM',who:'zia'}}
   function clock(){const n=next(Date.now()),t=Math.max(0,Math.floor((n.at-Date.now())/1000));
     const txt=`${p2(Math.floor(t/3600))}:${p2(Math.floor(t/60)%60)}:${p2(t%60)}`;
-    document.getElementById('coverCount').textContent=txt;document.getElementById('coverWho').textContent=n.host;document.getElementById('ncCount').textContent=txt;
+    document.getElementById('coverCount').textContent=txt;document.getElementById('coverWho').textContent=n.host.split(' · ')[0];document.getElementById('ncCount').textContent=txt;
     if(n.who!==shown){shown=n.who;const h=HOSTS[n.who];
       document.getElementById('ncName').textContent=h.name;const nt=document.getElementById('ncTime');nt.textContent=h.time;nt.dataset.g=h.time.endsWith('AM')?'☀':'☾';
       const im=document.getElementById('ncImg');im.src=h.img;im.alt=h.name+', the next host';im.style.objectPosition=h.pos;

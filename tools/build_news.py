@@ -24,7 +24,7 @@ hs = src.index('<header class="wrap cover-zone">'); header = src[hs:src.index('\
 fs = src.index('<footer class="wrap">'); footer = src[fs:src.index('\n</footer>', fs)+len('\n</footer>')]
 scrolltop = src[src.index('<script>'):src.index('</script>')+len('</script>')]
 header = re.sub(r'<p class="home-intro">.*?</p>|<p>The trading card game news channel.*?</p>',
-    '<p>News Headlines. Every story from the 8 AM and 8 PM drops, newest first, in plain text.</p>', header, flags=re.S)
+    '<p>Your daily pull of trading card game news.</p>', header, flags=re.S)
 header = header.replace('<a class="btn" href="#set" id="seeLatest">See the latest</a>', '<a class="btn" href="index.html">Back home</a>')
 _k = arch.index('  /* binder videos: top first, bottom last */'); a_js = arch[arch.rindex('<script>', 0, _k):arch.index('</script>', _k)]
 cover_js = a_js[a_js.index('  /* binder videos: top first, bottom last */'):a_js.rindex('})();')]
@@ -523,8 +523,8 @@ if (root/'.git').exists() and made:
 
 # ---------- one page per guide (Nov 21, 2026) + the Guides page, guides.html (Nov 22, 2026) ----------
 g_made = []
-_ni = '<p>News Headlines. Every story from the 8 AM and 8 PM drops, newest first, in plain text.</p>'
-_gi = '<p>Your first deck, your next box, the card you dream about: plain-English guides, kept current as each new set lands.</p>'
+_ni = '<p>Your daily pull of trading card game news.</p>'
+_gi = '<p>Your daily pull of trading card game news.</p>'
 g_header = s_header.replace(site_parts.navbar(src, 'news.html'), site_parts.navbar(src, 'guides.html')).replace(_ni, _gi)
 for g in guides:
     frag_p = root/'tools'/g['fragment']

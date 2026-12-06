@@ -1,0 +1,16 @@
+<!-- Shuffle Machine (Home page game box), parked Dec 6, 2026 at the user's request ("remove the Shuffle machine, save it for later use").
+To bring it back: paste the section below into index.html directly under the nav bar, before <section class="wrap glassdeck" aria-labelledby="hl-h">.
+Its CSS (.storm*, .storm-found, .storm-flyer, .pocket.storm-*) and its script (the IIFE that starts with document.getElementById('storm') in the main <script>) were left in index.html; the script returns early when #storm is missing, so nothing else is needed. -->
+<section class="wrap storm-wrap" aria-labelledby="storm-h">
+  <div class="gd storm style-arcade" id="storm">
+    <div class="storm-bg" aria-hidden="true"></div><div class="storm-fx" aria-hidden="true"></div>
+    <canvas id="stormCanvas" aria-hidden="true"></canvas>
+    <div class="storm-hud">
+      <span class="mono storm-label"><i></i><span id="storm-h">Shuffle Machine</span></span>
+      <span class="mono storm-hint" id="stormHint">Tap any card to flip it. Catch a holo to collect today's set</span>
+      <span class="mono storm-found" id="stormFound" aria-live="polite"><b id="stormFoundN">0/0</b> found today<i class="sf-pips" id="stormPips" aria-hidden="true"></i></span>
+      
+    </div>
+    <button class="storm-a11y" id="stormBtn" type="button">Catch a holo card: flip a random face-down card in Fresh Hits</button>
+  </div>
+</section>

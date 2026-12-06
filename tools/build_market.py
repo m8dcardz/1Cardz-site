@@ -23,7 +23,7 @@ hs = src.index('<header class="wrap cover-zone">'); header = src[hs:src.index('\
 fs = src.index('<footer class="wrap">'); footer = src[fs:src.index('\n</footer>', fs)+len('\n</footer>')]
 scrolltop = src[src.index('<script>'):src.index('</script>')+len('</script>')]
 header = re.sub(r'<p class="home-intro">.*?</p>|<p>The trading card game news channel.*?</p>',
-    '<p>Market Watch. Daily market prices for sealed product and chase singles from the newest sets across seven games.</p>', header, flags=re.S)
+    '<p>Your daily pull of trading card game news.</p>', header, flags=re.S)
 header = header.replace('<a class="btn" href="#set" id="seeLatest">See the latest</a>', '<a class="btn" href="index.html">Back home</a>')
 
 # cover behaviour (videos, barcode, clock, fan + flip) reused from the archive page script
