@@ -1091,6 +1091,10 @@ html{font-synthesis-weight:none}
 .hl .hl-read{display:block;text-align:right;border:0;border-top:1px solid color-mix(in srgb,var(--hc,#7cf3ff) 45%,transparent);border-radius:0;background:none;color:var(--hc,#7cf3ff);font-size:12px;padding:9px 11px 10px;box-shadow:none}
 }
 /* Home box tag flashes like the Headlines page tags (user, Dec 7, 2026) */
+/* desktop too: the game is a coloured flashing tag (user, Dec 7, 2026) */
+.hl .hl-game{--c:var(--hc,#7cf3ff);background:var(--hc,#7cf3ff);color:#12162b;border-radius:999px;padding:3px 10px;letter-spacing:.06em;position:relative;overflow:hidden;isolation:isolate;box-shadow:0 0 10px color-mix(in srgb,var(--c) 70%,transparent);animation:hlTagGlow 2.4s ease-in-out infinite}
+.hl .hl-game::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.85) 50%,transparent 70%);background-size:250% 100%;animation:hlTagRun 2.4s linear infinite}
+.hl-meta{align-items:center}
 @keyframes hlTagRun{from{background-position:150% 0}to{background-position:-100% 0}}@keyframes hlTagGlow{0%,100%{box-shadow:0 0 6px color-mix(in srgb,var(--c) 55%,transparent)}50%{box-shadow:0 0 16px var(--c)}}
 @media (prefers-reduced-motion:reduce){.hl .hl-game,.hl .hl-game::after{animation:none}}
 /* no border, edge to edge, Read the article at the bottom (user, Dec 6, 2026) */

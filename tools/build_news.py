@@ -718,7 +718,10 @@ if _ix.exists() and guides:
 # ---------- News Headlines strip on the home page (Dec 7, 2026, user): the 3 newest stories + a button to the Headlines page ----------
 if _ix.exists():
     _ns = []
-    for k, n in enumerate(shown[:3]):
+    # Dec 7, 2026 (user): don't repeat the 3 stories in the Home news box above (it shows the 3 newest clips from posts.json)
+    _boxw = set(sorted(_pw, reverse=True)[:3])
+    _nsl = [n for n in shown if n['when'] not in _boxw][:3]
+    for k, n in enumerate(_nsl):
         _p = _pw.get(n['when'])
         if n.get('image') and (root/n['image']).exists():
             _pic = f'<img class="prod" src="{e(n["image"])}" alt="{e(n.get("image_alt") or n["title"])}" loading="lazy" decoding="async">'
