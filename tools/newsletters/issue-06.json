@@ -1,0 +1,457 @@
+{
+ "no": "06",
+ "vol": 6,
+ "date": "Sunday, December 6, 2026",
+ "title": "MagicCon is going to Tokyo: the week in cards",
+ "intro": "One free email every Sunday with the week in cards. Here's the latest issue as a magazine: tap the cover to open it, and sign up free at the bottom of the page.",
+ "greeting": "Hey there,",
+ "opening": "Zia and Luna here with Issue 06. MagicCon is heading to Japan for the first time, Modern and Flesh and Blood both swung the ban hammer, and Dragon Ball's Reach the God and Riftbound's Las Vegas weekend are up next.",
+ "image": "img/clip89.jpg",
+ "image_alt": "Zia reports: Magic's first MagicCon in Japan: MagicCon Tokyo, May 2027",
+ "cover_clip": "clip89",
+ "big_clip": "clip89",
+ "cover": {
+  "main": "MagicCon goes to Tokyo",
+  "sub": "First one in Japan,\nPro Tour on site",
+  "lines": [
+   [
+    "Modern bans",
+    "Broodscale is out",
+    "#7cf3ff"
+   ],
+   [
+    "Axe gets axed",
+    "FaB, from Dec 7",
+    "#ff9ad5"
+   ],
+   [
+    "Reach the God",
+    "FB12, Dec 18",
+    "#b8f36b"
+   ]
+  ],
+  "sub_color": "#ffd23f"
+ },
+ "pull": "Next stop Haneda: pack your deck, not just your passport.",
+ "cover_image": "img/nl-cover-vol06.jpg",
+ "stories": [
+  {
+   "clip": "clip89",
+   "when": "2026-12-04T11:00",
+   "game": "Magic",
+   "title": "Magic's first MagicCon in Japan: MagicCon Tokyo, May 2027",
+   "summary": "Wizards of the Coast's first MagicCon in Japan, MagicCon: Tokyo, runs May 14-16, 2027 at Makuhari Messe with a Pro Tour on site; badges go on sale December 11.",
+   "source": "Magic: The Gathering (official)",
+   "host": "Zia",
+   "quip": "Pack your deck box and your passport: the Pro Tour is going to Tokyo.",
+   "details": {
+    "facts": [
+     "Wizards of the Coast announced MagicCon: Tokyo on December 3, 2026, the first MagicCon ever held in Japan.",
+     "It runs May 14-16, 2027 at Makuhari Messe, the second MagicCon of the 2027 season.",
+     "A Pro Tour on site puts 350+ players in Standard and Marvel: Darkhold Destiny Booster Draft for a $500,000 prize pool and spots at World Championship 33.",
+     "Badges go on sale December 11, 2026 at 10 a.m. JST (December 10, 5 p.m. PT), with early-bird pricing for one week; every badge includes a Farseek promo card.",
+     "The show is themed on Kamigawa: Titanbreach, with play events for Nauctis: The Sunken Realm, Darkhold Destiny and Mystery Booster Commander Edition."
+    ],
+    "why": "It's Magic's first big convention in Japan, with a Pro Tour on the show floor feeding World Championship 33.",
+    "url": "https://magic.wizards.com/en/news/announcements/magiccon-tokyo-where-titans-gather"
+   }
+  },
+  {
+   "clip": "clip90",
+   "when": "2026-12-04T23:00",
+   "game": "Riftbound",
+   "title": "Riftbound's NA Regional Championship hits Vegas Dec 11",
+   "summary": "Riftbound's North America Regional Championship runs December 11-13, 2026 at Convergence Fest in Las Vegas, with 350+ players and a $50,000 prize pool.",
+   "source": "Riftbound (official)",
+   "host": "Luna",
+   "quip": "What happens in Vegas gets drafted in Vegas.",
+   "details": {
+    "facts": [
+     "Riot posted its Convergence Fest guide on December 3, 2026; the event runs December 11-13 at the Las Vegas Convention Center (Halls North 1 and North 2).",
+     "The Riftbound NA Regional Championship has 350+ competitors and a $50K prize pool, and top finishers get a chance to draft one of the 58 Overnumber Plated Legends.",
+     "Round 1 starts December 11 at 11 AM PT, Round 7 on December 12, and the semifinals on December 13.",
+     "It is the culmination of Riftbound's first competitive year and the final step on the road to the World Showcase.",
+     "All three days stream on Twitch, YouTube, Kick and TikTok, and the merch booth sells Radiance, Vendetta and Unleashed products."
+    ],
+    "why": "It's the last big Riftbound event of the game's first competitive season, played in a fresh, unknown meta.",
+    "url": "https://riftbound.leagueoflegends.com/en-us/news/organizedplay/convergence-fest-everything-you-need-to-know/"
+   }
+  },
+  {
+   "clip": "clip83",
+   "when": "2026-12-01T11:00",
+   "game": "Magic",
+   "title": "Magic bans Basking Broodscale and Badgermole Cub",
+   "summary": "Magic: The Gathering's November 30, 2026 ban list, effective now, bans six cards across Pioneer and Modern and unbans Amalia Benavides Aguirre; next update early 2027.",
+   "source": "Magic: The Gathering (official)",
+   "host": "Zia",
+   "quip": "Eldrazi players, please return your lizards to the front desk.",
+   "details": {
+    "facts": [
+     "Wizards of the Coast posted its final Banned and Restricted Announcement of 2026 on November 30; the changes took effect the same day.",
+     "Modern bans Basking Broodscale and Malevolent Rumble, aimed at the Eldrazi decks and the Broodscale and Blade of the Bloodchief combo.",
+     "Pioneer bans Wildgrowth Walker, Badgermole Cub, Academic Dispute and Monstrous Rage, and unbans Amalia Benavides Aguirre.",
+     "Vampiric Tutor is restricted in Timeless, Minsc & Boo, Timeless Heroes is banned as a commander in Competitive Brawl, and Summitfest Closing Ceremony is rebalanced in Alchemy.",
+     "Standard, Legacy, Vintage, Pauper, Historic and Brawl have no changes; the next announcement is due in early 2027."
+    ],
+    "why": "Eldrazi players in Modern and Izzet and green ramp players in Pioneer need to rebuild before their next event.",
+    "url": "https://magic.wizards.com/en/news/announcements/banned-and-restricted-november-30-2026"
+   }
+  },
+  {
+   "clip": "clip88",
+   "when": "2026-12-03T23:00",
+   "game": "Dragon Ball",
+   "title": "Dragon Ball Fusion World's Reach the God lands Dec 18",
+   "summary": "Bandai's Dragon Ball Super Card Game Fusion World booster set Reach the God [FB12] releases December 18, 2026 with five new Leaders, including Beerus and Whis.",
+   "source": "Dragon Ball Super Card Game Fusion World (official); ICv2",
+   "host": "Luna",
+   "quip": "Five new Leaders walk in, and Beerus already wants the remote.",
+   "details": {
+    "facts": [
+     "Bandai's Booster Pack Reach the God [FB12] for Dragon Ball Super Card Game Fusion World releases December 18, 2026 (ICv2, December 2).",
+     "It adds five new Leader cards: FB12-001 Vegeta, FB12-025 Son Goku, FB12-049 Beerus, FB12-073 Whis and FB12-097 Sorbet / Golden Frieza.",
+     "The set has 123 card types, with 12 cards per pack.",
+     "Every Leader and SR card also gets an alt-art version, plus alt-art Super Combo cards and Visual Alt-Art cards inspired by moments from the series.",
+     "Sorbet flips and Awakens into Golden Frieza, and the Beerus Leader blocks cards costing 6 or more without the God of Destruction trait."
+    ],
+    "why": "Five new Leaders open up new Fusion World decks right before the holidays, with alt-art versions of every Leader to chase.",
+    "url": "https://www.dbs-cardgame.com/fw/en/products/01_477.html"
+   }
+  },
+  {
+   "clip": "clip81",
+   "when": "2026-11-30T11:00",
+   "game": "Flesh and Blood",
+   "title": "Flesh and Blood bans Decimator Great Axe and Ripple Away",
+   "summary": "Flesh and Blood bans Decimator Great Axe and Ripple Away in Classic Constructed and unbans six cards, effective December 7, 2026; Silver Age changes too.",
+   "source": "Flesh and Blood (official)",
+   "host": "Zia",
+   "quip": "The axe got the axe.",
+   "details": {
+    "facts": [
+     "Legend Story Studios posted a Banned and Restricted Announcement on November 30, 2026; the changes take effect Monday, December 7, 2026.",
+     "Classic Constructed bans Decimator Great Axe and Ripple Away.",
+     "Classic Constructed unbans Bonds of Ancestry (Yellow, Blue), Chart the High Seas, Plume of Evergrowth, Plunder Run (all colors), Reaping Blade and Wrath of Retribution.",
+     "Silver Age bans Bittering Thorns, Decimator Great Axe, Flying Kick, Mask of Many Faces, Run Through (Yellow, Blue) and Sirens of Safe Harbor (Yellow, Blue), and unbans seven cards, including Honing Hood and Pulping.",
+     "The next scheduled Banned and Restricted announcement is Thursday, February 4, 2027."
+    ],
+    "why": "Classic Constructed shifts toward aggro right before Calling: Portland and the 2027 Road to Nationals season, so Warrior, Katsu, Gravy Bones and Runeblade lists all change.",
+    "url": "https://fabtcg.com/articles/scheduled-banned-and-restricted-announcement-30-11-26/"
+   }
+  },
+  {
+   "clip": "clip82",
+   "when": "2026-11-30T23:00",
+   "game": "Gundam",
+   "title": "Gundam Card Game reveals Cosmic Crisis [EB02]",
+   "summary": "Bandai's Gundam Card Game set Cosmic Crisis [EB02], featuring Mobile Suit Gundam SEED FREEDOM ZERO, releases February 26, 2027 with 100 card types in 12-card packs.",
+   "source": "Gundam Card Game (official)",
+   "host": "Luna",
+   "quip": "New year, new mobile suits: start saving binder space now.",
+   "details": {
+    "facts": [
+     "Bandai posted the Cosmic Crisis [EB02] product page on the official Gundam Card Game site on November 30, 2026.",
+     "The English release date is February 26, 2027, at $4.99 for a 12-card pack.",
+     "It has 100 card types plus 3 tokens: 45 Common, 21 Uncommon, 15 Rare, 9 Legend Rare and 10 Special cards.",
+     "The featured series is Mobile Suit Gundam SEED FREEDOM ZERO.",
+     "Japan gets it on February 27, 2027, in 6-card packs at ¥250."
+    ],
+    "why": "It's a second new Gundam Card Game set early in 2027, a month after Blazing Fist, built around a SEED series.",
+    "url": "https://www.gundam-gcg.com/en/products/eb02.html"
+   }
+  },
+  {
+   "clip": "clip85",
+   "when": "2026-12-02T11:00",
+   "game": "Pokémon",
+   "title": "Pokémon TCG Pocket's Lugia ex set lands Dec 16, reported",
+   "summary": "PokéBeach reports Pokémon TCG Pocket's next set, Legend of the Silver Ocean (C2), stars Lugia ex and releases December 16, 2026, after a trailer was posted and pulled.",
+   "source": "PokéBeach",
+   "host": "Zia",
+   "quip": "Pokémon pulled the trailer, but the internet already pressed save.",
+   "details": {
+    "facts": [
+     "PokéBeach reported on December 1, 2026 that Legend of the Silver Ocean (C2) is the next Pokémon TCG Pocket set (reported).",
+     "It releases December 16, 2026 and stars Lugia ex.",
+     "Pokémon uploaded the reveal trailer to YouTube and removed it about an hour later.",
+     "Cards shown include Mega Starmie ex, Mega Delphox ex and Dragapult, with an island, jungle and shipwreck theme; Piplup ex was first shown at Worlds in August."
+    ],
+    "why": "Pocket players get a new set and a Lugia ex to chase two weeks from now, right before the holidays.",
+    "url": "https://www.pokebeach.com/2026/12/legend-of-the-silver-ocean-revealed-for-pocket-starring-lugia-ex"
+   }
+  },
+  {
+   "clip": "clip84",
+   "when": "2026-12-01T23:00",
+   "game": "Pokémon",
+   "title": "Pokémon ex★ series sets have 66 cards each, reported",
+   "summary": "PokéBeach reports Japan's Magma Heartbeat, Lightning Impact and Aurora Ripples each have 66 main-set cards when the Pokémon ex★ series launches May 21, 2027.",
+   "source": "PokéBeach",
+   "host": "Luna",
+   "quip": "Binder makers just started a new production line.",
+   "details": {
+    "facts": [
+     "PokéBeach reported on November 30, 2026 that Magma Heartbeat, Lightning Impact and Aurora Ripples each have 66 cards in their main set lists (reported).",
+     "That is 198 main-set cards combined before secret rares; Japanese packs keep five cards each.",
+     "The three sets launch the Pokémon ex★ series in Japan on May 21, 2027, starring Entei, Suicune and Raikou as Pokémon ex★ cards.",
+     "Six 60-card ex★ Battle Start Decks (Decidueye, Blaziken, Dondozo, Dedenne, Alcremie, Lucario) are reported for the same day.",
+     "For comparison, Mega Brave and Mega Symphonia had 63 main-set cards each."
+    ],
+    "why": "After a year of smaller sets, it hints that the Pokémon TCG may be heading back to much bigger sets.",
+    "url": "https://www.pokebeach.com/2026/11/pokemon-ex%e2%98%85-series-set-sizes-revealed-a-return-to-huge-sets"
+   }
+  },
+  {
+   "clip": "clip91",
+   "when": "2026-12-05T11:00",
+   "game": "Magic",
+   "title": "Magic's retro frame Sol Ring promo returns Dec 11",
+   "summary": "Wizards of the Coast's Love Your Local Game Store promotion returns December 11, 2026, with a traditional foil retro frame Sol Ring at participating WPN stores.",
+   "source": "Magic: The Gathering (official)",
+   "host": "Zia",
+   "quip": "Tap for two colorless, tap again to show it off.",
+   "details": {
+    "facts": [
+     "Wizards of the Coast announced the return of Love Your Local Game Store on December 4, 2026.",
+     "It starts December 11, 2026 in North America, Asia-Pacific and Japan, and January 8, 2027 in all other regions.",
+     "A qualifying in-store purchase of sealed Magic: The Gathering product at a participating WPN store earns one traditional foil retro frame Sol Ring promo.",
+     "Limit one per customer; the purchase must be made in a single in-person visit, and shipped orders and event entry fees don't count.",
+     "There is no end date: participating stores hand out the promo while supplies last."
+    ],
+    "why": "It's a collectible foil retro frame version of Sol Ring, a card around since Limited Edition (Alpha), given as a thank-you for shopping at local game stores.",
+    "url": "https://magic.wizards.com/en/news/announcements/love-your-local-game-store-returns-with-a-new-sol-ring-promo"
+   }
+  },
+  {
+   "clip": "clip86",
+   "when": "2026-12-02T23:00",
+   "game": "Cyberpunk TCG",
+   "title": "Cyberpunk TCG books seven Edgerunner Open Regionals",
+   "summary": "Weird Co.'s Cyberpunk TCG Edgerunner Open Regionals run from Chicago (December 11-13, 2026) to London (March 19-21, 2027), with seven stops booked so far.",
+   "source": "Cyberpunk TCG (official); ICv2",
+   "host": "Luna",
+   "quip": "Seven cities, one question: how many sleeves fit in a carry-on?",
+   "details": {
+    "facts": [
+     "Weird Co. has booked seven Cyberpunk TCG Edgerunner Open Regionals so far (ICv2, December 1, 2026).",
+     "Chicago opens the run at McCormick Place on December 11-13, 2026, followed by Warsaw on January 30-31, 2027.",
+     "Next come San Diego at SCG Con (February 5-7), Montreal (February 12-14), Paris (February 19-21) and Melbourne (February 26-28); ExCeL London closes it on March 19-21, 2027.",
+     "Players compete for Prize Wall Eddies, serialized Encrypted Legend promos and Black Sapphire Invitational invites, and each champion earns a Cyberpunk TCG World Championship invite.",
+     "The WeirdCrew early-ticket lottery for Melbourne opens December 4, 2026."
+    ],
+    "why": "It's the first full season of big competitive events for the new Cyberpunk TCG, with stops in North America, Europe and Australia.",
+    "url": "https://icv2.com/articles/news/view/64002/weird-co-unveils-cyberpunk-tcg-major-event-schedule"
+   }
+  },
+  {
+   "clip": "clip87",
+   "when": "2026-12-03T11:00",
+   "game": "Pokémon",
+   "title": "Pokémon TCG's Heroic Charge Tins land Feb 12, reported",
+   "summary": "PokéBeach reports Pokémon TCG's Heroic Charge Tins release February 12, 2027, with Pikachu ex, Eevee ex and Mega Rayquaza ex promos and four booster packs each.",
+   "source": "PokéBeach",
+   "host": "Zia",
+   "quip": "Three tins, three promos, one very full shelf.",
+   "details": {
+    "facts": [
+     "PokéBeach reported on December 2, 2026 that the spring 2027 tins are the Heroic Charge Tins, releasing February 12, 2027 (reported).",
+     "There are three tins, featuring Pikachu ex, Eevee ex and Mega Rayquaza ex promo cards.",
+     "Each tin includes two Flowing Fists booster packs, one Delta Reign pack and one Pitch Black pack.",
+     "The Eevee ex promo is the card cut from Delta Reign; Pikachu ex comes from a Japanese CoroCoro starter deck from December 2025 and is new to English.",
+     "Mega Rayquaza ex has new alternate art that has not yet released in Japan."
+    ],
+    "why": "English players get three promos they can't pull from regular packs, including a first English Pikachu ex and new Mega Rayquaza ex art.",
+    "url": "https://www.pokebeach.com/2026/12/heroic-charge-tins-revealed-for-february-featuring-pikachu-ex-eevee-ex-and-mega-rayquaza-ex"
+   }
+  },
+  {
+   "clip": "clip80",
+   "when": "2026-11-29T23:00",
+   "game": "Dragon Ball",
+   "title": "Dragon Ball Fusion World Grand Finals set for Tokyo",
+   "summary": "Dragon Ball Super Card Game Fusion World's Championship 26-27 Grand Finals run March 14, 2027 (Digital March 12) at Bellesalle Haneda Airport in Tokyo.",
+   "source": "Dragon Ball Super Card Game Fusion World (official)",
+   "host": "Luna",
+   "quip": "Next stop Haneda: pack your deck, not just your passport.",
+   "details": {
+    "facts": [
+     "Bandai posted the Championship 26-27 Grand Finals details on November 29, 2026.",
+     "The TCG Grand Finals is March 14, 2027; the Digital version's is March 12, 2027.",
+     "Both are held at Bellesalle Haneda Airport in Tokyo, Japan.",
+     "The champion, 2nd and 3rd place each get a trophy and an FB11-121 Son Goku trophy card with the TCG ver. logo.",
+     "Every finalist gets an exclusive Energy Marker, an exclusive playmat and a Digital ver. in-game bonus."
+    ],
+    "why": "It's the last stop of the 2026-2027 season, where regional finalists play for the title of the strongest Fusion World player.",
+    "url": "https://www.dbs-cardgame.com/fw/en/events/01_487.html"
+   }
+  }
+ ],
+ "radar": [
+  [
+   "Dec 13, 2026",
+   "Riftbound: Legacy previews at Convergence Fest (to Dec 15; dates conflict with the Fest's Dec 11–13) (reported)"
+  ],
+  [
+   "Dec 18, 2026",
+   "Dragon Ball Super Fusion World: FB12 Reach the God (English) (reported)"
+  ],
+  [
+   "Dec 18, 2026",
+   "Panini (GTA VI): Grand Theft Auto VI Trading Card set"
+  ],
+  [
+   "Dec 18, 2026",
+   "Palworld: Eternal Ascent trial decks (Red-Green, Blue-Purple)"
+  ],
+  [
+   "Jan 7, 2027",
+   "Bandai (One Piece, Gundam, DBS): Bandai Card Games Fest 26-27 Orlando (to Jan 10)"
+  ],
+  [
+   "Jan 8, 2027",
+   "Magic: Magic Spotlight: Star Trek, Minneapolis and Lille (to Jan 10)"
+  ],
+  [
+   "Jan 9, 2027",
+   "Dragon Ball Super Fusion World: Championship 26-27 Finals, North America (Orlando; other regions Jan 16)"
+  ],
+  [
+   "Jan 15, 2027",
+   "Pokémon: Valentine's Box"
+  ]
+ ],
+ "sections": [
+  {
+   "h": "The big one",
+   "p": [
+    [
+     "Magic's first MagicCon in Japan: MagicCon Tokyo, May 2027.",
+     "Wizards of the Coast's first MagicCon in Japan, MagicCon: Tokyo, runs May 14-16, 2027 at Makuhari Messe with a Pro Tour on site; badges go on sale December 11.",
+     "Magic: The Gathering (official)"
+    ]
+   ]
+  },
+  {
+   "h": "Top stories this week",
+   "li": [
+    [
+     "Riftbound: Riftbound's NA Regional Championship hits Vegas Dec 11.",
+     "Riftbound's North America Regional Championship runs December 11-13, 2026 at Convergence Fest in Las Vegas, with 350+ players and a $50,000 prize pool.",
+     "Riftbound (official)"
+    ],
+    [
+     "Magic: Magic bans Basking Broodscale and Badgermole Cub.",
+     "Magic: The Gathering's November 30, 2026 ban list, effective now, bans six cards across Pioneer and Modern and unbans Amalia Benavides Aguirre; next update early 2027.",
+     "Magic: The Gathering (official)"
+    ],
+    [
+     "Dragon Ball: Dragon Ball Fusion World's Reach the God lands Dec 18.",
+     "Bandai's Dragon Ball Super Card Game Fusion World booster set Reach the God [FB12] releases December 18, 2026 with five new Leaders, including Beerus and Whis.",
+     "Dragon Ball Super Card Game Fusion World (official); ICv2"
+    ],
+    [
+     "Flesh and Blood: Flesh and Blood bans Decimator Great Axe and Ripple Away.",
+     "Flesh and Blood bans Decimator Great Axe and Ripple Away in Classic Constructed and unbans six cards, effective December 7, 2026; Silver Age changes too.",
+     "Flesh and Blood (official)"
+    ],
+    [
+     "Gundam: Gundam Card Game reveals Cosmic Crisis [EB02].",
+     "Bandai's Gundam Card Game set Cosmic Crisis [EB02], featuring Mobile Suit Gundam SEED FREEDOM ZERO, releases February 26, 2027 with 100 card types in 12-card packs.",
+     "Gundam Card Game (official)"
+    ],
+    [
+     "Pokémon: Pokémon TCG Pocket's Lugia ex set lands Dec 16, reported.",
+     "PokéBeach reports Pokémon TCG Pocket's next set, Legend of the Silver Ocean (C2), stars Lugia ex and releases December 16, 2026, after a trailer was posted and pulled.",
+     "PokéBeach"
+    ],
+    [
+     "Pokémon: Pokémon ex★ series sets have 66 cards each, reported.",
+     "PokéBeach reports Japan's Magma Heartbeat, Lightning Impact and Aurora Ripples each have 66 main-set cards when the Pokémon ex★ series launches May 21, 2027.",
+     "PokéBeach"
+    ],
+    [
+     "Magic: Magic's retro frame Sol Ring promo returns Dec 11.",
+     "Wizards of the Coast's Love Your Local Game Store promotion returns December 11, 2026, with a traditional foil retro frame Sol Ring at participating WPN stores.",
+     "Magic: The Gathering (official)"
+    ],
+    [
+     "Cyberpunk TCG: Cyberpunk TCG books seven Edgerunner Open Regionals.",
+     "Weird Co.'s Cyberpunk TCG Edgerunner Open Regionals run from Chicago (December 11-13, 2026) to London (March 19-21, 2027), with seven stops booked so far.",
+     "Cyberpunk TCG (official); ICv2"
+    ],
+    [
+     "Pokémon: Pokémon TCG's Heroic Charge Tins land Feb 12, reported.",
+     "PokéBeach reports Pokémon TCG's Heroic Charge Tins release February 12, 2027, with Pikachu ex, Eevee ex and Mega Rayquaza ex promos and four booster packs each.",
+     "PokéBeach"
+    ],
+    [
+     "Dragon Ball: Dragon Ball Fusion World Grand Finals set for Tokyo.",
+     "Dragon Ball Super Card Game Fusion World's Championship 26-27 Grand Finals run March 14, 2027 (Digital March 12) at Bellesalle Haneda Airport in Tokyo.",
+     "Dragon Ball Super Card Game Fusion World (official)"
+    ]
+   ],
+   "clips": [
+    "clip90",
+    "clip83",
+    "clip88",
+    "clip81",
+    "clip82",
+    "clip85",
+    "clip84",
+    "clip91",
+    "clip86",
+    "clip87",
+    "clip80"
+   ]
+  },
+  {
+   "h": "Coming up this week",
+   "li": [
+    [
+     "Now to Dec 27",
+     "Pokémon: 30 pure gold Pikachu cards on display, Shanghai",
+     "Confirmed"
+    ],
+    [
+     "Now to Dec 31",
+     "Magic: Magic Presents: Marvel Double Issue, Two-Headed Giant event",
+     "Confirmed"
+    ],
+    [
+     "Now to Dec 6",
+     "Gundam: Gundam Card Game at PAX Unplugged, Philadelphia",
+     "Confirmed"
+    ],
+    [
+     "Now to Dec 31",
+     "Gundam: \"Claim Miorine\" 3-on-3 Battle in stores",
+     "Confirmed"
+    ],
+    [
+     "Wed, Dec 9",
+     "Riftbound: Convergence Fest store events with the Ionic Spark battlefield promo (to Dec 15)",
+     "Confirmed"
+    ],
+    [
+     "Fri, Dec 11",
+     "Riftbound: Convergence Fest, Las Vegas (to Dec 13)",
+     "Confirmed"
+    ],
+    [
+     "Sat, Dec 12",
+     "Dragon Ball Super Fusion World: FB12 Reach the God (Japan)",
+     "Reported"
+    ]
+   ]
+  }
+ ],
+ "signoff": [
+  "Shuffle up,",
+  "Zia & Luna"
+ ],
+ "vol_pos": {
+  "top": 50,
+  "right": 4
+ }
+}
