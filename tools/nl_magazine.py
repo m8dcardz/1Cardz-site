@@ -241,7 +241,7 @@ def render(iss, root):
         ('board.html', 'Message Board', 'The arcade hall of fame: post your pulls and hot takes.'),
         ('newsletter.html', 'Newsletter', 'This magazine, free in your inbox every Sunday.')])
     body.append(('about', 'Inside 1Cardz.news', 'About the site', f"""{run('About the site', 'Issue ' + no)}<p class="kick">Welcome to</p><h3>Inside 1Cardz.news</h3>
-<div class="hosts"><img src="img/zia.webp" alt="Zia" loading="lazy"><img src="img/luna.webp" alt="Luna" loading="lazy"><p>Trading card game news in two short clips a day: <b>Zia at 11 AM</b> and <b>Luna at 11 PM</b>, on Instagram, YouTube and TikTok.</p></div>
+<div class="hosts"><img src="img/zia.webp" alt="Zia" loading="lazy"><img src="img/luna.webp" alt="Luna" loading="lazy"><p>Trading card game news in two short clips a day: <b>Zia at 8 AM</b> and <b>Luna at 8 PM</b>, on Instagram, YouTube and TikTok.</p></div>
 <div class="about">{about}</div>"""))
 
     def photo_page(s, kick, extra=''):
