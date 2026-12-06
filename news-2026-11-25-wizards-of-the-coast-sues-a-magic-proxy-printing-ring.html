@@ -1032,6 +1032,8 @@ body>header .cover .top-cover{z-index:0}
 @media (prefers-reduced-motion:reduce){.cv-edge i{animation:none}}
 
 html{font-synthesis-weight:none}
+/* DROP CAP = site default for reading text (user, Dec 6, 2026: "like on the Guides pages ... across the entire site"). The first letter of the first paragraph of any article body (.body, story pages and guides) or of any block marked .dropcap is a big yellow DM Serif Display letter. Short blurbs (tile summaries, intros, headline box) don't get one. */
+.body>p:first-of-type::first-letter,.dropcap::first-letter{font-family:"DM Serif Display",Georgia,serif;font-weight:400;float:left;font-size:64px;line-height:.86;margin:6px 10px 0 0;color:#ffd23f}
 /* bottom Newsletter box keeps its original fonts (user, Nov 22, 2026: "Do not change the bottom Newsletter section. revert it") */
 .signup-deck,.signup-deck+footer,footer.cover-zone,body>footer{--f-display:"Bricolage Grotesque","Arial Narrow",system-ui,sans-serif;--f-body:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;font-synthesis-weight:auto}
 .signup-deck,body>footer{font-family:var(--f-body)}
