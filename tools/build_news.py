@@ -720,7 +720,8 @@ if _ix.exists():
     _ns = []
     # Dec 7, 2026 (user): don't repeat the 3 stories in the Home news box above (it shows the 3 newest clips from posts.json)
     _boxw = set(sorted(_pw, reverse=True)[:3])
-    _nsl = [n for n in shown if n['when'] not in _boxw][:3]
+    # Dec 7, 2026 (user): items only (stories with an official card/product image), no clip stills
+    _nsl = [n for n in shown if n['when'] not in _boxw and n.get('image') and (root/n['image']).exists()][:3]
     for k, n in enumerate(_nsl):
         _p = _pw.get(n['when'])
         if n.get('image') and (root/n['image']).exists():
@@ -775,7 +776,7 @@ if _ix.exists():
         '.nstrip .ns-pic{flex:0 0 92px;height:auto;min-height:110px;border-bottom:0;border-right:2px solid var(--c)}.nstrip .ns-pic img.prod{padding:6px}'
         '.nstrip .ns-txt{padding:8px 10px;gap:4px;justify-content:center;min-width:0}.nstrip .ns-head{font-family:var(--f-body);font-size:15px;line-height:1.25}'
         '.nstrip .ns-sum{font-size:13px;line-height:1.4;max-height:calc(1.4em * 3)}.nstrip .ns-sum::first-letter{font-size:19px}}'
-        '</style><div class="ns-tophead"><h2 id="ns-h">Latest headlines</h2><a class="ns-all" href="news.html">All headlines →</a></div>'
+        '</style><div class="ns-tophead"><h2 id="ns-h">Latest Headlines</h2><a class="ns-all" href="news.html">All headlines →</a></div>'
         f'<ul>{"".join(_ns)}</ul>' + _NSJS + '</section><!--/news-strip-->')
     _t = _ix.read_text()
     _t2 = re.sub(r'<!--news-strip-->.*?<!--/news-strip-->', lambda m: _nstrip, _t, flags=re.S)
