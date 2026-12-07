@@ -610,7 +610,7 @@ def _gcard(k, g):
     _ga = (f'<span class="gs-art" style="--rd:{max(14, round(len(_gt)/14))}s"><span class="gs-roll"><span>{e(_gt)}</span><span aria-hidden="true">{e(_gt)}</span></span></span>' if _gt else '')
     _up = (g.get("updated") or g["published"])
     return (f'<li class="gs-tile" style="--c:{GC.get(g["game"], "#7cf3ff")}"><a class="gs-link" href="{g["slug"]}"><span class="gs-pic"><img src="{g.get("image","img/guide-default.png")}" alt="" width="1200" height="520" loading="lazy" decoding="async"></span>'
-            f'<b>{e(g["title"].rsplit(": ",1)[0])}</b></a>'
+            f'<span class="gs-trow"><b>{e(g["title"].rsplit(": ",1)[0])}</b><span class="gs-g gs-g2">{e(g["game"])}</span></span></a>'
             f'<div class="gs-body"><span class="gs-meta"><span class="gs-g">{e(g["game"])}</span>'
             f'<time datetime="{e(_up)}:00+08:00">Updated {datetime.datetime.strptime(_up[:10], "%Y-%m-%d").strftime("%b %-d, %Y")}</time></span>'
             f'<span class="gs-sum" id="gss{k}">{e(g.get("summary") or g.get("description",""))}</span>{_ga}</div>'
@@ -649,6 +649,8 @@ _GS_CSS = (
     '.gstrip .gs-meta time{font-family:var(--f-mono,monospace);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#8c93ad}'
     # frame in the story colour (user, Dec 7, 2026)
     '.gstrip .gs-tile{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 60%,transparent),0 10px 24px rgba(0,0,0,.3)}.gstrip .gs-tile:hover{box-shadow:inset 0 0 0 1px var(--c),0 0 14px color-mix(in srgb,var(--c) 35%,transparent),0 10px 24px rgba(0,0,0,.3)}'
+    # phones, Home only (user, Dec 7, 2026): tag on the title line, no date, tighter, lower part 20% shorter
+    '.gstrip .gs-g2{display:none}@media (max-width:560px){.gstrip:not(.gpage) .gs-trow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:9px 14px 5px}.gstrip:not(.gpage) .gs-trow b{margin:0;min-width:0}.gstrip:not(.gpage) .gs-g2{display:inline-block;flex:none}.gstrip:not(.gpage) .gs-meta{display:none}.gstrip:not(.gpage) .gs-body{gap:4px;padding-bottom:20px}.gstrip:not(.gpage) .gs-sum{max-height:calc(1.5em * 2.16)}.gstrip:not(.gpage) .gs-tile.open .gs-art{height:calc(1.45em * 4.03)}.gstrip:not(.gpage) .gs-tile.open .gs-body{padding-bottom:6px}.gstrip:not(.gpage) .gs-tile.open .gs-go{padding:8px 12px 9px}.gstrip:not(.gpage) .gs-tile.open .gs-drop{bottom:36px}}'
     # the guide image has a blue frame drawn in it: cover it with a frame in the story colour (user, Dec 7, 2026)
     '.gstrip .gs-pic{position:relative;display:block;container-type:inline-size}.gstrip .gs-pic::before{content:"";position:absolute;inset:.36cqw;border:.78cqw solid #0f172f;border-radius:2.25cqw;pointer-events:none}.gstrip .gs-pic::after{content:"";position:absolute;inset:.44cqw;padding:.624cqw;border-radius:2.15cqw;pointer-events:none;background:linear-gradient(150deg,color-mix(in srgb,var(--c) 45%,#fff) 0%,var(--c) 28%,color-mix(in srgb,var(--c) 78%,#000) 62%,color-mix(in srgb,var(--c) 55%,#000) 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}')
 
