@@ -730,12 +730,16 @@ if _ix.exists():
             _pic = f'<img src="img/{_p["clip"]}.jpg" alt="{e(n["game"] + " news: " + n["title"])}" width="400" height="711" loading="lazy" decoding="async">'
         else:
             _pic = f'<span class="ns-noimg">{e(n["game"])}</span>'
+        _at = " ".join((n.get("article") or [])[1:4])  # skip paragraph 1: it repeats the summary (user, Dec 7, 2026)
+        _art = (f'<span class="ns-art" style="--rd:{max(14, round(len(_at)/14))}s"><span class="ns-roll"><span>{e(_at)}</span><span aria-hidden="true">{e(_at)}</span></span></span>' if _at else '')
         _ns.append(f'<li class="ns-tile" style="--c:{GC.get(n["game"], "#7cf3ff")}"><a class="ns-link" href="{story_url(n)}"><span class="ns-pic">{_pic}</span><span class="ns-txt">'
                    f'<span class="ns-top"><span class="ns-game">{e(n["game"])}</span><time datetime="{e(n["when"])}:00+08:00">{when(n["when"])}</time></span>'
-                   f'<b class="ns-head">{e(n["title"])}</b><span class="ns-sum" id="nss{k}">{e(n["summary"])}</span></span></a>'
+                   f'<b class="ns-head">{e(n["title"])}</b><span class="ns-sum" id="nss{k}">{e(n["summary"])}</span>'
+                   + _art +
+                   '</span></a>'
                    f'<button type="button" class="ns-drop" aria-expanded="false" aria-controls="nss{k}" aria-label="Show summary"></button>'
                    f'<a class="ns-go" href="{story_url(n)}">Read the full story ›</a></li>')
-    _NSJS = "<script>(function(){const L=[...document.querySelectorAll('.nstrip .ns-tile')];if(!L.length)return;const set=(li,o)=>{li.classList.toggle('open',o);const b=li.querySelector('.ns-drop');b.setAttribute('aria-expanded',String(o));b.setAttribute('aria-label',o?'Hide summary':'Show summary')};const tog=li=>set(li,!li.classList.contains('open'));const ph=matchMedia('(max-width:560px)').matches;L.forEach((li,i)=>set(li,ph?i===0:true));L.forEach(li=>{li.querySelector('.ns-drop').addEventListener('click',()=>tog(li));li.querySelector('.ns-link').addEventListener('click',e=>{e.preventDefault();tog(li)})})})();</script>"
+    _NSJS = "<script>(function(){const L=[...document.querySelectorAll('.nstrip .ns-tile')];if(!L.length)return;const set=(li,o)=>{li.classList.toggle('open',o);const b=li.querySelector('.ns-drop');b.setAttribute('aria-expanded',String(o));b.setAttribute('aria-label',o?'Hide summary':'Show summary')};const tog=li=>set(li,!li.classList.contains('open'));const ph=matchMedia('(max-width:560px)').matches;L.forEach((li,i)=>set(li,!ph));L.forEach(li=>{li.querySelector('.ns-drop').addEventListener('click',()=>tog(li));li.querySelector('.ns-link').addEventListener('click',e=>{e.preventDefault();tog(li)})})})();</script>"
     _nstrip = ('<!--news-strip--><section class="wrap nstrip" aria-labelledby="ns-h"><style>'
         '.nstrip{margin-top:clamp(28px,4vw,48px)}.nstrip .ns-tophead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 18px}'
         '.nstrip h2{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:clamp(28px,3.4vw,40px);color:#fff;margin:0}'
@@ -765,6 +769,7 @@ if _ix.exists():
         '.nstrip ul{align-items:start}.nstrip .ns-tile{position:relative;border-radius:12px;overflow:hidden;background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.025));box-shadow:inset 0 0 0 1px rgba(255,255,255,.13),0 10px 24px rgba(0,0,0,.3)}'
         '.nstrip li a.ns-link{background:none;box-shadow:none;border-radius:0;padding-bottom:22px}.nstrip li a.ns-link:hover{transform:none;box-shadow:none}.nstrip .ns-tile:hover{box-shadow:inset 0 0 0 1px var(--c),0 16px 32px rgba(0,0,0,.42)}'
         '.nstrip .ns-tile:not(.open) .ns-sum{display:none}'
+        '.nstrip .ns-art{display:none}'
         '.nstrip .ns-drop{position:absolute;right:4px;bottom:2px;z-index:3;width:30px;height:26px;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}'
         '.nstrip .ns-drop::before{content:"";position:absolute;left:50%;top:50%;width:0;height:0;border-left:5.1px solid transparent;border-right:5.1px solid transparent;border-top:6.4px solid var(--c);transform:translate(-50%,-35%);filter:drop-shadow(0 0 3px var(--c)) drop-shadow(0 0 7px var(--c));animation:nsTri 2.2s ease-in-out infinite;transition:transform .25s}'
         '.nstrip .ns-tile.open .ns-drop{bottom:40px}.nstrip .ns-tile.open .ns-drop::before{transform:translate(-50%,-65%) rotate(180deg)}@keyframes nsTri{0%,100%{opacity:.75}50%{opacity:1}}'
@@ -776,6 +781,7 @@ if _ix.exists():
         '.nstrip .ns-pic{flex:0 0 92px;height:auto;min-height:110px;border-bottom:0;border-right:2px solid var(--c)}.nstrip .ns-pic img.prod{padding:6px}'
         '.nstrip .ns-txt{padding:8px 10px;gap:4px;justify-content:center;min-width:0}.nstrip .ns-head{font-family:var(--f-body);font-size:15px;line-height:1.25}'
         '.nstrip .ns-sum{font-size:13px;line-height:1.4;max-height:calc(1.4em * 3)}.nstrip .ns-sum::first-letter{font-size:19px}}'
+        '@media (max-width:560px){.nstrip .ns-tile:not(.open) .ns-sum{display:block}.nstrip .ns-tile .ns-go{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:10px 12px 11px;border-top:1px solid color-mix(in srgb,var(--c) 45%,transparent);font-family:var(--f-mono,monospace);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--c);text-decoration:none;text-align:center}.nstrip .ns-tile a.ns-link{padding-bottom:6px}.nstrip .ns-tile .ns-drop{bottom:40px}.nstrip .ns-tile.open .ns-sum{max-height:none;-webkit-mask-image:none;mask-image:none}.nstrip .ns-tile.open .ns-art{display:block;position:relative;color:#aeb4c8;font-size:13px;line-height:1.45;margin-top:4px;height:var(--rh,calc(1.45em * 4));overflow:hidden;-webkit-mask-image:linear-gradient(180deg,transparent,#000 1.1em,#000 calc(100% - 1.2em),transparent);mask-image:linear-gradient(180deg,transparent,#000 1.1em,#000 calc(100% - 1.2em),transparent)}.nstrip .ns-roll{display:block;animation:nsRoll var(--rd,20s) linear infinite}.nstrip .ns-roll>span{display:block;padding:.6em 0}@keyframes nsRoll{from{transform:translateY(0)}to{transform:translateY(-50%)}}@media (prefers-reduced-motion:reduce){.nstrip .ns-roll{animation:none}.nstrip .ns-roll>span+span{display:none}.nstrip .ns-tile.open .ns-art{height:auto;max-height:calc(1.45em * 8)}}}'
         '</style><div class="ns-tophead"><h2 id="ns-h">Latest Headlines</h2><a class="ns-all" href="news.html">All headlines →</a></div>'
         f'<ul>{"".join(_ns)}</ul>' + _NSJS + '</section><!--/news-strip-->')
     _t = _ix.read_text()
