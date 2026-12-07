@@ -609,7 +609,7 @@ def _gcard(k, g):
     _gt = _gtext(g)
     _ga = (f'<span class="gs-art" style="--rd:{max(14, round(len(_gt)/14))}s"><span class="gs-roll"><span>{e(_gt)}</span><span aria-hidden="true">{e(_gt)}</span></span></span>' if _gt else '')
     _up = (g.get("updated") or g["published"])
-    return (f'<li class="gs-tile" style="--c:{GC.get(g["game"], "#7cf3ff")}"><a class="gs-link" href="{g["slug"]}"><img src="{g.get("image","img/guide-default.png")}" alt="" width="1200" height="520" loading="lazy" decoding="async">'
+    return (f'<li class="gs-tile" style="--c:{GC.get(g["game"], "#7cf3ff")}"><a class="gs-link" href="{g["slug"]}"><span class="gs-pic"><img src="{g.get("image","img/guide-default.png")}" alt="" width="1200" height="520" loading="lazy" decoding="async"></span>'
             f'<b>{e(g["title"].rsplit(": ",1)[0])}</b></a>'
             f'<div class="gs-body"><span class="gs-meta"><span class="gs-g">{e(g["game"])}</span>'
             f'<time datetime="{e(_up)}:00+08:00">Updated {datetime.datetime.strptime(_up[:10], "%Y-%m-%d").strftime("%b %-d, %Y")}</time></span>'
@@ -648,7 +648,9 @@ _GS_CSS = (
     '@media (prefers-reduced-motion:reduce){.gstrip .gs-g,.gstrip .gs-g::after{animation:none}}'
     '.gstrip .gs-meta time{font-family:var(--f-mono,monospace);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#8c93ad}'
     # frame in the story colour (user, Dec 7, 2026)
-    '.gstrip .gs-tile{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 60%,transparent),0 10px 24px rgba(0,0,0,.3)}.gstrip .gs-tile:hover{box-shadow:inset 0 0 0 1px var(--c),0 0 14px color-mix(in srgb,var(--c) 35%,transparent),0 10px 24px rgba(0,0,0,.3)}')
+    '.gstrip .gs-tile{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 60%,transparent),0 10px 24px rgba(0,0,0,.3)}.gstrip .gs-tile:hover{box-shadow:inset 0 0 0 1px var(--c),0 0 14px color-mix(in srgb,var(--c) 35%,transparent),0 10px 24px rgba(0,0,0,.3)}'
+    # the guide image has a blue frame drawn in it: cover it with a frame in the story colour (user, Dec 7, 2026)
+    '.gstrip .gs-pic{position:relative;display:block;container-type:inline-size}.gstrip .gs-pic::before{content:"";position:absolute;inset:.36cqw;border:.78cqw solid #0f172f;border-radius:2.25cqw;pointer-events:none}.gstrip .gs-pic::after{content:"";position:absolute;inset:.44cqw;padding:.624cqw;border-radius:2.15cqw;pointer-events:none;background:linear-gradient(150deg,color-mix(in srgb,var(--c) 45%,#fff) 0%,var(--c) 28%,color-mix(in srgb,var(--c) 78%,#000) 62%,color-mix(in srgb,var(--c) 55%,#000) 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}')
 
 # the Guides page (guides.html): every guide, newest first
 def _gd(g):
