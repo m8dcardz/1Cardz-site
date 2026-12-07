@@ -694,22 +694,60 @@ nf_body = f"""{nf_header}
 # ---------- Guides strip on the home page (Nov 30, 2026): newest guides, rebuilt with every run ----------
 _ix = root/'index.html'
 if _ix.exists() and guides:
-    _cards = ''.join(
-        f'<li><a href="{g["slug"]}"><img src="{g.get("image","img/guide-default.png")}" alt="" width="1200" height="520" loading="lazy" decoding="async">'
-        f'<span class="gs-g">{e(g["game"])}</span><b>{e(g["title"].rsplit(": ",1)[0])}</b></a></li>' for g in guides[:3])
+    def _gtext(g):
+        # opening paragraphs of the guide page (no charts / figures / very short lines) for the rolling text
+        try:
+            t = (root/'tools'/g['fragment']).read_text()
+        except Exception:
+            return ''
+        t = re.sub(r'<(figure|svg|table|nav|aside)\b.*?</\1>', ' ', t, flags=re.S | re.I)
+        ps = [re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', x))).strip() for x in re.findall(r'<p\b[^>]*>(.*?)</p>', t, re.S)]
+        return ' '.join([x for x in ps if len(x) > 70][:4])
+    def _gcard(k, g):
+        _gt = _gtext(g)
+        _ga = (f'<span class="gs-art" style="--rd:{max(14, round(len(_gt)/14))}s"><span class="gs-roll"><span>{e(_gt)}</span><span aria-hidden="true">{e(_gt)}</span></span></span>' if _gt else '')
+        _up = (g.get("updated") or g["published"])
+        return (f'<li class="gs-tile" style="--c:{GC.get(g["game"], "#7cf3ff")}"><a class="gs-link" href="{g["slug"]}"><img src="{g.get("image","img/guide-default.png")}" alt="" width="1200" height="520" loading="lazy" decoding="async">'
+                f'<b>{e(g["title"].rsplit(": ",1)[0])}</b></a>'
+                f'<div class="gs-body"><span class="gs-meta"><span class="gs-g">{e(g["game"])}</span>'
+                f'<time datetime="{e(_up)}:00+08:00">Updated {datetime.datetime.strptime(_up[:10], "%Y-%m-%d").strftime("%b %-d, %Y")}</time></span>'
+                f'<span class="gs-sum" id="gss{k}">{e(g.get("summary") or g.get("description",""))}</span>{_ga}</div>'
+                f'<button type="button" class="gs-drop" aria-expanded="false" aria-controls="gss{k}" aria-label="Show more"></button>'
+                f'<a class="gs-go" href="{g["slug"]}">Read the guide ›</a></li>')
+    _cards = ''.join(_gcard(k, g) for k, g in enumerate(guides[:3]))
+    _GSJS = "<script>(function(){const L=[...document.querySelectorAll('.gstrip .gs-tile')];if(!L.length)return;const set=(li,o)=>{li.classList.toggle('open',o);const b=li.querySelector('.gs-drop');b.setAttribute('aria-expanded',String(o));b.setAttribute('aria-label',o?'Show less':'Show more')};L.forEach(li=>{set(li,false);const t=()=>set(li,!li.classList.contains('open'));li.querySelector('.gs-drop').addEventListener('click',t);li.querySelector('.gs-body').addEventListener('click',t)})})();</script>"
     _strip = ('<!--guides-strip--><section class="wrap gstrip" aria-labelledby="gs-h"><style>'
               '.gstrip{margin-top:clamp(28px,4vw,48px)}.gstrip .gs-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 18px}'
               '.gstrip h2{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:clamp(28px,3.4vw,40px);color:#fff;margin:0}'
               '.gstrip .gs-all{font-family:var(--f-mono,monospace);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#ffd23f;text-decoration:none}'
               '.gstrip ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}'
               '@media (min-width:561px){.gstrip ul{grid-template-columns:repeat(3,minmax(0,1fr))}}@media (max-width:560px){.gstrip li:nth-child(n+2){display:none}}'
-              '.gstrip li a{display:flex;flex-direction:column;height:100%;border-radius:14px;overflow:hidden;text-decoration:none;color:#fff;background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.025));box-shadow:inset 0 0 0 1px rgba(255,255,255,.13)}'
-              '.gstrip li a:hover{box-shadow:inset 0 0 0 1px rgba(255,255,255,.32)}'
+              '.gstrip ul{align-items:start}.gstrip .gs-tile{position:relative;display:flex;flex-direction:column;border-radius:14px;overflow:hidden;background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.025));box-shadow:inset 0 0 0 1px rgba(255,255,255,.13),0 10px 24px rgba(0,0,0,.3)}.gstrip .gs-link{display:block;text-decoration:none;color:#fff}'
+              '.gstrip .gs-tile:hover{box-shadow:inset 0 0 0 1px rgba(255,255,255,.32),0 10px 24px rgba(0,0,0,.3)}'
               '.gstrip img{display:block;width:100%;height:auto;aspect-ratio:1200/520;object-fit:cover}'
-              '.gstrip .gs-g{display:block;font-family:var(--f-mono,monospace);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#8c93ad;margin:12px 14px 4px}'
-              '.gstrip b{display:block;font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:20px;line-height:1.2;margin:0 14px 14px}'
+              '.gstrip .gs-link b{display:block;font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:20px;line-height:1.2;margin:12px 14px 8px}'
+              '.gstrip .gs-body{display:flex;flex-direction:column;gap:7px;padding:0 14px 26px;cursor:pointer}'
+              '.gstrip .gs-meta{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}'
+              '.gstrip .gs-sum{display:block;color:#cfd4e6;font-size:14px;line-height:1.5;max-height:calc(1.5em * 3);overflow:hidden;-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 1.5em),transparent);mask-image:linear-gradient(180deg,#000 calc(100% - 1.5em),transparent)}'
+              '.gstrip .gs-sum::first-letter{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:23px;line-height:.8;margin:0 1px 0 0;color:var(--c)}'
+              '.gstrip .gs-tile.open .gs-sum{max-height:none;-webkit-mask-image:none;mask-image:none}'
+              '.gstrip .gs-art{display:none}.gstrip .gs-tile.open .gs-art{display:block;color:#aeb4c8;font-size:13px;line-height:1.45;height:calc(1.45em * 5.6);overflow:hidden;-webkit-mask-image:linear-gradient(180deg,transparent,#000 1.1em,#000 calc(100% - 1.2em),transparent);mask-image:linear-gradient(180deg,transparent,#000 1.1em,#000 calc(100% - 1.2em),transparent)}'
+              '.gstrip .gs-roll{display:block;animation:gsRoll var(--rd,20s) linear infinite}.gstrip .gs-roll>span{display:block;padding:.6em 0}@keyframes gsRoll{from{transform:translateY(0)}to{transform:translateY(-50%)}}'
+              '.gstrip .gs-drop{position:absolute;right:4px;bottom:2px;z-index:3;width:30px;height:26px;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}'
+              '.gstrip .gs-drop::before{content:"";position:absolute;left:50%;top:50%;width:0;height:0;border-left:5.1px solid transparent;border-right:5.1px solid transparent;border-top:6.4px solid var(--c);transform:translate(-50%,-35%);filter:drop-shadow(0 0 3px var(--c)) drop-shadow(0 0 7px var(--c));animation:gsTri 2.2s ease-in-out infinite;transition:transform .25s}'
+              '.gstrip .gs-tile.open .gs-drop{bottom:40px}.gstrip .gs-tile.open .gs-drop::before{transform:translate(-50%,-65%) rotate(180deg)}@keyframes gsTri{0%,100%{opacity:.75}50%{opacity:1}}'
+              '.gstrip .gs-drop:focus-visible{outline:2px solid var(--c);outline-offset:-2px;border-radius:6px}'
+              '.gstrip .gs-go{display:none}.gstrip .gs-tile.open .gs-go{display:block;padding:10px 12px 11px;border-top:1px solid color-mix(in srgb,var(--c) 45%,transparent);font-family:var(--f-mono,monospace);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--c);text-decoration:none;text-align:center}'
+              '.gstrip .gs-tile.open .gs-go:hover{text-decoration:underline}.gstrip .gs-tile.open .gs-body{padding-bottom:10px}'
+              '@media (prefers-reduced-motion:reduce){.gstrip .gs-roll{animation:none}.gstrip .gs-roll>span+span{display:none}.gstrip .gs-drop::before{animation:none;transition:none}}'
+              '.gstrip .gs-g{font-family:var(--f-mono,monospace);font-size:11px;letter-spacing:.06em;text-transform:uppercase;background:var(--c);color:#12162b;border-radius:999px;padding:2px 9px;position:relative;overflow:hidden;isolation:isolate;box-shadow:0 0 10px color-mix(in srgb,var(--c) 70%,transparent);animation:gsTagGlow 2.4s ease-in-out infinite}'
+              '.gstrip .gs-g::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.85) 50%,transparent 70%);background-size:250% 100%;animation:gsTagRun 2.4s linear infinite}'
+              '.gstrip li:nth-child(2) .gs-g,.gstrip li:nth-child(2) .gs-g::after{animation-delay:-.8s}.gstrip li:nth-child(3) .gs-g,.gstrip li:nth-child(3) .gs-g::after{animation-delay:-1.6s}'
+              '@keyframes gsTagRun{from{background-position:150% 0}to{background-position:-100% 0}}@keyframes gsTagGlow{0%,100%{box-shadow:0 0 6px color-mix(in srgb,var(--c) 55%,transparent)}50%{box-shadow:0 0 16px var(--c)}}'
+              '@media (prefers-reduced-motion:reduce){.gstrip .gs-g,.gstrip .gs-g::after{animation:none}}'
+              '.gstrip .gs-meta time{font-family:var(--f-mono,monospace);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#8c93ad}'
               '</style><div class="gs-top"><h2 id="gs-h">Guides</h2><a class="gs-all" href="guides.html">All guides →</a></div>'
-              f'<ul>{_cards}</ul></section><!--/guides-strip-->')
+              f'<ul>{_cards}</ul>' + _GSJS + '</section><!--/guides-strip-->')
     _t = _ix.read_text()
     _t2 = re.sub(r'<!--guides-strip-->.*?<!--/guides-strip-->', lambda m: _strip, _t, flags=re.S)
     if _t2 != _t:
@@ -739,7 +777,7 @@ if _ix.exists():
                    '</span></a>'
                    f'<button type="button" class="ns-drop" aria-expanded="false" aria-controls="nss{k}" aria-label="Show summary"></button>'
                    f'<a class="ns-go" href="{story_url(n)}">Read the full story ›</a></li>')
-    _NSJS = "<script>(function(){const L=[...document.querySelectorAll('.nstrip .ns-tile')];if(!L.length)return;const set=(li,o)=>{li.classList.toggle('open',o);const b=li.querySelector('.ns-drop');b.setAttribute('aria-expanded',String(o));b.setAttribute('aria-label',o?'Hide summary':'Show summary')};const tog=li=>set(li,!li.classList.contains('open'));const ph=matchMedia('(max-width:560px)').matches;L.forEach((li,i)=>set(li,!ph));L.forEach(li=>{li.querySelector('.ns-drop').addEventListener('click',()=>tog(li));li.querySelector('.ns-link').addEventListener('click',e=>{e.preventDefault();tog(li)})})})();</script>"
+    _NSJS = "<script>(function(){const L=[...document.querySelectorAll('.nstrip .ns-tile')];if(!L.length)return;const set=(li,o)=>{li.classList.toggle('open',o);const b=li.querySelector('.ns-drop');b.setAttribute('aria-expanded',String(o));b.setAttribute('aria-label',o?'Hide summary':'Show summary')};const tog=li=>set(li,!li.classList.contains('open'));const ph=matchMedia('(max-width:560px)').matches;L.forEach((li,i)=>set(li,!ph||i===0));L.forEach(li=>{li.querySelector('.ns-drop').addEventListener('click',()=>tog(li));li.querySelector('.ns-link').addEventListener('click',e=>{e.preventDefault();tog(li)})})})();</script>"
     _nstrip = ('<!--news-strip--><section class="wrap nstrip" aria-labelledby="ns-h"><style>'
         '.nstrip{margin-top:clamp(28px,4vw,48px)}.nstrip .ns-tophead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 18px}'
         '.nstrip h2{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:clamp(28px,3.4vw,40px);color:#fff;margin:0}'
@@ -781,7 +819,7 @@ if _ix.exists():
         '.nstrip .ns-pic{flex:0 0 92px;height:auto;min-height:110px;border-bottom:0;border-right:2px solid var(--c)}.nstrip .ns-pic img.prod{padding:6px}'
         '.nstrip .ns-txt{padding:8px 10px;gap:4px;justify-content:center;min-width:0}.nstrip .ns-head{font-family:var(--f-body);font-size:15px;line-height:1.25}'
         '.nstrip .ns-sum{font-size:13px;line-height:1.4;max-height:calc(1.4em * 3)}.nstrip .ns-sum::first-letter{font-size:19px}}'
-        '@media (max-width:560px){.nstrip .ns-tile:not(.open) .ns-sum{display:block}.nstrip .ns-tile .ns-go{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:10px 12px 11px;border-top:1px solid color-mix(in srgb,var(--c) 45%,transparent);font-family:var(--f-mono,monospace);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--c);text-decoration:none;text-align:center}.nstrip .ns-tile a.ns-link{padding-bottom:6px}.nstrip .ns-tile .ns-drop{bottom:40px}.nstrip .ns-tile.open .ns-sum{max-height:none;-webkit-mask-image:none;mask-image:none}.nstrip .ns-tile.open .ns-art{display:block;position:relative;color:#aeb4c8;font-size:13px;line-height:1.45;margin-top:4px;height:var(--rh,calc(1.45em * 4));overflow:hidden;-webkit-mask-image:linear-gradient(180deg,transparent,#000 1.1em,#000 calc(100% - 1.2em),transparent);mask-image:linear-gradient(180deg,transparent,#000 1.1em,#000 calc(100% - 1.2em),transparent)}.nstrip .ns-roll{display:block;animation:nsRoll var(--rd,20s) linear infinite}.nstrip .ns-roll>span{display:block;padding:.6em 0}@keyframes nsRoll{from{transform:translateY(0)}to{transform:translateY(-50%)}}@media (prefers-reduced-motion:reduce){.nstrip .ns-roll{animation:none}.nstrip .ns-roll>span+span{display:none}.nstrip .ns-tile.open .ns-art{height:auto;max-height:calc(1.45em * 8)}}}'
+        '@media (max-width:560px){.nstrip .ns-tile:not(.open) .ns-sum{display:block}.nstrip .ns-tile .ns-go{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:10px 12px 11px;border-top:1px solid color-mix(in srgb,var(--c) 45%,transparent);font-family:var(--f-mono,monospace);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--c);text-decoration:none;text-align:center}.nstrip .ns-tile a.ns-link{padding-bottom:6px}.nstrip .ns-tile .ns-drop{bottom:40px}.nstrip .ns-tile.open .ns-sum{max-height:none;-webkit-mask-image:none;mask-image:none}.nstrip .ns-tile.open .ns-art{display:block;position:relative;color:#aeb4c8;font-size:13px;line-height:1.45;margin-top:4px;height:var(--rh,calc(1.45em * 5.6));overflow:hidden;-webkit-mask-image:linear-gradient(180deg,transparent,#000 1.1em,#000 calc(100% - 1.2em),transparent);mask-image:linear-gradient(180deg,transparent,#000 1.1em,#000 calc(100% - 1.2em),transparent)}.nstrip .ns-roll{display:block;animation:nsRoll var(--rd,20s) linear infinite}.nstrip .ns-roll>span{display:block;padding:.6em 0}@keyframes nsRoll{from{transform:translateY(0)}to{transform:translateY(-50%)}}@media (prefers-reduced-motion:reduce){.nstrip .ns-roll{animation:none}.nstrip .ns-roll>span+span{display:none}.nstrip .ns-tile.open .ns-art{height:auto;max-height:calc(1.45em * 8)}}}'
         '</style><div class="ns-tophead"><h2 id="ns-h">Latest Headlines</h2><a class="ns-all" href="news.html">All headlines →</a></div>'
         f'<ul>{"".join(_ns)}</ul>' + _NSJS + '</section><!--/news-strip-->')
     _t = _ix.read_text()
