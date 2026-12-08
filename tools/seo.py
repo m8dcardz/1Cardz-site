@@ -22,13 +22,13 @@ SOCIAL = ['https://www.instagram.com/1cardzcom/', 'https://www.youtube.com/@1Car
 GAMES = 'Pokémon, Magic: The Gathering, One Piece, Yu-Gi-Oh!, Lorcana, Flesh and Blood and more'
 
 PAGES = {
-    'index.html': ('1Cardz.news: Daily TCG News for Pokémon, Magic, One Piece & More',
+    'index.html': ('1Cardz.news: Daily TCG News for Pokémon, Magic & More',
                    'Daily trading card game news from hosts Zia and Luna: Pokémon, Magic, One Piece, Lorcana, Yu-Gi-Oh! and more, plus market prices and a free newsletter.'),
     'news.html': ('TCG News Headlines Today | 1Cardz.news',
                   'The latest trading card game news, newest first: set releases, bans, auctions and events for Pokémon, Magic, One Piece, Lorcana, Yu-Gi-Oh! and more.'),
     'archive.html': ('TCG News Clips Library | Zia & Luna | 1Cardz.news',
                      'Every 1Cardz.news video clip from hosts Zia and Luna: short trading card game news for Pokémon, Magic, One Piece, Flesh and Blood and more.'),
-    'market.html': ('TCG Market Prices Today: Booster Boxes & Singles | 1Cardz.news',
+    'market.html': ('TCG Market Prices Today: Boxes & Singles | 1Cardz.news',
                     'Daily trading card game market prices for booster boxes and chase singles from the newest sets across seven games, with recent price changes.'),
     'newsletter.html': ('Free Weekly TCG Newsletter | 1Cardz.news',
                         "The week in trading card game news in one free email every Sunday: top stories, release dates and Market Watch picks. Read this week's issue."),

@@ -384,8 +384,8 @@ story_css = """<style>
 s_header = header.replace('<h1 class="foil">', '<div class="foil h1x">', 1)
 s_header = re.sub(r'(<div class="foil h1x">.*?)</h1>', r'\1</div>', s_header, count=1, flags=re.S)
 def seo_title(t):
-    """<title>: keep the brand suffix only when the whole thing fits Google's ~65 characters (audit, Nov 22)."""
-    return f'{t} | 1Cardz.news' if len(t) <= 50 else t
+    """<title>: keep the brand suffix only when the whole thing fits ~60 characters (OpenSEO audit, Dec 8)."""
+    return f'{t} | 1Cardz.news' if len(t) <= 46 else t
 
 def meta_desc(d, limit=160):
     """Meta description: at most ~160 characters, cut at a sentence end, else at a word, with an ellipsis."""
