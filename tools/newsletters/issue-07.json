@@ -1,0 +1,468 @@
+{
+ "no": "07",
+ "vol": 7,
+ "date": "Sunday, December 13, 2026",
+ "title": "Magic goes to a galaxy far, far away: the week in cards",
+ "intro": "One free email every Sunday with the week in cards. Here's the latest issue as a magazine: tap the cover to open it, and sign up free at the bottom of the page.",
+ "greeting": "Hey there,",
+ "opening": "Zia and Luna here with your Sunday shuffle. Magic is heading to a galaxy far, far away, the Pokémon card game got a movie trailer, and GameStop now sells more collectibles than anything else.",
+ "image": "img/clip99.jpg",
+ "image_alt": "Zia reports: Magic: The Gathering is getting Star Wars in 2027",
+ "cover_clip": "clip99",
+ "big_clip": "clip99",
+ "cover": {
+  "main": "Star Wars joins Magic",
+  "sub": "Multi-year deal,\nstarting in 2027",
+  "lines": [
+   [
+    "Movie time",
+    "Pokémon film",
+    "#7cf3ff"
+   ],
+   [
+    "GameStop",
+    "cards beat games",
+    "#ff9ad5"
+   ],
+   [
+    "Champion",
+    "Lorcana Worlds",
+    "#b8f36b"
+   ]
+  ],
+  "sub_color": "#ffd23f"
+ },
+ "pull": "Mimikyu just got a bigger screen than my binder.",
+ "cover_image": "img/nl-cover-vol07.jpg",
+ "stories": [
+  {
+   "clip": "clip99",
+   "when": "2026-12-09T08:00",
+   "game": "Magic",
+   "title": "Magic: The Gathering is getting Star Wars in 2027",
+   "summary": "Wizards of the Coast announced a multi-year Magic: The Gathering collaboration with Star Wars on December 8, 2026, coming to tabletop and MTG Arena from 2027.",
+   "source": "ICv2 (Wizards of the Coast)",
+   "host": "Zia",
+   "quip": "Zia already asked the arcade cabinets which color Chewbacca would be.",
+   "details": {
+    "facts": [
+     "Wizards of the Coast announced a multi-year collaboration with Lucasfilm on December 8, 2026, bringing Star Wars to Magic: The Gathering.",
+     "Star Wars comes to both the tabletop trading card game and MTG Arena, beginning in 2027.",
+     "It is part of Universes Beyond, Magic's line of crossovers with other franchises.",
+     "No set name or release date yet; Wizards says more details will be announced early next year.",
+     "The announcement comes as Star Wars prepares to celebrate its 50th anniversary in 2027."
+    ],
+    "why": "Star Wars joins The Lord of the Rings, Marvel and Star Trek as a Magic crossover, and a multi-year deal points to more than one set.",
+    "url": "https://icv2.com/articles/news/view/64057/can-two-star-wars-tcgs-coexist-wotc-will-release-magic-the-gathering-star-wars"
+   }
+  },
+  {
+   "clip": "clip100",
+   "when": "2026-12-09T20:00",
+   "game": "Pokémon",
+   "title": "Pokémon TCG movie 'Pokémon: Wild Card' gets new trailer",
+   "summary": "A new trailer for Pokémon: Wild Card, the Pokémon Trading Card Game movie, confirms it hits theaters in Japan in summer 2027, starring street player Mikiya and a Mimikyu card.",
+   "source": "PokéBeach",
+   "host": "Luna",
+   "quip": "Mimikyu just got a bigger screen than my binder.",
+   "details": {
+    "facts": [
+     "A new trailer and synopsis for Pokémon: Wild Card, the Pokémon Trading Card Game movie, were released on December 8, 2026.",
+     "The movie hits theaters in Japan in summer 2027; it was first revealed at the Pokémon World Championships in August.",
+     "Its hero, Mikiya, is a street-level Pokémon TCG player who travels across real-world Japan from Fukuoka to Kyoto and Tokyo.",
+     "His trump card is a brand-new Mimikyu with a Safeguard Ability, and an opponent plays a new Entei ex.",
+     "The story is set in the real world, not the Pokémon world; the Pokémon appear from his imagination as he plays."
+    ],
+    "why": "It's a feature film built entirely around the card game, and it shows brand-new cards that fans hope become real promos.",
+    "url": "https://www.pokebeach.com/2026/12/pokemon-wild-card-tcg-movie-to-release-in-summer-2027-new-trailer-released"
+   }
+  },
+  {
+   "clip": "clip101",
+   "when": "2026-12-10T08:00",
+   "game": "TCG",
+   "title": "Collectibles now over half of GameStop's sales",
+   "summary": "Collectibles, including TCGs and trading cards, made up 50.5% of GameStop's sales in the quarter ended October 31, 2026, up 47% from a year earlier.",
+   "source": "ICv2",
+   "host": "Zia",
+   "quip": "The game store is now a card store with some games in it.",
+   "details": {
+    "facts": [
+     "GameStop's latest quarterly report covers the quarter ended October 31, 2026 (ICv2, December 8).",
+     "Collectibles, a category that includes TCGs, trading cards, other games and action figures, grew 47% from a year earlier.",
+     "Collectibles were 50.5% of GameStop's total sales for the quarter, more than half.",
+     "Growth is slowing: 65% in the first fiscal quarter and 57% in the second, as each quarter compares against a stronger one a year before.",
+     "U.S. sales rose 3.7%; total sales fell after GameStop exited its European business."
+    ],
+    "why": "A chain built on video games now sells more collectibles than anything else, a sign of how big the card hobby has become at mass retail.",
+    "url": "https://icv2.com/articles/news/view/64059/collectibles-now-over-50-gamestop-sales"
+   }
+  },
+  {
+   "clip": "clip98",
+   "when": "2026-12-08T20:00",
+   "game": "Lorcana",
+   "title": "Jacob Frank wins Disney Lorcana's 2026 World Championship",
+   "summary": "Austria's Jacob Frank won the 2026 Disney Lorcana World Championship at Aulani, Hawaii (December 4-6), beating Poland's Wojciech Złomek with Amber/Emerald Songs Control.",
+   "source": "Disney Lorcana (official)",
+   "host": "Luna",
+   "quip": "Luna sang one song at her desk and called it a control deck.",
+   "details": {
+    "facts": [
+     "The 2026 Disney Lorcana Challenge World Championship ran December 4-6, 2026 at Aulani, A Disney Resort and Spa in Hawaii, with 38 invited players.",
+     "Players competed in three formats: Super Sealed, Core Constructed and Infinity Constructed.",
+     "Jacob Frank of Austria, who qualified by winning the Disney Lorcana Challenge Singapore in November 2025, faced Poland's Wojciech Złomek, the Europe Championship winner, in the Grand Finals.",
+     "Frank won the Super Sealed final 2-1 and the Core Constructed final 2-0 with an Amber/Emerald Songs Control deck.",
+     "Both finalists brought Emerald/Steel Midrange decks built around Diablo – Devoted Herald for Infinity Constructed."
+    ],
+    "why": "It crowns the season's top Disney Lorcana player, and the winning Songs Control list gives Core Constructed players a proven deck to study.",
+    "url": "https://disneylorcana.com/en/news/2026/12/recap-2026-disney-lorcana-tcg-world-championship/"
+   }
+  },
+  {
+   "clip": "clip97",
+   "when": "2026-12-08T08:00",
+   "game": "Magic",
+   "title": "Magic collector sets Guinness record: 159,156 Stone Rains",
+   "summary": "Dan Barnard of Green Bay set the Guinness World Record for the largest collection of a single Magic card: 159,156 copies of Stone Rain, verified December 6, 2026.",
+   "source": "ICv2",
+   "host": "Zia",
+   "quip": "Zia has started counting her own commons. She got to twelve.",
+   "details": {
+    "facts": [
+     "Dan Barnard of Green Bay, Wisconsin, set the Guinness World Record for the largest collection of a single type of Magic: The Gathering card.",
+     "The official count on Sunday, December 6, 2026, was 159,156 copies of Stone Rain.",
+     "About 15 volunteers counted at Frost Giant Games, Magic judges checked every card and a Guinness adjudicator ran spot checks.",
+     "Stone Rain, a red land destruction common, was first printed in Alpha; the count included different editions and languages.",
+     "The total is more than 20,000 copies above his 2024 count of 138,639."
+    ],
+    "why": "A single common card collected for about 30 years just put a Magic player into the Guinness World Records.",
+    "url": "https://icv2.com/articles/news/view/64045/magic-the-gathering-collector-sets-guinness-world-record-159-156-copies-single-card"
+   }
+  },
+  {
+   "clip": "clip106",
+   "when": "2026-12-12T20:00",
+   "game": "Riftbound",
+   "title": "Riftbound's first Legacy cards seen at Convergence Fest",
+   "summary": "Riftbound's first Legacy cards, including a new Lux Legend, were reportedly shown in Las Vegas on December 11; the set releases January 29, 2027.",
+   "source": "Riftbound Zone (reported); Riot Games",
+   "host": "Luna",
+   "quip": "Lux showed up with her rules text taped over. Very mysterious, very Demacian.",
+   "details": {
+    "facts": [
+     "Two Legacy cards went on display at Convergence Fest in Las Vegas on December 11, 2026, with their rules text taped over (reported).",
+     "The cards shown were Lux, Light of Demacia, a new Lux Legend, and the spell Journey to the Freljord (reported).",
+     "Riot's Legacy stage reveal is scheduled for Sunday, December 13, between the North America Regional Championship semifinals and final.",
+     "Legacy (Set 6) has 239 cards, 93 of them Showcase, with Pre-Rift events January 22-28 and release on January 29, 2027 (Riot Games).",
+     "Starting with Legacy, one Common in every booster is replaced by a slot for a Legend or a battlefield."
+    ],
+    "why": "It's the first look at Riftbound's first set of 2027 and the first set Riot designed for draft.",
+    "url": "https://riftbound.org/previews/lgc-legacy"
+   }
+  },
+  {
+   "clip": "clip105",
+   "when": "2026-12-12T08:00",
+   "game": "One Piece",
+   "title": "One Piece starter decks ST-37 and ST-38 land Dec 18",
+   "summary": "Bandai posted the full card lists for One Piece Card Game starter decks ST-37 (Luffy, Alabasta) and ST-38 (Baroque Works) on December 11; both release December 18, 2026.",
+   "source": "One Piece Card Game (official)",
+   "host": "Zia",
+   "quip": "Crocodile finally gets a deck that matches his evil schemes.",
+   "details": {
+    "facts": [
+     "Bandai posted the full card lists for STARTER DECK -The Desert Princess and the Pirates- [ST-37] and STARTER DECK -Baroque Works- [ST-38] on December 11, 2026.",
+     "Both starter decks release December 18, 2026; their cards are tournament legal 7 days after release.",
+     "ST-37 is Red/Blue, led by a Monkey.D.Luffy Leader based on the cover of ONE PIECE Volume 22 that only allows Alabasta type cards.",
+     "ST-38 is Blue/Black, led by Mr.0 (Crocodile) from the Volume 21 cover, and rewards K.O.ing your own Baroque Works Characters.",
+     "Each deck has a 51-card constructed deck, 10 DON!! cards and a 3-card bonus pack; the ST-37 & ST-38 Release Event runs December 18, 2026 to January 10, 2027."
+    ],
+    "why": "Two ready-to-play Alabasta arc decks give new players an easy way into the game, with a starter-deck-only store event to match.",
+    "url": "https://en.onepiece-cardgame.com/products/st37.html"
+   }
+  },
+  {
+   "clip": "clip96",
+   "when": "2026-12-07T20:00",
+   "game": "Riftbound",
+   "title": "Riftbound's first Korea Major goes to Park Chan's Annie",
+   "summary": "Park Chan's Annie deck won the first Riftbound Korea Major in Seoul (December 5-6, 2026), topping 518 players and beating Kai'Sa 2-1 in the final.",
+   "source": "Inven Global (Riot Games)",
+   "host": "Luna",
+   "quip": "Luna has been practising her Annie impression ever since.",
+   "details": {
+    "facts": [
+     "Riot Games held the first Riftbound Korea Major on December 5-6, 2026 at the aT Center in Seoul; 518 players entered the main event.",
+     "Players used custom-constructed decks from the game's first set, Origins.",
+     "Park Chan (\"Norancoconut\") won on Annie, beating Choi Chung-ho's Kai'Sa 2-1 in the final.",
+     "The champion also received a Miss Fortune, Pirate Champion promo card.",
+     "The Top 8 had five Kai'Sa decks, two Annie decks and one Master Yi deck."
+    ],
+    "why": "It's the first top-tier Riftbound event in Korea, only months after the game launched there, and Annie beat a Kai'Sa-heavy field.",
+    "url": "https://www.invenglobal.com/articles/29649/park-chan-wins-inaugural-riftbound-korea-major"
+   }
+  },
+  {
+   "clip": "clip103",
+   "when": "2026-12-11T08:00",
+   "game": "Pokémon",
+   "title": "Pokémon TCG Pocket reveals Mega Victreebel ex promo",
+   "summary": "Pokémon TCG Pocket's Promo Pack C Series Vol. 2, featuring Mega Victreebel ex, arrives in an event from December 31, 2026, and promo packs get easier to earn.",
+   "source": "Pokémon TCG Pocket (official)",
+   "host": "Zia",
+   "quip": "Victreebel's mouth is open, and so is the promo pack faucet.",
+   "details": {
+    "facts": [
+     "The official Pokémon TCG Pocket account revealed Promo Pack C Series Vol. 2 in a teaser video on December 10, 2026.",
+     "Mega Victreebel ex is the featured card; the promo pack event is playable from December 31, 2026.",
+     "From this event on, a promo pack is guaranteed for every win in Limited battles and Random Battle (Expert).",
+     "One daily mission changes from \"Wonder pick 1 time\" to \"Log in\", and rental decks come to Limited Battle Events.",
+     "A \"Noxious Nightmare?!\" cover binder, named after Mega Victreebel ex's attack, is a Limited Battle reward."
+    ],
+    "why": "Pocket players can collect the new promo cards far more easily, just by winning matches and logging in.",
+    "url": "https://www.pokemon-zone.com/articles/pokemon-tcg-pocket-december-10-teaser/"
+   }
+  },
+  {
+   "clip": "clip104",
+   "when": "2026-12-11T20:00",
+   "game": "Digimon",
+   "title": "Digimon Card Game's Ignition of X [BT-27] is out now",
+   "summary": "Bandai's Digimon Card Game booster set Ignition of X [BT-27] releases December 11, 2026, with X Antibody Royal Knights and King Drasil's first card.",
+   "source": "Digimon Card Game (official)",
+   "host": "Luna",
+   "quip": "The Royal Knights got an antibody, and it's the fun kind.",
+   "details": {
+    "facts": [
+     "Digimon Card Game Ignition of X [BT-27] releases December 11, 2026, after pre-release events from December 4.",
+     "The Royal Knights awaken to the power of X Antibody, and King Drasil from Digimon Story Time Stranger gets its first card (BT27-104).",
+     "The set has 108 card types; each booster pack holds 12 cards and each box holds 24 packs.",
+     "Every box includes one alternate-art card.",
+     "New DUAL cards such as Alphamon: Ouryuken (BT27-103) work as a Digimon on one side and an Option on the other."
+    ],
+    "why": "Royal Knights and Chronicle decks get a new engine, and the starter decks ST-25 and ST-26 get support cards in the same set.",
+    "url": "https://world.digimoncard.com/products/pack/ver27/"
+   }
+  },
+  {
+   "clip": "clip95",
+   "when": "2026-12-07T08:00",
+   "game": "Pokémon",
+   "title": "Pokémon China's Mega era set adds a Mega Mawile ex SIR",
+   "summary": "PokéBeach reports Soaring Above the Rest, starring Mega Dragonite ex, opens the Pokémon TCG Mega era in mainland China on January 15, 2027, with an exclusive Mega Mawile ex SIR.",
+   "source": "PokéBeach",
+   "host": "Zia",
+   "quip": "Zia checked her passport. Twice.",
+   "details": {
+    "facts": [
+     "PokéBeach reported on December 6, 2026 that Soaring Above the Rest, starring Mega Dragonite ex, kicks off the MEGA era in mainland China on January 15, 2027 (reported).",
+     "The set combines a selection of cards from Japan's Mega Brave and Mega Symphonia, Inferno X and MEGA Dream ex.",
+     "Booster packs come in the usual 5-card and 20-card configurations.",
+     "It introduces an exclusive Mega Mawile ex special illustration rare by UKUMO uiti, an SIR Mawile did not get in its original release.",
+     "Mainland China's cards are printed in Simplified Chinese; Taiwan and Hong Kong receive Traditional Chinese cards."
+    ],
+    "why": "Mawile fans get a special illustration rare that, for now, only China's set has.",
+    "url": "https://www.pokebeach.com/2026/12/china-enters-the-mega-era-with-soaring-above-the-rest-set-featuring-exclusive-mega-mawile-ex"
+   }
+  },
+  {
+   "clip": "clip102",
+   "when": "2026-12-10T20:00",
+   "game": "CookieRun",
+   "title": "CookieRun: Braverse TCG's Blooming Destiny lands April 16",
+   "summary": "Devsisters' CookieRun: Braverse TCG booster set Blooming Destiny reaches retail April 16, 2027, with Pure Vanilla Cookie, White Lily Cookie and 34 Hidden cards.",
+   "source": "ICv2",
+   "host": "Luna",
+   "quip": "Fresh from the oven, with 34 Hidden cards baked in.",
+   "details": {
+    "facts": [
+     "Devsisters Corp. will release Blooming Destiny, a new CookieRun: Braverse TCG booster set, into retail on April 16, 2027 (ICv2, December 9, 2026).",
+     "The set has 110 cards plus 34 Hidden cards.",
+     "Hero Cookies include Pure Vanilla Cookie and White Lily Cookie; Doughael and the Avatar of Destiny are the villains.",
+     "Rarities: 8 ultra rares, 12 super rares, 15 rares, 33 uncommons and 42 commons.",
+     "Each pack holds 9 cards, with 28 packs in a display box."
+    ],
+    "why": "A fan-favorite Cookie pairing and two new villains give Braverse players fresh decks to build next spring.",
+    "url": "https://icv2.com/articles/news/view/64068/new-cookierun-tcg-set-blooming-destiny-slated-next-spring"
+   }
+  }
+ ],
+ "radar": [
+  [
+   "Dec 31, 2026",
+   "Pokémon TCG Pocket: Promo Pack C Series Vol. 2 event (Mega Victreebel ex)"
+  ],
+  [
+   "Jan 7, 2027",
+   "Bandai (One Piece, Gundam, DBS): Bandai Card Games Fest 26-27 Orlando (to Jan 10)"
+  ],
+  [
+   "Jan 8, 2027",
+   "Magic: Magic Spotlight: Star Trek, Minneapolis and Lille (to Jan 10)"
+  ],
+  [
+   "Jan 8, 2027",
+   "Magic: Love Your Local Game Store Sol Ring promo, remaining regions"
+  ],
+  [
+   "Jan 9, 2027",
+   "Dragon Ball Super Fusion World: Championship 26-27 Finals, North America (Orlando; other regions Jan 16)"
+  ],
+  [
+   "Jan 15, 2027",
+   "Pokémon: Soaring Above the Rest, Mega era opens in mainland China (Mega Mawile ex SIR) (reported)"
+  ],
+  [
+   "Jan 15, 2027",
+   "Pokémon: Valentine's Box"
+  ],
+  [
+   "Jan 15, 2027",
+   "Lorcana: Disney Lorcana at EPCOT Festival of the Arts (to Mar 1; Figment glimmer)"
+  ]
+ ],
+ "sections": [
+  {
+   "h": "The big one",
+   "p": [
+    [
+     "Magic: The Gathering is getting Star Wars in 2027.",
+     "Wizards of the Coast announced a multi-year Magic: The Gathering collaboration with Star Wars on December 8, 2026, coming to tabletop and MTG Arena from 2027.",
+     "ICv2 (Wizards of the Coast)"
+    ]
+   ]
+  },
+  {
+   "h": "Top stories this week",
+   "li": [
+    [
+     "Pokémon: Pokémon TCG movie 'Pokémon: Wild Card' gets new trailer.",
+     "A new trailer for Pokémon: Wild Card, the Pokémon Trading Card Game movie, confirms it hits theaters in Japan in summer 2027, starring street player Mikiya and a Mimikyu card.",
+     "PokéBeach"
+    ],
+    [
+     "TCG: Collectibles now over half of GameStop's sales.",
+     "Collectibles, including TCGs and trading cards, made up 50.5% of GameStop's sales in the quarter ended October 31, 2026, up 47% from a year earlier.",
+     "ICv2"
+    ],
+    [
+     "Lorcana: Jacob Frank wins Disney Lorcana's 2026 World Championship.",
+     "Austria's Jacob Frank won the 2026 Disney Lorcana World Championship at Aulani, Hawaii (December 4-6), beating Poland's Wojciech Złomek with Amber/Emerald Songs Control.",
+     "Disney Lorcana (official)"
+    ],
+    [
+     "Magic: Magic collector sets Guinness record: 159,156 Stone Rains.",
+     "Dan Barnard of Green Bay set the Guinness World Record for the largest collection of a single Magic card: 159,156 copies of Stone Rain, verified December 6, 2026.",
+     "ICv2"
+    ],
+    [
+     "Riftbound: Riftbound's first Legacy cards seen at Convergence Fest.",
+     "Riftbound's first Legacy cards, including a new Lux Legend, were reportedly shown in Las Vegas on December 11; the set releases January 29, 2027.",
+     "Riftbound Zone (reported); Riot Games"
+    ],
+    [
+     "One Piece: One Piece starter decks ST-37 and ST-38 land Dec 18.",
+     "Bandai posted the full card lists for One Piece Card Game starter decks ST-37 (Luffy, Alabasta) and ST-38 (Baroque Works) on December 11; both release December 18, 2026.",
+     "One Piece Card Game (official)"
+    ],
+    [
+     "Riftbound: Riftbound's first Korea Major goes to Park Chan's Annie.",
+     "Park Chan's Annie deck won the first Riftbound Korea Major in Seoul (December 5-6, 2026), topping 518 players and beating Kai'Sa 2-1 in the final.",
+     "Inven Global (Riot Games)"
+    ],
+    [
+     "Pokémon: Pokémon TCG Pocket reveals Mega Victreebel ex promo.",
+     "Pokémon TCG Pocket's Promo Pack C Series Vol. 2, featuring Mega Victreebel ex, arrives in an event from December 31, 2026, and promo packs get easier to earn.",
+     "Pokémon TCG Pocket (official)"
+    ],
+    [
+     "Digimon: Digimon Card Game's Ignition of X [BT-27] is out now.",
+     "Bandai's Digimon Card Game booster set Ignition of X [BT-27] releases December 11, 2026, with X Antibody Royal Knights and King Drasil's first card.",
+     "Digimon Card Game (official)"
+    ],
+    [
+     "Pokémon: Pokémon China's Mega era set adds a Mega Mawile ex SIR.",
+     "PokéBeach reports Soaring Above the Rest, starring Mega Dragonite ex, opens the Pokémon TCG Mega era in mainland China on January 15, 2027, with an exclusive Mega Mawile ex SIR.",
+     "PokéBeach"
+    ],
+    [
+     "CookieRun: CookieRun: Braverse TCG's Blooming Destiny lands April 16.",
+     "Devsisters' CookieRun: Braverse TCG booster set Blooming Destiny reaches retail April 16, 2027, with Pure Vanilla Cookie, White Lily Cookie and 34 Hidden cards.",
+     "ICv2"
+    ]
+   ],
+   "clips": [
+    "clip100",
+    "clip101",
+    "clip98",
+    "clip97",
+    "clip106",
+    "clip105",
+    "clip96",
+    "clip103",
+    "clip104",
+    "clip95",
+    "clip102"
+   ]
+  },
+  {
+   "h": "Coming up this week",
+   "li": [
+    [
+     "Now to Dec 15",
+     "Riftbound: Convergence Fest store events with the Ionic Spark battlefield promo",
+     "Confirmed"
+    ],
+    [
+     "Now to Dec 13",
+     "Riftbound: Convergence Fest + North America Regional Championship, Las Vegas",
+     "Confirmed"
+    ],
+    [
+     "Now to Dec 13",
+     "Cyberpunk TCG: Edgerunner Open Regional, Chicago",
+     "Confirmed"
+    ],
+    [
+     "Sun, Dec 13",
+     "Riftbound: Legacy previews at Convergence Fest (to Dec 15)",
+     "Reported"
+    ],
+    [
+     "Wed, Dec 16",
+     "Pokémon TCG Pocket: Legend of the Silver Ocean (Lugia ex)",
+     "Reported"
+    ],
+    [
+     "Fri, Dec 18",
+     "Dragon Ball Super Fusion World: FB12 Reach the God (English; five new Leaders)",
+     "Confirmed"
+    ],
+    [
+     "Fri, Dec 18",
+     "One Piece: Starter decks ST-37 (Luffy, Alabasta) and ST-38 (Baroque Works)",
+     "Confirmed"
+    ],
+    [
+     "Fri, Dec 18",
+     "Panini (GTA VI): Grand Theft Auto VI Trading Card set",
+     "Confirmed"
+    ],
+    [
+     "Fri, Dec 18",
+     "Palworld: Eternal Ascent trial decks (Red-Green, Blue-Purple)",
+     "Expected"
+    ]
+   ]
+  }
+ ],
+ "signoff": [
+  "Shuffle up,",
+  "Zia & Luna"
+ ],
+ "vol_pos": {
+  "top": 34,
+  "right": 3
+ }
+}
