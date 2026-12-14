@@ -115,5 +115,18 @@
   "source": "Official Pokémon TCG rulebook and Play! Pokémon rules; Pokémon TCG API card scans; Pokémon community site; Bulbapedia, Wargamer. Checked Dec 8, 2026.",
   "image": "img/guide-how-to-play-pokemon-tcg.png",
   "seo_title": "How to Play Pokémon TCG: Rules for Beginners"
+ },
+ {
+  "slug": "guide-mtg-ban-announcement.html",
+  "fragment": "guide-mtg-ban-announcement.frag.html",
+  "title": "MTG Ban Announcement: Latest Bans, Next Date and Every Banned Card by Format",
+  "summary": "Every Magic: The Gathering banned and restricted announcement of 2026, the latest November 30 changes, the next dates including the December 14 Commander update, and the full banned list for Standard, Pioneer, Modern, Pauper, Vintage and Commander.",
+  "description": "The latest MTG ban announcement, when the next one is, every 2026 banned and restricted change and the full banned list by format. Updated Dec 14, 2026.",
+  "game": "Magic",
+  "published": "2026-12-14T15:36",
+  "updated": "2026-12-14T15:36",
+  "source": "Wizards of the Coast banned and restricted announcements (Feb 9 to Nov 30, 2026), Commander announcement Feb 9, 2026, official banned and restricted list and Nauctis product page; Scryfall card scans; MTG Rocks, TheGamer, SavePoint. Checked Dec 14, 2026.",
+  "image": "img/guide-mtg-ban-announcement.png",
+  "seo_title": "MTG Ban Announcement: Latest Bans & Next Date"
  }
 ]
