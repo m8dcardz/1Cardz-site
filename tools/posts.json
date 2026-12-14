@@ -1380,6 +1380,19 @@
   "source": "Confirmed",
   "quip": "Lugia's back, and this time it brought the whole ocean.",
   "media": "https://d2zf8b1xpl1udp.cloudfront.net/lk521eagfjq4rg1qzkmf1wacep4q.mp4",
-  "post_id": 1323932
+  "post_id": 1323932,
+  "yt": "4joaZp6Hl4g"
+ },
+ {
+  "clip": "clip110",
+  "title": "Vegas Champion",
+  "game": "Riftbound",
+  "host": "Luna",
+  "when": "2026-12-14T20:00",
+  "blurb": "A Turtle won Riftbound's Las Vegas Regional Championship on Kennen, taking every playoff series 2-1 from the fifth seed.",
+  "source": "Reported",
+  "quip": "Fifth seed, three 2-1 wins, one very happy Kennen.",
+  "media": "https://d2zf8b1xpl1udp.cloudfront.net/vr6fvz0n8ss8ymdcnb76lsbfta66.mp4",
+  "post_id": 1326180
  }
 ]
