@@ -23,17 +23,19 @@
     "Arena to the Pro Tour",
     "New Magic qualifiers",
     "#ff9ad5"
-   ],
+   ]
+  ],
+  "sub_color": "#ffd23f",
+  "lines_right": [
    [
     "Lugia's ocean is live",
     "in Pokémon Pocket",
     "#b8f36b"
    ]
-  ],
-  "sub_color": "#ffd23f"
+  ]
  },
  "pull": "Turns out all that glitters does not stay gold.",
- "cover_image": "img/nl-cover-vol08.jpg",
+ "cover_image": "img/nl-cover-vol08-duo.jpg",
  "stories": [
   {
    "clip": "clip111",
@@ -448,10 +450,14 @@
   "Zia & Luna"
  ],
  "vol_pos": {
-  "top": 54,
+  "top": 58,
   "right": 4
  },
  "side_pos": {
-  "top": 46
+  "top": 64
+ },
+ "side_r_pos": {
+  "top": 68,
+  "right": 4
  }
 }

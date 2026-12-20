@@ -216,7 +216,11 @@ def render(iss, root):
     vol_style = (f' style="top:{vp.get("top", 55)}cqw;right:{vp.get("right", 4)}cqw"' if isinstance(vp, dict)
                  else (lambda c: f' style="{c}"' if c else '')(_vol_pos(root, cover_img, iss.get('vol', 1)) if cover_img else ''))
     sp = iss.get('side_pos')
-    side_style = f' style="top:{sp.get("top")}cqw"' if isinstance(sp, dict) and sp.get('top') is not None else ''
+    side_style = (f' style="top:{sp.get("top")}cqw' + (f';gap:{sp.get("gap")}cqw' if sp.get('gap') is not None else '') + '"') if isinstance(sp, dict) and sp.get('top') is not None else ''
+    # optional cover lines on the right, under Vol. (user, Dec 20, 2026): cover.lines_right [[title, sub, "#hex"]], placed with side_r_pos {"top": cqw}
+    _rp = iss.get('side_r_pos') if isinstance(iss.get('side_r_pos'), dict) else {}
+    _rl = ''.join(f'<div><b>{e(l[0])}</b><span{(lambda c: f' style="color:{e(c)}"' if c else '')(l[2] if len(l) > 2 else "")}>{e(l[1])}</span></div>' for l in cv.get('lines_right', [])[:2])
+    rlines = (f'\n  <div class="side three side-r" style="left:auto;right:{_rp.get("right", 4)}cqw;top:{_rp.get("top", 66)}cqw;text-align:right;align-items:flex-end">{_rl}</div>') if _rl else ''
     # optional colour per cover-line subheading: lines [[title, sub, "#hex"]..] and cover.sub_color (Nov 29, 2026)
     _col = lambda c: f' style="color:{e(c)}"' if c else ''
     lines = ''.join(f'<div><b>{e(l[0])}</b><span{_col(l[2] if len(l) > 2 else "")}>{e(l[1])}</span></div>' for l in cv.get('lines', [])[:3])
@@ -226,7 +230,7 @@ def render(iss, root):
   <div class="wm">Weekly Magazine</div></div>
   <div class="vol"{vol_style}>Vol.{e(str(iss.get('vol', 1)))}</div>
   <div class="tag">Issue {e(no)} · {e(short)}</div>
-  <div class="side{' three' if len(cv.get('lines', [])) > 2 else ''}"{side_style}>{lines}</div>
+  <div class="side{' three' if len(cv.get('lines', [])) + len(cv.get('lines_right', [])) > 2 else ''}"{side_style}>{lines}</div>{rlines}
   <div class="big"><b>{e(cv.get('main') or iss.get('title'))}</b><span{_col(cv.get('sub_color', ''))}>{e(cv.get('sub', '')).replace(chr(10), '<br>')}</span></div>
   <div class="bar"><i></i>1CZ-{e(no)}</div>
 </div>'''
