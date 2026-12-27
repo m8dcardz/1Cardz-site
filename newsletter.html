@@ -1197,6 +1197,7 @@ html body>header .cover :is(h1,.h1x) br{display:none}
 .mz-back .sign{font-family:"Playfair Display",Georgia,serif;font-weight:900;font-size:6cqw;line-height:1.05;margin:2cqw 0}
 .mz-back .small{font-size:2.5cqw;opacity:.85}.mz-back .folio{color:#9fb3ff}
 /* layout v2 (Nov 16): story photo pages, text in the clear space beside the reporter */
+#mzBook.two:not(.mini)>.mz-page{cursor:pointer}#mzBook.two:not(.mini)>.mz-page:first-child{cursor:w-resize}#mzBook.two:not(.mini)>.mz-page:last-child{cursor:e-resize}#mzBook.two:not(.mini) a{cursor:pointer}
 .mz-photo{padding:0;color:#fff;background:#120e1f}
 .mz-photo .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .mz-photo .shade{position:absolute;inset:0;z-index:1}
@@ -1738,6 +1739,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       const rd=pg.querySelector('.radar');if(rd&&!rd.children.length){rd.previousElementSibling.remove();rd.remove()}});
     if(c.cov){const el=book.querySelector('.mz-cover');if(el)el.addEventListener('click',()=>go(1))}}
   function go(d){if(zoom!==null){zoom+=d>0?1:-1;if(zoom>1){idx++;zoom=0}else if(zoom<0){idx--;zoom=1}}else idx+=d>0?1:-1;view()}
+  /* computers (Dec 27, 2026): click the right page to turn forward, the left page to go back; links still open */
+  book.addEventListener('click',e=>{if(!two()||!book.contains(e.target))return;const c=views()[idx];if(c.cov||e.target.closest('a,button,input,label'))return;const pg=e.target.closest('.mz-page');if(!pg)return;if(c.n===2)go([...book.children].indexOf(pg)===0?-1:1);else go(idx===views().length-1?-1:1)});
   book.addEventListener('click',e=>{if(two())return;const c=views()[idx];const pg=e.target.closest('.mz-page');if(!pg||c.cov||c.n!==2)return;
     if(zoom===null){e.preventDefault();zoom=[...book.children].indexOf(pg);if(zoom<0)zoom=null;view();book.scrollIntoView({block:'nearest'})}
     else if(!e.target.closest('a')){zoom=null;view()}});
