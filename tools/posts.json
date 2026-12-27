@@ -1731,6 +1731,19 @@
   "source": "Confirmed",
   "quip": "Show up, shuffle up, leave with foil.",
   "media": "https://d2zf8b1xpl1udp.cloudfront.net/q9atzcy0cc967c00lwwq4xatuk22.mp4",
-  "post_id": 1401011
+  "post_id": 1401011,
+  "yt": "9V8eR0oxEyc"
+ },
+ {
+  "clip": "clip137",
+  "title": "Pick-Two Cube",
+  "game": "Magic",
+  "host": "Zia",
+  "when": "2026-12-28T08:00",
+  "blurb": "MTG Arena's Arena Powered Cube goes Pick-Two from January 1 to 4, 2027, and a perfect 4-0 run earns two Cube Prize Packs.",
+  "source": "Confirmed",
+  "quip": "Two picks, zero chill: Black Lotus never felt so greedy.",
+  "media": "https://d2zf8b1xpl1udp.cloudfront.net/j48e88vulqy8ob1of5j39g2dpjdp.mp4",
+  "post_id": 1405639
  }
 ]
