@@ -53,7 +53,8 @@ def _photo(root, clip):
         cache = {}
     out = root / 'img' / f'nl-p-{clip}.jpg'
     if out.exists() and clip in cache:
-        return 'img/' + out.name + _ver(out), cache[clip].get('side', 'r'), cache[clip].get('face')
+        c = cache[clip]
+        return 'img/' + out.name + _ver(out), c.get('side', 'r'), ({'outline': c['outline']} if c.get('outline') else c.get('face'))
     src = root / 'img' / f'{clip}.mp4'
     best = None
     if src.exists() and shutil.which('ffmpeg'):
@@ -109,6 +110,22 @@ def _wrap(side, face):
     """A float whose curved edge follows the reporter's outline (head, neck, shoulders), so the story text
     wraps around her (Nov 16). face = [x, y, w, h] as fractions of the photo; the text box is the page minus
     5.5% top/9% bottom/5.5% sides, so photo fractions are mapped into it."""
+    T, B, S = 4.5 / 133.3, 9 / 133.3, 0.055      # text box inset as fractions of the page (top, bottom, side)
+    if isinstance(face, dict) and face.get('outline'):
+        # traced outline (Dec 27, 2026): [[x, y], ...] photo fractions, top to bottom, of the person's edge
+        # nearest the text, so the text follows her real silhouette (head, hair, shoulders, arm)
+        pts = []
+        for x, y in face['outline']:
+            y = (min(max(y, 0), 1) - T) / (1 - T - B)
+            x = (x - S) / (1 - 2 * S)
+            x = min(max(x, 0.30), 0.62) if side == 'l' else min(max(x, 0.38), 0.70)   # text 30-62% of the box wide
+            pts.append((x, min(max(y, 0), 1)))
+        pts[0] = (pts[0][0], 0); pts[-1] = (pts[-1][0], 1)
+        if side == 'r':
+            poly = ['0% 0%'] + [f'{x * 100:.1f}% {y * 100:.1f}%' for x, y in pts] + ['0% 100%']
+            return f'<i class="wrap" style="float:left;shape-outside:polygon({",".join(poly)})"></i>'
+        poly = ['100% 0%'] + [f'{x * 100:.1f}% {y * 100:.1f}%' for x, y in pts] + ['100% 100%']
+        return f'<i class="wrap" style="float:right;shape-outside:polygon({",".join(poly)})"></i>'
     px, py, fw, fh = face if face else ([0.3, 0.3, 0.2, 0.15] if side == 'r' else [0.7, 0.3, 0.2, 0.15])
     pad = 0.035
     # outline offsets from the face centre, as (y in face heights, x in face widths), top to bottom
@@ -585,7 +602,7 @@ JS = r'''<script id="mz-js">
     prev.disabled=idx===0&&!z;next.disabled=idx===v.length-1&&!z;
     /* story photo pages (Nov 16): if the text doesn't fit, drop facts from the end, then "why it matters", then the summary's tail */
     book.querySelectorAll('.mz-photo .mzt').forEach(t=>{const f=[...t.querySelectorAll('.facts li')];while(t.scrollHeight>t.clientHeight+1&&f.length)f.pop().remove();
-      const fl=t.querySelector('.facts');if(fl&&!fl.children.length)fl.remove();const w=t.querySelector('.why,.quip');if(t.scrollHeight>t.clientHeight+1&&w)w.remove()});
+      const fl=t.querySelector('.facts');if(fl&&!fl.children.length)fl.remove();for(const w of [t.querySelector('.quip'),t.querySelector('.why')])if(w&&t.scrollHeight>t.clientHeight+1)w.remove()});
     book.querySelectorAll('.mz-detail,.mz-story').forEach(pg=>{const f=[...pg.querySelectorAll('.dets li')];const w=pg.querySelector('.watch'),p=pg.querySelector('.pull');
       const fits=()=>pg.scrollHeight<=pg.clientHeight+1;if(!fits()&&w)w.remove();if(!fits()&&p){p.remove();if(w){pg.querySelector('.folio').before(w);if(!fits())w.remove()}}while(!fits()&&f.length>2)f.pop().remove()});
     /* the week ahead page: drop "Further ahead" rows from the end until it fits (Nov 16) */
