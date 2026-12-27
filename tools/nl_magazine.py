@@ -118,7 +118,7 @@ def _wrap(side, face):
         for x, y in face['outline']:
             y = (min(max(y, 0), 1) - T) / (1 - T - B)
             x = (x - S) / (1 - 2 * S)
-            x = min(max(x, 0.30), 0.62) if side == 'l' else min(max(x, 0.38), 0.70)   # text 30-62% of the box wide
+            x = min(max(x, 0.38), 0.62)   # text 38-62% of the box wide (38% = the old wrap's minimum)
             pts.append((x, min(max(y, 0), 1)))
         pts[0] = (pts[0][0], 0); pts[-1] = (pts[-1][0], 1)
         if side == 'r':
