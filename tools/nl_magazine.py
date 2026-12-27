@@ -345,7 +345,7 @@ def render(iss, root):
 
     sign = '<br>'.join(e(x) for x in iss.get('signoff', [])[:2]) or 'Shuffle up,<br>Zia &amp; Luna'
     back_html = f"""<div class="mz-page mz-back"><p class="kick">See you next Sunday</p><h3>Never miss an issue</h3>
-<p>One free email every Sunday with the week in cards and what's coming up. New clips every day at 11 AM (Zia) and 11 PM (Luna).</p>
+<p>One free email every Sunday with the week in cards and what's coming up. New clips every day at 8 AM (Zia) and 8 PM (Luna).</p>
 <div class="links"><a href="archive.html">Watch the clips</a><a href="news.html">All headlines</a></div>
 <div class="sign">{sign}</div><p class="small">1Cardz.news · Instagram @1cardzcom · YouTube @1Cardzcom · TikTok @1cardz.com</p></div>"""
 

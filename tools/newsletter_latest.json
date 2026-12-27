@@ -1,296 +1,292 @@
 {
- "no": "08",
- "vol": 8,
- "date": "Sunday, December 20, 2026",
- "title": "Griselbrand walks free: the week in cards",
+ "no": "09",
+ "vol": 9,
+ "date": "Sunday, December 27, 2026",
+ "title": "Believe it, Naruto has a date: the week in cards",
  "intro": "One free email every Sunday with the week in cards. Here's the latest issue as a magazine: tap the cover to open it, and sign up free at the bottom of the page.",
  "greeting": "Hey there,",
- "opening": "Zia and Luna here with your Sunday shuffle. Griselbrand and Sylvan Primordial are back in Commander, Beckett stopped grading Pokémon's gold Mega Hyper Rares, and MTG Arena players got a brand-new road to the Pro Tour.",
- "image": "img/clip111.jpg",
- "image_alt": "Zia reports: Magic's Commander unbans Griselbrand and Sylvan Primordial",
- "cover_clip": "clip111",
- "big_clip": "clip111",
+ "opening": "Zia here: Naruto finally has a worldwide launch date, and Yu-Gi-Oh! just forbade one of its most famous hand traps. Luna here: grab a hot drink, because the new year is already stacked with tournaments, tins and starter decks.",
+ "image": "img/clip121.jpg",
+ "image_alt": "Zia reports: Naruto Card Game launches worldwide June 25, 2027",
+ "cover_clip": "clip121",
+ "big_clip": "clip121",
  "cover": {
-  "main": "Griselbrand is back",
-  "sub": "Unbanned in Commander,\nwith Sylvan Primordial",
+  "main": "Naruto goes worldwide",
+  "sub": "Card game launches\non June 25, 2027",
   "lines": [
    [
-    "Gold cards lose grades",
-    "Pokémon Mega rares",
+    "Droll gets dropped",
+    "Yu-Gi-Oh! ban list",
     "#7cf3ff"
    ],
    [
-    "Arena to the Pro Tour",
-    "New Magic qualifiers",
+    "Shorter wins Tampa",
+    "in Disney Lorcana",
     "#ff9ad5"
-   ]
-  ],
-  "sub_color": "#ffd23f",
-  "lines_right": [
+   ],
    [
-    "Lugia's ocean is live",
-    "in Pokémon Pocket",
+    "DON!! goes global",
+    "One Piece world tour",
     "#b8f36b"
    ]
-  ]
+  ],
+  "sub_color": "#ffd23f"
  },
- "pull": "Turns out all that glitters does not stay gold.",
- "cover_image": "img/nl-cover-vol08-duo.jpg",
+ "pull": "Droll packed its bags. Cyber-Stein unpacked his.",
+ "cover_image": "img/nl-cover-vol09.jpg",
  "stories": [
   {
-   "clip": "clip111",
-   "when": "2026-12-15T08:00",
-   "game": "Magic",
-   "title": "Magic's Commander unbans Griselbrand and Sylvan Primordial",
-   "summary": "Wizards unbanned Griselbrand and Sylvan Primordial in Commander, effective December 14, 2026; both cards join the Game Changers list.",
-   "source": "Magic: The Gathering (official)",
+   "clip": "clip121",
+   "when": "2026-12-20T08:00",
+   "game": "TCG",
+   "title": "Naruto Card Game launches worldwide June 25, 2027",
+   "summary": "Bandai's Naruto Card Game launches worldwide June 25, 2027, with new Masashi Kishimoto art in Booster Pack 01 and three starter decks, revealed at Jump Festa 2027 on Dec 19.",
+   "source": "NARUTO (official)",
    "host": "Zia",
-   "quip": "Pay seven life, draw seven cards, cheer seven times.",
+   "quip": "Believe it: the card game finally has a date.",
    "details": {
     "facts": [
-     "Griselbrand and Sylvan Primordial are unbanned in Commander, effective December 14, 2026.",
-     "Both join the Commander Game Changers list, so they stay out of Bracket 2 decks.",
-     "Griselbrand was banned in June 2012; Sylvan Primordial in 2014.",
-     "Iona, Shield of Emeria stays banned; Jeweled Lotus won't be revisited before October 4, 2027.",
-     "Bracket 3 now bars fast-mana Game Changers and two-card combos."
+     "Release: the Naruto Card Game launches simultaneously worldwide on June 25, 2027, announced on December 19, 2026 at the Naruto Jump Super Stage at Jump Festa 2027.",
+     "Masashi Kishimoto drew a new illustration of Naruto using Wind Style: Rasen Shuriken, featured in Booster Pack 01, ENTER: Naruto Uzumaki.",
+     "Booster Pack 01's six leaders: Naruto Uzumaki, Jiraiya, Orochimaru, Deidara, Shikamaru Nara and Sakura Haruno.",
+     "Three Starter Decks release alongside the booster, with Naruto, Sasuke and Gaara leader cards using artwork from the manga.",
+     "A campaign will hand out one million demo decks worldwide before launch."
     ],
-    "why": "Two of Commander's most famous banned cards are legal again, and the bracket changes reshape how casual and high-power decks are matched.",
-    "url": "https://magic.wizards.com/en/news/announcements/commander-banned-and-restricted-december-14-2026"
+    "why": "A big new Bandai card game gets a firm worldwide date, with a brand-new Kishimoto drawing in the very first booster for collectors to chase.",
+    "url": "https://naruto-official.com/en/news/01_2750"
    }
   },
   {
-   "clip": "clip116",
-   "when": "2026-12-17T20:00",
-   "game": "Pokémon",
-   "title": "Beckett stops grading Pokémon's Mega Hyper Rares",
-   "summary": "Beckett (Dec 16) will no longer grade English, German and Italian Pokémon TCG Mega Hyper Rares, citing fading gold; PSA stopped on November 25.",
-   "source": "ICv2",
-   "host": "Luna",
-   "quip": "Turns out all that glitters does not stay gold.",
-   "details": {
-    "facts": [
-     "Beckett announced on December 16, 2026 that it no longer accepts Pokémon TCG Mega Hyper Rare cards in English, German and Italian for grading.",
-     "Beckett says a manufacturing problem makes the gold surface deteriorate over time, even inside a slab, so a grade could change after grading.",
-     "PSA stopped grading English Mega Hyper Rares on November 25, 2026; existing PSA grades are not changed.",
-     "Japanese versions of the cards are not affected."
-    ],
-    "why": "Gold Mega Hyper Rares are the top chase cards of the Mega Evolution era, and outside Japanese they can no longer get a Beckett or PSA grade.",
-    "url": "https://icv2.com/articles/news/view/64118/another-company-just-banned-grading-certain-high-end-pokemon-tcg-cards"
-   }
-  },
-  {
-   "clip": "clip107",
-   "when": "2026-12-13T08:00",
-   "game": "Magic",
-   "title": "MTG Arena players can now qualify for the Pro Tour",
-   "summary": "Wizards of the Coast's new Arena Pro Tour Qualifiers start January 15, 2027: the Top 16 of each go to the Pro Tour, 17th-80th earn Regional Championship invites.",
-   "source": "Magic: The Gathering (official)",
-   "host": "Zia",
-   "quip": "Finally, a way to get to the Pro Tour in your pajamas.",
-   "details": {
-    "facts": [
-     "Wizards of the Coast announced Arena Pro Tour Qualifiers (APTQs) on December 11, 2026.",
-     "Four Constructed APTQs run in 2027: two events in the MTG Arena client, then a moderated Top Cut for players with five or more wins in the second event.",
-     "The Top 16 of the Top Cut qualify for the Pro Tour; 17th to 80th earn an invite to their next Regional Championship, a first for MTG Arena.",
-     "The first APTQ runs January 15-17, 2027, with its Top Cut on January 23; its Top 16 go to the Pro Tour in Las Vegas, August 27-29, 2027.",
-     "Arena Limited Championship Qualifiers grow from four in 2026 to six in 2027, and there are still three Arena Championships."
-    ],
-    "why": "Players without a big tabletop scene nearby get a direct online route to the Pro Tour and Regional Championships.",
-    "url": "https://magic.wizards.com/en/news/mtg-arena/premier-play-2027"
-   }
-  },
-  {
-   "clip": "clip114",
-   "when": "2026-12-16T20:00",
-   "game": "Pokémon",
-   "title": "Pokémon TCG Pocket's Silver Ocean is live with 132 cards",
-   "summary": "Pokémon TCG Pocket's Legend of the Silver Ocean launched December 15, 2026 with 132 cards: 88 main set cards and 44 secret rares, led by Lugia ex.",
-   "source": "PokéBeach (Pokémon official)",
-   "host": "Luna",
-   "quip": "Forty-four secret rares? Lugia just made the holidays a lot more expensive in hourglasses.",
-   "details": {
-    "facts": [
-     "Legend of the Silver Ocean launched in Pokémon TCG Pocket on December 15, 2026 at 5:00 PM PST.",
-     "It has 132 cards: 88 main set cards and 44 secret rares (PokéBeach's full list).",
-     "Lugia ex, Mega Delphox ex and Piplup ex lead; Mega Starmie ex, Mega Eelektross ex and Galarian Perrserker ex are also in the set.",
-     "Secret rares include full art Canari and Grimsley and gold Piplup ex and Jirachi cards.",
-     "Lugia ex, Mega Delphox ex and Grimsley rental decks run until January 27, 2027."
-    ],
-    "why": "It's the second set of Pocket's C series, and the full list shows exactly what collectors are chasing over the holidays.",
-    "url": "https://www.pokebeach.com/2026/12/legend-of-the-silver-ocean-all-132-cards-revealed-from-pocket"
-   }
-  },
-  {
-   "clip": "clip113",
-   "when": "2026-12-16T08:00",
-   "game": "Star Wars",
-   "title": "Star Wars: Unlimited Legacy of Skywalker lands Feb 12",
-   "summary": "Star Wars: Unlimited's tenth set, Legacy of Skywalker, hits retail February 12, 2027 with over 260 cards and Rey and Kylo Ren Spotlight Decks.",
-   "source": "ICv2 (Fantasy Flight Games)",
-   "host": "Zia",
-   "quip": "The Skywalker saga gets one more chapter, and this one comes in packs.",
-   "details": {
-    "facts": [
-     "Legacy of Skywalker, Star Wars: Unlimited's tenth set, hits retail February 12, 2027.",
-     "Over 260 new cards based on the nine main Star Wars films and the Skywalker family.",
-     "New inherit abilities (purge cards from your discard pile) and the new Bolster keyword.",
-     "Rey and Kylo Ren lead the Spotlight Decks, the last set currently slated to have them.",
-     "24-pack displays; each pack has a leader, a base or token and a foil card."
-    ],
-    "why": "It opens the game's fourth year, and three older sets rotate out of Premier when it releases.",
-    "url": "https://icv2.com/articles/news/view/64113/kylo-ren-rey-carry-legacy-skywalker"
-   }
-  },
-  {
-   "clip": "clip110",
-   "when": "2026-12-14T20:00",
-   "game": "Riftbound",
-   "title": "A Turtle wins Riftbound's Las Vegas Regional on Kennen",
-   "summary": "A Turtle won Riftbound's North American Regional Championship in Las Vegas on December 13, 2026 with Kennen, beating Collin K's Sett 2-1 in the final (reported).",
-   "source": "Riftbound Zone (reported); Riot Games",
-   "host": "Luna",
-   "quip": "Fifth seed, three 2-1 wins, one very happy Kennen.",
-   "details": {
-    "facts": [
-     "A Turtle of Aspirant Climb won the Riftbound North American Regional Championship in Las Vegas on December 13, 2026, playing Kennen (reported).",
-     "In the final A Turtle beat Collin K of 100 Thieves, on Sett, 2-1 (reported).",
-     "A Turtle entered the Top 8 as the fifth seed at 9-1-2 and won all three playoff series 2-1: bsweitz (Vex), top seed DDragon999 (Rek'Sai) and Collin K (reported).",
-     "The event ran December 11-13 at Convergence Fest with 373 players, the first major Riftbound event since the November 23 bans.",
-     "Riot Games says the Top 8 earn invitations to Riftbound's first World Championship."
-    ],
-    "why": "A fifth seed on a little-played Legend won the last big Riftbound tournament of 2026, a sign the post-ban meta is wide open heading into Worlds.",
-    "url": "https://riftbound.zone/en/a-turtle-wins-las-vegas-regional-kennen/"
-   }
-  },
-  {
-   "clip": "clip115",
-   "when": "2026-12-17T08:00",
+   "clip": "clip134",
+   "when": "2026-12-26T20:00",
    "game": "Yu-Gi-Oh!",
-   "title": "Yu-Gi-Oh!'s Pride and Soul brings Blue-Eyes on April 16",
-   "summary": "Konami revealed Pride and Soul, a 100-card Yu-Gi-Oh! TCG booster set built around Blue-Eyes White Dragon decks, hitting stores April 16, 2027.",
+   "title": "Yu-Gi-Oh! OCG's January 1 ban list forbids Droll & Lock Bird",
+   "summary": "Konami's Yu-Gi-Oh! OCG list for January 1, 2027 forbids Droll & Lock Bird and Elfnote Tinia, while Dandylion and Cyber-Stein return as Limited.",
+   "source": "Yu-Gi-Oh! OCG (official)",
+   "host": "Luna",
+   "quip": "Droll packed its bags. Cyber-Stein unpacked his.",
+   "details": {
+    "facts": [
+     "Effective January 1, 2027 in the Yu-Gi-Oh! OCG (Japan); posted by Konami on December 21, 2026.",
+     "Forbidden: Droll & Lock Bird and Elfnote Tinia (from Limited), plus Cross-Sheep and Protectcode Talker (from Unlimited).",
+     "Back to Limited from Forbidden: Chaos Ruler, Dandylion, Cyber-Stein, Fishborg Blaster and Level Eater, each with a rule revision.",
+     "Phantom of Yubel, Premature Burial and One for One go to Semi-Limited; Pot of Extravagance and three others come off the list.",
+     "The full list has 93 Forbidden, 99 Limited and 12 Semi-Limited cards; the TCG keeps its own list."
+    ],
+    "why": "A big OCG reset for 2027: a famous hand trap is gone and five long-banned cards are back.",
+    "url": "https://www.yugioh-card.com/japan/event/limitregulation/?list=202701"
+   }
+  },
+  {
+   "clip": "clip129",
+   "when": "2026-12-24T08:00",
+   "game": "Lorcana",
+   "title": "Jared Shorter wins Disney Lorcana Challenge Tampa",
+   "summary": "Jared Shorter of St. Louis won Disney Lorcana Challenge Tampa (December 18-20, 2026) with Amber/Amethyst, topping 1,500+ players and earning a World Championship invite.",
+   "source": "Disney Lorcana (official)",
+   "host": "Zia",
+   "quip": "Kitchen-table practice, championship results.",
+   "details": {
+    "facts": [
+     "Disney Lorcana Challenge Tampa ran December 18-20, 2026 in Florida, the first North American Challenge of the 2026-2027 Season of Villainy",
+     "More than 1,500 players took part; 193 made Day 2 and all 15 ink pairs were played",
+     "Jared Shorter of St. Louis won after 15 rounds of Swiss and a three-round Top 8, earning a World Championship invite",
+     "His deck was Amber/Amethyst Midrange, an ink pair nobody brought to the World Championship two weeks earlier",
+     "Justin Nguyen (Amber/Emerald Aggro) finished second and Scott Page (Amber/Sapphire Detectives) third"
+    ],
+    "why": "Amber/Amethyst is back in the meta heading into January's Set Championships, and the win shows a family kitchen-table team can take a Challenge.",
+    "url": "https://disneylorcana.com/en/news/2026/12/holder-tampa-challenge-recap/"
+   }
+  },
+  {
+   "clip": "clip124",
+   "when": "2026-12-21T20:00",
+   "game": "Gundam",
+   "title": "Gundam Card Game's Astral Brightness adds Gundam F91",
+   "summary": "Booster pack Astral Brightness [GD08] brings Gundam F91 and GUNDAM ROGUE ORBIT to the game on April 23, 2027; Newtype Resonance [GD09] follows July 30.",
+   "source": "Gundam Card Game (official)",
+   "host": "Luna",
+   "quip": "Clear the runway, F91 is cleared for shuffling.",
+   "details": {
+    "facts": [
+     "Astral Brightness [GD08] booster releases April 23, 2027, with 12 cards per pack",
+     "Mobile Suit Gundam F91 and GUNDAM ROGUE ORBIT join the game in this set",
+     "Starter deck Unicorn Awakening [ST15] arrives April 16, 2027",
+     "Starter deck [ST16], featuring Mobile Suit Gundam RG XARX-ZERO, follows July 16, and Newtype Resonance [GD09] July 30, 2027",
+     "Random Start Deck [ES01] pairs two of 20 pilots' 25-card half-decks; no release date yet"
+    ],
+    "why": "Gundam F91 enters the card game for the first time, and players now have Bandai's release dates through the end of July 2027.",
+    "url": "https://www.gundam-gcg.com/en/products/gd08.html"
+   }
+  },
+  {
+   "clip": "clip123",
+   "when": "2026-12-21T08:00",
+   "game": "One Piece",
+   "title": "One Piece's Red Bull Double DON!! goes worldwide in 2027",
+   "summary": "Red Bull Double DON!! expands worldwide in 2027: store qualifiers February to March, Regional Finals March to May and a World Final in Chicago in June.",
+   "source": "One Piece Card Game (official)",
+   "host": "Zia",
+   "quip": "Double the DON!!, double the passport stamps.",
+   "details": {
+    "facts": [
+     "Announced December 18, 2026 by Bandai on the official One Piece Card Game site",
+     "Regions: North America, Latin America, Europe, Middle East, Oceania and Japan",
+     "Store qualifiers February to March 2027; Regional Finals March to May 2027",
+     "World Final in Chicago, USA, in June 2027; registration opens January 2027 in the Bandai TCG+ app",
+     "Decks use 9 regular DON!! cards plus 1 Red Bull Double DON!! card (+2000 power); free entry, players 18+"
+    ],
+    "why": "The Double DON!! format leaves North America for the first time, giving players worldwide a path to a world final.",
+    "url": "https://en.onepiece-cardgame.com/events/2027_red-bull-double-don.html"
+   }
+  },
+  {
+   "clip": "clip122",
+   "when": "2026-12-20T20:00",
+   "game": "Yu-Gi-Oh!",
+   "title": "Yu-Gi-Oh!'s Premium Pack 2027 lands at Jump Festa",
+   "summary": "Konami's Yu-Gi-Oh! OCG Premium Pack 2027 released Dec 19 as a Jump Festa 2027 exclusive in Japan: 32 cards, 12 V Jump promos as Secret Rares, Special Red versions.",
+   "source": "Yu-Gi-Oh! OCG (official)",
+   "host": "Luna",
+   "quip": "Seeing red, in the best Secret Rare way.",
+   "details": {
+    "facts": [
+     "Released December 19, 2026 in Japan as a Jump Festa 2027 exclusive (Makuhari Messe, Dec 19-20).",
+     "32 card types: 20 new cards, mostly cards from the Yu-Gi-Oh! manga series including Yu-Gi-Oh! R.",
+     "12 V Jump bundle cards from April 2025 to March 2026 are reprinted as Secret Rares.",
+     "Every card also comes as a Secret Rare SPECIAL RED Ver.; 4 cards per pack, 10 packs per box.",
+     "Sold at the Jump Festa official shop and by online order (Dec 17-20), shipping late February 2027; no store release."
+    ],
+    "why": "A Japan-only event set that turns manga cards into real OCG cards and adds a red Secret Rare version of every card for collectors.",
+    "url": "https://www.yugioh-card.com/japan/products/27pp/"
+   }
+  },
+  {
+   "clip": "clip127",
+   "when": "2026-12-23T08:00",
+   "game": "Pokémon",
+   "title": "Pokémon TCG's Mega Evolution Stacking Tins land March 6",
+   "summary": "The Pokémon Company International's new Mega Evolution Stacking Tins arrive March 6, 2027, each with three booster packs and two sticker sheets.",
    "source": "ICv2",
    "host": "Zia",
-   "quip": "Kaiba heard there was a new set and asked why it wasn't all Blue-Eyes. Good news, Seto.",
+   "quip": "Three tins, one shelf, zero chance you stop at one.",
    "details": {
     "facts": [
-     "Pride and Soul is a new Yu-Gi-Oh! TCG booster set, at retail April 16, 2027.",
-     "Its new cards are themed around Blue-Eyes White Dragon decks.",
-     "Blue-Eyes Chaos MAXIMUM Dragon has 4000 ATK; Blue-Eyes Alternative White Dragon, The Guided Phantom Beast can skip its attack to banish an opponent's card.",
-     "100 cards: 10 Secret Rares, 14 Ultra Rares, 26 Super Rares and 50 commons; 25 cards also come as Starlight Rares.",
-     "Display boxes hold 24 packs of 9 cards."
+     "New Pokémon TCG Stacking Tins release March 6, 2027",
+     "Each tin holds three booster packs and two sticker sheets",
+     "Three designs: Mega Gengar, Mega Lucario and Mega Diancie, each with three more Mega Pokémon",
+     "Mega Charizard X, Mega Charizard Y and Mega Gardevoir appear on the tins",
+     "Tins stack on top of each other and ship in displays of six, two of each design"
     ],
-    "why": "Blue-Eyes is one of the most famous decks in the game, and this set gives Kaiba fans a new engine plus 25 Starlight Rares to chase.",
-    "url": "https://icv2.com/articles/news/view/64121/new-yu-gi-oh-tcg-booster-set-focuses-blue-eyes-deck-strategy"
+    "why": "A low-cost way into Mega Evolution packs, with stackable Mega art tins for collectors.",
+    "url": "https://icv2.com/articles/news/view/64154/mega-charizard-x-y-gardevoir-showcased-new-pokemon-tcg-tins"
    }
   },
   {
-   "clip": "clip112",
-   "when": "2026-12-15T20:00",
-   "game": "Magic",
-   "title": "Magic's Secret Lair x Marvel Doomsdrop arrives Dec 16",
-   "summary": "Wizards' Secret Lair x Marvel Doomsdrop, three Doctor Doom-led drops with Necropotence and Sol Ring, arrives December 16, 2026.",
-   "source": "Magic: The Gathering (official)",
-   "host": "Luna",
-   "quip": "Doom demands your attention, and possibly your Sol Ring.",
-   "details": {
-    "facts": [
-     "Secret Lair x Marvel: Doomsdrop arrives on the Secret Lair storefront on December 16, 2026.",
-     "Three drops: The Will of Doom, Bound by Fate and Squirrel Girl, each in foil and non-foil.",
-     "The Will of Doom has Praetor's Grasp as \"The Clutches of Doctor Doom\", plus Necropotence and Command Tower.",
-     "Bound by Fate has Wrath of God, Decree of Pain and both Elemental Blasts; Squirrel Girl includes Sol Ring.",
-     "Announced by Wizards of the Coast on December 14, 2026, to accompany Doctor Doom's theatrical arrival."
-    ],
-    "why": "Doctor Doom gets his own Magic showcase as he hits cinemas, with Commander staples like Necropotence and Sol Ring in new Marvel art.",
-    "url": "https://magic.wizards.com/en/news/announcements/secret-lair-announces-doomsdrop"
-   }
-  },
-  {
-   "clip": "clip117",
-   "when": "2026-12-18T08:00",
-   "game": "Pokémon",
-   "title": "Mega Lucario Z ex Premium Collection reported for March",
-   "summary": "PokéBeach (Dec 17) reports a Pokémon TCG Mega Lucario Z ex Premium Collection for March 6, 2027, with an alt-art promo, a jumbo lenticular card and eight packs.",
-   "source": "PokéBeach",
-   "host": "Zia",
-   "quip": "Lucario got another box. Lucario always gets another box.",
-   "details": {
-    "facts": [
-     "PokéBeach reported on December 17, 2026 that a Mega Lucario Z ex Premium Collection releases March 6, 2027 (reported).",
-     "It includes a new alternate artwork promo of Mega Lucario Z ex, the same card as a jumbo lenticular card, eight booster packs and a reusable tech sticker of Mega Lucario Z.",
-     "PokéBeach says the alternate art will presumably come from Japan's upcoming MEGA x MEGA Parade set."
-    ],
-    "why": "It gives English collectors a new alternate-art Mega Lucario Z ex promo in early 2027.",
-    "url": "https://www.pokebeach.com/2026/12/mega-lucario-z-ex-premium-collection-revealed-for-march"
-   }
-  },
-  {
-   "clip": "clip118",
-   "when": "2026-12-18T20:00",
-   "game": "Flesh and Blood",
-   "title": "Flesh and Blood sets 2027 Nationals in 50 countries",
-   "summary": "Flesh and Blood's 2027 National Championships run in 50 countries and regions May 1-16, 2027, with U.S. Nationals in Detroit April 23-25.",
-   "source": "Flesh and Blood (official)",
-   "host": "Luna",
-   "quip": "Fifty countries, one Worlds dream, zero XP left to farm.",
-   "details": {
-    "facts": [
-     "National Championships run in 50 countries and regions from May 1 to May 16, 2027.",
-     "The United States National Championship is April 23-25, 2027, in Detroit.",
-     "Road to Nationals events run January 2-24, 2027; a Top 4 finish qualifies.",
-     "XP is retired: cumulative Road to Nationals match wins fill the remaining spots.",
-     "Larger countries and regions are invitation only; smaller ones are open entry."
-    ],
-    "why": "Nationals are a direct route to the World Championship, with up to 16 Worlds invitations at U.S. Nationals alone.",
-    "url": "https://fabtcg.com/articles/national-championships-2027/"
-   }
-  },
-  {
-   "clip": "clip119",
-   "when": "2026-12-19T08:00",
-   "game": "Pokémon",
-   "title": "Pokémon China's Gem Pack Vol. 8 brings a Flaaffy IR",
-   "summary": "PokéBeach (Dec 18) reports China's Pokémon TCG Gem Pack Vol. 8 for January 15, 2027, with a China-exclusive Flaaffy Illustration Rare and 196 holo cards.",
-   "source": "PokéBeach",
-   "host": "Zia",
-   "quip": "Every card is holo, and the fluffiest one never leaves China.",
-   "details": {
-    "facts": [
-     "PokéBeach reported on December 18, 2026 that China releases its 8th Gem Pack series booster, Gem Pack Vol. 8, on January 15, 2027, for the Year of the Sheep (reported).",
-     "A new Flaaffy Illustration Rare from Chaos Rising debuts in the set and should remain exclusive to China.",
-     "The set has 28 different Pokémon with seven cards each (six holo regular-art versions and one Illustration Rare), 196 cards in total, all holo; each booster pack holds four random cards.",
-     "A Flaaffy mini-binder with 30 one-card pages releases the same day."
-    ],
-    "why": "It adds another China-only Illustration Rare for collectors to chase in early 2027.",
-    "url": "https://www.pokebeach.com/2026/12/gem-pack-vol-8-to-release-in-china-featuring-exclusive-flaaffy"
-   }
-  },
-  {
-   "clip": "clip120",
-   "when": "2026-12-19T20:00",
+   "clip": "clip132",
+   "when": "2026-12-25T20:00",
    "game": "Dragon Ball",
-   "title": "Dragon Ball Fusion World's Super Awakening lands March 12",
-   "summary": "Bandai's Super Awakening [FB13] booster for Dragon Ball Super Card Game Fusion World releases March 12, 2027 with 133 card types, alongside Starter Deck EX [FS15].",
+   "title": "Dragon Ball Fusion World's Story Booster 02 lands Jan 15",
+   "summary": "Bandai's STORY BOOSTER 02 [ST02] for Dragon Ball Fusion World releases January 15, 2027 with 85 card types and new Porunga, Cooler and Frieza Leaders.",
    "source": "Dragon Ball Super Card Game Fusion World (official)",
    "host": "Luna",
-   "quip": "Twelve cards a pack and one very shiny Goku on the front.",
+   "quip": "Porunga grants wishes, Frieza grants nothing, and your binder grants itself 36 holo commons.",
    "details": {
     "facts": [
-     "Booster Pack Super Awakening [FB13] releases March 12, 2027.",
-     "The set has 133 card types, with 12 cards in each pack.",
-     "Starter Deck EX The Flash of Super Awakening [FS15] releases the same day.",
-     "FS15 holds a ready-to-play 51-card deck (1 Leader, 13 common and 4 SR card types), an Energy Marker set, a playsheet and a bonus pack.",
-     "Bandai also listed a 3rd Anniversary Set for January 2027 with 10 foil-stamped alt-art cards."
+     "STORY BOOSTER 02 [ST02] releases January 15, 2027: 85 card types, 12 cards per pack.",
+     "New Leaders: Namekian Dragon Ball / Porunga, Cooler / Meta-Cooler Core and Frieza / Mecha Frieza; FB05-049 Son Goku and FB01-104 Ginyu return as reprinted Leaders.",
+     "SR alt arts are inspired by Akira Toriyama's original illustrations; both SCR cards come in Super Alt-Art versions.",
+     "All 36 commons have holographic Dragon Ball pattern versions, and parallel Leaders are foil on both sides.",
+     "12 exclusive Energy Marker designs, each with an alt-art version."
     ],
-    "why": "Fusion World's thirteenth booster gets a matching starter deck on the same date, so new and returning players can start on day one.",
-    "url": "https://www.dbs-cardgame.com/fw/en/products/01_577.html"
+    "why": "Three new Leaders give Fusion World players fresh decks to build, and the long list of parallels gives collectors plenty to chase.",
+    "url": "https://www.dbs-cardgame.com/fw/en/products/01_544.html"
+   }
+  },
+  {
+   "clip": "clip125",
+   "when": "2026-12-22T08:00",
+   "game": "One Piece",
+   "title": "One Piece Card Game's Asia Final hits Bangkok Jan 16",
+   "summary": "The Championship 26-27 Asia Final runs January 16, 2027 in Bangkok; the top three earn World Championship invites and the top two win a parallel Luffy.",
+   "source": "One Piece Card Game (official)",
+   "host": "Zia",
+   "quip": "Bangkok, bring your best Leader and your luckiest sleeves.",
+   "details": {
+    "facts": [
+     "Championship 26-27 Asia Final: January 16, 2027, The Grand Fourwings Convention Hotel Bangkok, Thailand",
+     "Only Regional Finals winners can enter; registration through the Bandai TCG+ app with a verified face photo",
+     "Top three players earn invitations to the World Championship in Japan",
+     "Winner and 2nd place get a trophy and a parallel EB04-061 Monkey.D.Luffy; every player gets an official playmat",
+     "Asia Final Extra (Extra Regulation) follows on January 17, 2027, with a parallel EB02-002 Yamato for the top two"
+    ],
+    "why": "It is the last step for Asia's best One Piece Card Game players before the World Championship in Japan.",
+    "url": "https://asia-en.onepiece-cardgame.com/events/cs2627-asia-final.html"
+   }
+  },
+  {
+   "clip": "clip130",
+   "when": "2026-12-24T20:00",
+   "game": "Magic",
+   "title": "MTG Arena Direct: Powered Cube draft for Star Trek boxes",
+   "summary": "MTG Arena's Arena Direct: Arena Powered Cube Draft opens December 25, 2026 (signups to Dec 28); six wins ship a Magic: The Gathering | Star Trek Play Booster box, seven wins two.",
+   "source": "Magic: The Gathering (official)",
+   "host": "Luna",
+   "quip": "Open the presents, then open the Powered Cube packs.",
+   "details": {
+    "facts": [
+     "Arena Direct: Arena Powered Cube Draft opens on MTG Arena December 25, 2026 at 8 a.m. Pacific; signups close December 28 at 8 a.m. Pacific",
+     "Format: Best-of-One Arena Powered Cube Draft, with packs drawn from some of the most powerful cards in Magic's history",
+     "3 to 5 wins earn gems and MTG Arena packs; 6 wins earn one Magic: The Gathering | Star Trek Play Booster box and 7 wins earn two, while supplies last",
+     "Players must be 18 or older; the event is not available in every region, and winners have 90 days to claim their prizes"
+    ],
+    "why": "It's the last Arena Direct of 2026 and one of the few ways to turn MTG Arena wins into sealed physical booster boxes.",
+    "url": "https://magic.wizards.com/en/news/mtg-arena/arena-direct"
+   }
+  },
+  {
+   "clip": "clip131",
+   "when": "2026-12-25T08:00",
+   "game": "One Piece",
+   "title": "One Piece Card Game's Nami Admirable Collection hits Jan 15",
+   "summary": "Bandai's Admirable Collection vol.2 Nami [AC-02] arrives January 15, 2027 in Asia (not Japan) with 8 Heroines Edition vol.2 packs, 70 sleeves and 4 promo cards.",
+   "source": "One Piece Card Game (official)",
+   "host": "Zia",
+   "quip": "Nami finally got a box she can't steal. Probably.",
+   "details": {
+    "facts": [
+     "Admirable Collection vol.2 Nami [AC-02] releases January 15, 2027",
+     "Sold only in Asian regions, not in Japan",
+     "Contents: a milk box, 8 packs of EXTRA BOOSTER ONE PIECE Heroines Edition vol.2 [EB-05], 70 sleeves (1 design) and 4 promotion cards",
+     "Announced on the official One Piece Card Game Asia site on December 24, 2026"
+    ],
+    "why": "A Nami-themed bundle of Heroines Edition vol.2 packs, sleeves and promos gives Asian collectors a single box built around one of the game's most popular characters.",
+    "url": "https://asia-en.onepiece-cardgame.com/products/ac02.html"
+   }
+  },
+  {
+   "clip": "clip126",
+   "when": "2026-12-22T20:00",
+   "game": "Dragon Ball",
+   "title": "Dragon Ball Fusion World's FS13 and FS14 get Jan 22 events",
+   "summary": "Starter Decks The Saiyan Raised on Earth [FS13] and The Prince of Saiyan [FS14] arrive January 22, 2027, with store release events and exclusive promos until February 12.",
+   "source": "Dragon Ball Super Card Game Fusion World (official)",
+   "host": "Luna",
+   "quip": "Goku or Vegeta? Pick a starter deck and pick a side.",
+   "details": {
+    "facts": [
+     "Starter Deck The Saiyan Raised on Earth [FS13] (blue, Son Goku) and The Prince of Saiyan [FS14] (red, Vegeta) release January 22, 2027",
+     "The FS13/FS14 Release Event runs in stores January 22 to February 12, 2027, as Deck Limited Battles using only these decks",
+     "Every participant gets an exclusive promo card; the winner gets the Winner Prize, with Son Goku, Vegeta and Beerus promos listed",
+     "Player sign-ups open January 7, 2027 through the Bandai TCG+ app",
+     "Each deck has a ready-to-play 51-card deck, 5 Energy Markers, a playsheet and a bonus card"
+    ],
+    "why": "Two new starter decks plus a promo event make January 22 an easy entry point for new Fusion World players and a promo chase for collectors.",
+    "url": "https://www.dbs-cardgame.com/fw/en/events/02_357.html"
    }
   }
  ],
  "radar": [
-  [
-   "Dec 31, 2026",
-   "Pokémon TCG Pocket: Promo Pack C Series Vol. 2 event (Mega Victreebel ex)"
-  ],
   [
    "Jan 7, 2027",
    "Bandai (One Piece, Gundam, DBS): Bandai Card Games Fest 26-27 Orlando (to Jan 10)"
@@ -300,24 +296,28 @@
    "Magic: Magic Spotlight: Star Trek, Minneapolis and Lille (to Jan 10)"
   ],
   [
+   "Jan 8, 2027",
+   "Magic: Love Your Local Game Store Sol Ring promo, remaining regions"
+  ],
+  [
+   "Jan 8, 2027",
+   "Gundam: \"Claim Miorine\" 3-on-3 Battle, second window (to Jan 28)"
+  ],
+  [
    "Jan 9, 2027",
-   "Dragon Ball Super Fusion World: Championship 26-27 Finals, North America (Orlando; other regions Jan 16)"
+   "Dragon Ball Super Fusion World: Championship 26-27 Finals, North America (Orlando)"
   ],
   [
    "Jan 15, 2027",
-   "Magic: First MTG Arena Pro Tour Qualifier (to Jan 17)"
+   "Pokémon: Valentine's Box"
   ],
   [
    "Jan 15, 2027",
-   "Pokémon (China): Gem Pack Vol. 8 (China-exclusive Flaaffy Illustration Rare) (reported)"
+   "Dragon Ball Super Fusion World: Story Booster 02 [ST02] (85 card types)"
   ],
   [
-   "Jan 22, 2027",
-   "Riftbound: Legacy Pre-Rift prerelease (to Jan 28)"
-  ],
-  [
-   "Jan 29, 2027",
-   "Riftbound: Legacy (Set 6)"
+   "Jan 15, 2027",
+   "One Piece (Asia): Admirable Collection vol.2 Nami [AC-02]"
   ]
  ],
  "sections": [
@@ -325,9 +325,9 @@
    "h": "The big one",
    "p": [
     [
-     "Magic's Commander unbans Griselbrand and Sylvan Primordial.",
-     "Wizards unbanned Griselbrand and Sylvan Primordial in Commander, effective December 14, 2026; both cards join the Game Changers list.",
-     "Magic: The Gathering (official)"
+     "Naruto Card Game launches worldwide June 25, 2027.",
+     "Bandai's Naruto Card Game launches worldwide June 25, 2027, with new Masashi Kishimoto art in Booster Pack 01 and three starter decks, revealed at Jump Festa 2027 on Dec 19.",
+     "NARUTO (official)"
     ]
    ]
   },
@@ -335,73 +335,73 @@
    "h": "Top stories this week",
    "li": [
     [
-     "Pokémon: Beckett stops grading Pokémon's Mega Hyper Rares.",
-     "Beckett (Dec 16) will no longer grade English, German and Italian Pokémon TCG Mega Hyper Rares, citing fading gold; PSA stopped on November 25.",
+     "Yu-Gi-Oh!: Yu-Gi-Oh! OCG's January 1 ban list forbids Droll & Lock Bird.",
+     "Konami's Yu-Gi-Oh! OCG list for January 1, 2027 forbids Droll & Lock Bird and Elfnote Tinia, while Dandylion and Cyber-Stein return as Limited.",
+     "Yu-Gi-Oh! OCG (official)"
+    ],
+    [
+     "Lorcana: Jared Shorter wins Disney Lorcana Challenge Tampa.",
+     "Jared Shorter of St. Louis won Disney Lorcana Challenge Tampa (December 18-20, 2026) with Amber/Amethyst, topping 1,500+ players and earning a World Championship invite.",
+     "Disney Lorcana (official)"
+    ],
+    [
+     "Gundam: Gundam Card Game's Astral Brightness adds Gundam F91.",
+     "Booster pack Astral Brightness [GD08] brings Gundam F91 and GUNDAM ROGUE ORBIT to the game on April 23, 2027; Newtype Resonance [GD09] follows July 30.",
+     "Gundam Card Game (official)"
+    ],
+    [
+     "One Piece: One Piece's Red Bull Double DON!! goes worldwide in 2027.",
+     "Red Bull Double DON!! expands worldwide in 2027: store qualifiers February to March, Regional Finals March to May and a World Final in Chicago in June.",
+     "One Piece Card Game (official)"
+    ],
+    [
+     "Yu-Gi-Oh!: Yu-Gi-Oh!'s Premium Pack 2027 lands at Jump Festa.",
+     "Konami's Yu-Gi-Oh! OCG Premium Pack 2027 released Dec 19 as a Jump Festa 2027 exclusive in Japan: 32 cards, 12 V Jump promos as Secret Rares, Special Red versions.",
+     "Yu-Gi-Oh! OCG (official)"
+    ],
+    [
+     "Pokémon: Pokémon TCG's Mega Evolution Stacking Tins land March 6.",
+     "The Pokémon Company International's new Mega Evolution Stacking Tins arrive March 6, 2027, each with three booster packs and two sticker sheets.",
      "ICv2"
     ],
     [
-     "Magic: MTG Arena players can now qualify for the Pro Tour.",
-     "Wizards of the Coast's new Arena Pro Tour Qualifiers start January 15, 2027: the Top 16 of each go to the Pro Tour, 17th-80th earn Regional Championship invites.",
+     "Dragon Ball: Dragon Ball Fusion World's Story Booster 02 lands Jan 15.",
+     "Bandai's STORY BOOSTER 02 [ST02] for Dragon Ball Fusion World releases January 15, 2027 with 85 card types and new Porunga, Cooler and Frieza Leaders.",
+     "Dragon Ball Super Card Game Fusion World (official)"
+    ],
+    [
+     "One Piece: One Piece Card Game's Asia Final hits Bangkok Jan 16.",
+     "The Championship 26-27 Asia Final runs January 16, 2027 in Bangkok; the top three earn World Championship invites and the top two win a parallel Luffy.",
+     "One Piece Card Game (official)"
+    ],
+    [
+     "Magic: MTG Arena Direct: Powered Cube draft for Star Trek boxes.",
+     "MTG Arena's Arena Direct: Arena Powered Cube Draft opens December 25, 2026 (signups to Dec 28); six wins ship a Magic: The Gathering | Star Trek Play Booster box, seven wins two.",
      "Magic: The Gathering (official)"
     ],
     [
-     "Pokémon: Pokémon TCG Pocket's Silver Ocean is live with 132 cards.",
-     "Pokémon TCG Pocket's Legend of the Silver Ocean launched December 15, 2026 with 132 cards: 88 main set cards and 44 secret rares, led by Lugia ex.",
-     "PokéBeach (Pokémon official)"
+     "One Piece: One Piece Card Game's Nami Admirable Collection hits Jan 15.",
+     "Bandai's Admirable Collection vol.2 Nami [AC-02] arrives January 15, 2027 in Asia (not Japan) with 8 Heroines Edition vol.2 packs, 70 sleeves and 4 promo cards.",
+     "One Piece Card Game (official)"
     ],
     [
-     "Star Wars: Star Wars: Unlimited Legacy of Skywalker lands Feb 12.",
-     "Star Wars: Unlimited's tenth set, Legacy of Skywalker, hits retail February 12, 2027 with over 260 cards and Rey and Kylo Ren Spotlight Decks.",
-     "ICv2 (Fantasy Flight Games)"
-    ],
-    [
-     "Riftbound: A Turtle wins Riftbound's Las Vegas Regional on Kennen.",
-     "A Turtle won Riftbound's North American Regional Championship in Las Vegas on December 13, 2026 with Kennen, beating Collin K's Sett 2-1 in the final (reported).",
-     "Riftbound Zone (reported); Riot Games"
-    ],
-    [
-     "Yu-Gi-Oh!: Yu-Gi-Oh!'s Pride and Soul brings Blue-Eyes on April 16.",
-     "Konami revealed Pride and Soul, a 100-card Yu-Gi-Oh! TCG booster set built around Blue-Eyes White Dragon decks, hitting stores April 16, 2027.",
-     "ICv2"
-    ],
-    [
-     "Magic: Magic's Secret Lair x Marvel Doomsdrop arrives Dec 16.",
-     "Wizards' Secret Lair x Marvel Doomsdrop, three Doctor Doom-led drops with Necropotence and Sol Ring, arrives December 16, 2026.",
-     "Magic: The Gathering (official)"
-    ],
-    [
-     "Pokémon: Mega Lucario Z ex Premium Collection reported for March.",
-     "PokéBeach (Dec 17) reports a Pokémon TCG Mega Lucario Z ex Premium Collection for March 6, 2027, with an alt-art promo, a jumbo lenticular card and eight packs.",
-     "PokéBeach"
-    ],
-    [
-     "Flesh and Blood: Flesh and Blood sets 2027 Nationals in 50 countries.",
-     "Flesh and Blood's 2027 National Championships run in 50 countries and regions May 1-16, 2027, with U.S. Nationals in Detroit April 23-25.",
-     "Flesh and Blood (official)"
-    ],
-    [
-     "Pokémon: Pokémon China's Gem Pack Vol. 8 brings a Flaaffy IR.",
-     "PokéBeach (Dec 18) reports China's Pokémon TCG Gem Pack Vol. 8 for January 15, 2027, with a China-exclusive Flaaffy Illustration Rare and 196 holo cards.",
-     "PokéBeach"
-    ],
-    [
-     "Dragon Ball: Dragon Ball Fusion World's Super Awakening lands March 12.",
-     "Bandai's Super Awakening [FB13] booster for Dragon Ball Super Card Game Fusion World releases March 12, 2027 with 133 card types, alongside Starter Deck EX [FS15].",
+     "Dragon Ball: Dragon Ball Fusion World's FS13 and FS14 get Jan 22 events.",
+     "Starter Decks The Saiyan Raised on Earth [FS13] and The Prince of Saiyan [FS14] arrive January 22, 2027, with store release events and exclusive promos until February 12.",
      "Dragon Ball Super Card Game Fusion World (official)"
     ]
    ],
    "clips": [
-    "clip116",
-    "clip107",
-    "clip114",
-    "clip113",
-    "clip110",
-    "clip115",
-    "clip112",
-    "clip117",
-    "clip118",
-    "clip119",
-    "clip120"
+    "clip134",
+    "clip129",
+    "clip124",
+    "clip123",
+    "clip122",
+    "clip127",
+    "clip132",
+    "clip125",
+    "clip130",
+    "clip131",
+    "clip126"
    ]
   },
   {
@@ -429,17 +429,37 @@
     ],
     [
      "Now to Jan 10",
-     "One Piece: ST-37 / ST-38 release event in stores with Ms. Wednesday promo",
+     "One Piece: ST-37/ST-38 store release event with Ms. Wednesday promo",
      "Confirmed"
     ],
     [
-     "Sun, Dec 20",
-     "Pokémon TCG Pocket: Legend of the Silver Ocean Emblem Event (to Dec 31)",
+     "Now to Dec 31",
+     "Pokémon TCG Pocket: Legend of the Silver Ocean Emblem Event",
      "Confirmed"
     ],
     [
-     "Wed, Dec 23",
-     "Fanatics (Topps): 2026 Topps Chrome Marvel Studios trading cards (Avengers: Doomsday)",
+     "Now to Dec 28",
+     "Magic: Arena Direct: Arena Powered Cube Draft",
+     "Confirmed"
+    ],
+    [
+     "Thu, Dec 31",
+     "Pokémon TCG Pocket: Promo Pack C Series Vol. 2 event (Mega Victreebel ex)",
+     "Confirmed"
+    ],
+    [
+     "Fri, Jan 1",
+     "Yu-Gi-Oh! (OCG, Japan): New Forbidden & Limited list (Droll & Lock Bird, Elfnote Tinia forbidden)",
+     "Confirmed"
+    ],
+    [
+     "Fri, Jan 1",
+     "One Piece (Asia): Flagship Battle, January window (to Jan 31; parallel Saint Shamrock)",
+     "Confirmed"
+    ],
+    [
+     "Sat, Jan 2",
+     "Flesh and Blood: Road to Nationals events (to Jan 24)",
      "Confirmed"
     ]
    ]
@@ -450,14 +470,10 @@
   "Zia & Luna"
  ],
  "vol_pos": {
-  "top": 58,
+  "top": 54.0,
   "right": 4
  },
  "side_pos": {
-  "top": 64
- },
- "side_r_pos": {
-  "top": 68,
-  "right": 4
+  "top": 46.25
  }
 }
